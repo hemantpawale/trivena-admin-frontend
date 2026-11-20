@@ -9,11 +9,13 @@ import {
   BookOpen,
   FileSpreadsheet,
   Settings as SettingsIcon,
+  LogOut,
   ChevronLeft,
   ChevronRight,
   X,
 } from 'lucide-react';
 import { NavigationPage } from '../../types';
+import { useAuth } from '../../contexts/AuthContext';
 export type { NavigationPage };
 
 interface SidebarProps {
@@ -97,6 +99,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen,
   onCloseMobile,
 }) => {
+  const { signOut } = useAuth();
   return (
     <aside
       className={`app-sidebar no-print bg-gradient-to-b from-[#560110] to-[#3f000c] text-[#fbecee] transition-all duration-300 flex flex-col justify-between shrink-0 border-r border-[#3d000b] select-none z-50
@@ -202,6 +205,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
             );
           })}
         </nav>
+      </div>
+
+      {/* Sidebar Logout Button */}
+      <div className="px-3 pt-2 pb-1 border-t border-[#700215]/80">
+        <button
+          type="button"
+          onClick={signOut}
+          className={`w-full flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-semibold text-[#ffc4cc] hover:bg-[#7a0319] hover:text-white transition cursor-pointer ${
+            collapsed ? 'justify-center' : 'gap-3'
+          }`}
+          title="Log out of TRIVENA"
+          aria-label="Log out"
+        >
+          <LogOut className="w-4 h-4 text-[#ffb4a2] shrink-0" />
+          {!collapsed && <span>Log out</span>}
+        </button>
       </div>
 
       {/* Brand Footer */}
