@@ -207,22 +207,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
       </div>
 
-      {/* Sidebar Logout Button */}
-      <div className="px-3 pt-2 pb-1 border-t border-[#700215]/80">
-        <button
-          type="button"
-          onClick={signOut}
-          className={`w-full flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-semibold text-[#ffc4cc] hover:bg-[#7a0319] hover:text-white transition cursor-pointer ${
-            collapsed ? 'justify-center' : 'gap-3'
-          }`}
-          title="Log out of TRIVENA"
-          aria-label="Log out"
-        >
-          <LogOut className="w-4 h-4 text-[#ffb4a2] shrink-0" />
-          {!collapsed && <span>Log out</span>}
-        </button>
-      </div>
-
       {/* Brand Footer */}
       {!collapsed ? (
         <div className="p-3 border-t border-[#700215] bg-[#3d000b]/50">

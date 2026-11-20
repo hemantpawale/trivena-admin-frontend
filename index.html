@@ -2235,66 +2235,215 @@ input[type="password"].login-input.has-error {
   letter-spacing: 0.6px;
 }
 
-/* TOPBAR LOGOUT & USER BADGE */
-.topbar-user-area {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+
+/* ==========================================================================
+   PROFESSIONAL ENTERPRISE USER PROFILE & ACCOUNT MENU
+   ========================================================================== */
+.topbar-profile-container {
+  position: relative;
   margin-left: auto;
 }
 
-.topbar-user-badge {
+.topbar-profile-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  background: #f7f1e7;
-  border: 1px solid #e7decb;
-  border-radius: 20px;
-  font-size: 12px;
+  gap: 9px;
+  height: 40px;
+  padding: 4px 13px 4px 5px;
+  background: #fbf7ef;
+  border: 1px solid #ebdcc5;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(74, 45, 24, 0.04);
+}
+
+.topbar-profile-btn:hover {
+  background: #ffffff;
+  border-color: #c99b45;
+  box-shadow: 0 3px 10px rgba(86, 1, 16, 0.08);
+}
+
+.topbar-profile-btn[aria-expanded="true"] {
+  background: #ffffff;
+  border-color: #560110;
+  box-shadow: 0 0 0 3px rgba(86, 1, 16, 0.1);
+}
+
+.user-avatar-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #560110 0%, #3f000c 100%);
+  color: #f7e6c4;
+  border: 1.5px solid #d4ae60;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.user-profile-name {
+  font-size: 13px;
   font-weight: 600;
+  color: #4a2d18;
+  letter-spacing: 0.2px;
+}
+
+.dropdown-chevron {
+  width: 14px;
+  height: 14px;
+  stroke: #8c7e70;
+  fill: none;
+  stroke-width: 2.2;
+  transition: transform 0.2s ease;
+}
+
+.topbar-profile-btn[aria-expanded="true"] .dropdown-chevron {
+  transform: rotate(180deg);
+  stroke: #560110;
+}
+
+/* Floating Dropdown Card */
+.user-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 240px;
+  background: #ffffff;
+  border: 1px solid #ebdcc5;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(58, 35, 21, 0.15), 0 2px 6px rgba(0,0,0,0.04);
+  padding: 6px;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.user-profile-dropdown.is-open {
+  display: flex;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-dropdown-header {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fbf7ef;
+  border-radius: 9px;
+  margin-bottom: 4px;
+}
+
+.dropdown-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #560110;
+  line-height: 1.2;
+}
+
+.dropdown-user-role {
+  font-size: 10.5px;
+  color: #8c7e70;
+  margin-top: 2px;
+}
+
+.dropdown-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #27734b;
+  background: #e6f4ec;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.dropdown-status-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #27734b;
+}
+
+.user-dropdown-divider {
+  height: 1px;
+  background: #f0e6d8;
+  margin: 4px 0;
+}
+
+.user-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdown-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a2d18;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.dropdown-menu-item svg {
+  width: 16px;
+  height: 16px;
+  stroke: #8c7e70;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  transition: stroke 0.15s ease;
+}
+
+.dropdown-menu-item:hover {
+  background: #fbf5eb;
   color: #560110;
 }
 
-.topbar-user-avatar {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #560110;
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 9.5px;
-  font-weight: 700;
+.dropdown-menu-item:hover svg {
+  stroke: #560110;
 }
 
-.topbar-logout-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #7a1526;
+.dropdown-logout-item {
+  color: #b52b27;
+}
+
+.dropdown-logout-item svg {
+  stroke: #b52b27;
+}
+
+.dropdown-logout-item:hover {
   background: #fff4f2;
-  border: 1px solid #ffd7d2;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  color: #921e1a;
 }
 
-.topbar-logout-btn svg {
-  width: 14px;
-  height: 14px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-}
-
-.topbar-logout-btn:hover {
-  background: #560110;
-  color: #ffffff;
-  border-color: #560110;
+.dropdown-logout-item:hover svg {
+  stroke: #921e1a;
 }
 
 /* RESPONSIVE MEDIA QUERIES */
@@ -2467,10 +2616,44 @@ input[type="password"].login-input.has-error {
  <a class="nav" data-page="Price Catalog"><svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 7a3 3 0 0 1 3-3v16a3 3 0 0 1-3-3z"/></svg><span>Price Catalog</span></a>
  <div class="navgroup">SYSTEM</div>
   <a class="nav" data-page="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/></svg><span>Settings</span></a>
- <a class="nav nav-logout" onclick="trivenaSignOut()" title="Sign out of TRIVENA" style="color:#ffb4a2 !important;margin-top:10px;border-top:1px solid rgba(255,255,255,0.12);padding-top:12px"><svg viewBox="0 0 24 24" style="stroke:#ffb4a2 !important"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span></a>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
-<main class="main"><header class="topbar"><div class="topleft"><button class="side-toggle" onclick="toggleSidebar()" title="Collapse sidebar">☰</button><div class="crumb">TRIVENA <span style="color:#c7bcae"> / </span> <b id="crumb">Dashboard</b></div></div><div class="topbar-user-area"><div class="topbar-user-badge"><span class="topbar-user-avatar">TA</span><span>trivenaadmin</span></div><button class="topbar-logout-btn" onclick="trivenaSignOut()" title="Sign out of TRIVENA"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></button></div></header><section class="content" id="app"></section></main>
+<main class="main"><header class="topbar"><div class="topleft"><button class="side-toggle" onclick="toggleSidebar()" title="Collapse sidebar">☰</button><div class="crumb">TRIVENA <span style="color:#c7bcae"> / </span> <b id="crumb">Dashboard</b></div></div><div class="topbar-profile-container" id="topbarProfileContainer">
+  <button type="button" class="topbar-profile-btn" onclick="toggleUserDropdown(event)" id="userDropdownTrigger" aria-expanded="false" aria-haspopup="true" title="Account Menu">
+    <span class="user-avatar-badge">TA</span>
+    <span class="user-profile-name">trivenaadmin</span>
+    <svg class="dropdown-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  
+  <div class="user-profile-dropdown" id="userProfileDropdown">
+    <div class="user-dropdown-header">
+      <div class="dropdown-user-info">
+        <strong class="dropdown-user-name">trivenaadmin</strong>
+        <span class="dropdown-user-role">System Administrator</span>
+      </div>
+      <span class="dropdown-status-badge">Online</span>
+    </div>
+    <div class="user-dropdown-divider"></div>
+    <div class="user-dropdown-menu">
+      <button type="button" class="dropdown-menu-item" onclick="handleUserMenuNav('Settings', 'profile')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/></svg>
+        <span>Business Profile</span>
+      </button>
+      <button type="button" class="dropdown-menu-item" onclick="handleUserMenuNav('Settings', 'security')">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Security &amp; Password</span>
+      </button>
+    </div>
+    <div class="user-dropdown-divider"></div>
+    <div class="user-dropdown-menu">
+      <button type="button" class="dropdown-menu-item dropdown-logout-item" onclick="trivenaSignOut()">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Sign out</span>
+      </button>
+    </div>
+  </div>
+</div>
+</header><section class="content" id="app"></section></main>
 <div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modtitle">Add Product</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modbody"></div><div id="modfoot" class="modalfoot"></div></div></div><div class="toast" id="toast"></div>
 <script>
 
@@ -2722,6 +2905,48 @@ function toggleFieldPwd(id, btn) {
     btn.title = 'Show password';
   }
 }
+
+
+// Profile Menu Dropdown Controller
+function toggleUserDropdown(e) {
+  if (e) e.stopPropagation();
+  const dropdown = document.getElementById('userProfileDropdown');
+  const trigger = document.getElementById('userDropdownTrigger');
+  if (!dropdown || !trigger) return;
+  const isOpen = dropdown.classList.contains('is-open');
+  if (isOpen) {
+    dropdown.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+  } else {
+    dropdown.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function closeUserDropdown() {
+  const dropdown = document.getElementById('userProfileDropdown');
+  const trigger = document.getElementById('userDropdownTrigger');
+  if (dropdown) dropdown.classList.remove('is-open');
+  if (trigger) trigger.setAttribute('aria-expanded', 'false');
+}
+
+function handleUserMenuNav(page, tab) {
+  closeUserDropdown();
+  if (typeof go === 'function') {
+    go(page);
+    if (tab && typeof showSettingsTab === 'function') {
+      setTimeout(() => showSettingsTab(tab), 50);
+    }
+  }
+}
+
+// Global click outside listener to auto-close dropdown
+window.addEventListener('click', (e) => {
+  const container = document.getElementById('topbarProfileContainer');
+  if (container && !container.contains(e.target)) {
+    closeUserDropdown();
+  }
+});
 
 // Hook auth check into lifecycle
 if (document.readyState === 'loading') {
