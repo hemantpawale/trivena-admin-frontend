@@ -1,45 +1,131 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# TRIVENA — Business Management Platform (Saree Retail OS)
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
-
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
-
----
-
-## Edit a file
-
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
-
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+> **Timeless. Elegant. Yours.**  
+> Full-Stack Saree Retail & Inventory Management Platform built with React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, and Supabase PostgreSQL.
 
 ---
 
-## Create a file
+## 💎 Features & Platform Modules
 
-Next, you’ll add a new file to this repository.
+### 1. Dashboard (`src/pages/Dashboard.tsx`)
+- Real-time business metrics calculated directly from database records (no hardcoded data).
+- KPI Cards: Total Saree Records, Available Stock, Sold Sarees, Total Purchase Value, Total Selling Revenue, Total Expenses, Net Profit.
+- Interactive Recharts:
+  - Inventory breakdown by Saree Type
+  - Stock vs Sold distribution ratio
+- Dynamic multi-filter bar: Filter by Vendor, Saree Type, or Stock Status.
+- Recent Purchases and Sales activity tables with one-click navigation.
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
+### 2. Purchase Details (`src/pages/PurchaseDetails.tsx`)
+- Import Excel workbooks (`.xlsx`, `.xls`) with smart header auto-detection (SKU, Code, Type, Pattern, Color, Vendor, Purchase).
+- Pre-import Expense Configuration Modal: configure per-piece expenses (Tag, Delivery Bag, Shipping, Branding) with automatic landing cost calculation.
+- Download standard TRIVENA purchase Excel template.
+- Saree inventory register with full CRUD, search across all columns, column-specific filters, sorting, dynamic serial numbers, and Excel/CSV export.
+- **Strict Business Rule**: Unique Saree Code constraint enforced.
 
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+### 3. Selling Details (`src/pages/SellingDetails.tsx`)
+- Dedicated saree sales management workflow:
+  1. Enter saree Code from purchases.
+  2. Auto-fetch product specifications, purchase price, and landing cost.
+  3. Validate against duplicates: **One saree Code can only be sold once**.
+  4. Display margin %, calculated tag price, custom tag price override, and actual selling price.
+  5. Automatically compute discount amount, discount %, and net profit.
+- Sales register with customer tracking, filters, pagination, and Excel export.
+
+### 4. Expense Register (`src/pages/Expenses.tsx`)
+- Professional Add Expense modal with real-time dynamic total preview:
+  - Subtotal = Quantity × Per-Quantity Cost
+  - Discount Amount = Subtotal × Discount %
+  - GST Amount = (Subtotal - Discount) × GST %
+  - Total Expense = Subtotal - Discount + GST
+- Complete operational cost register with payment account tracking and Excel export.
+
+### 5. Price Tag Generator (`src/pages/PriceTag.tsx`)
+- High-resolution 60 × 90 mm TRIVENA tag artwork canvas.
+- Batch printing: queue multiple distinct saree tags into one print run.
+- Real-time live tag preview updating synchronously as you type.
+- Print-only layout isolated via CSS `@media print` (admin interface is completely hidden; only authentic 60×90mm tags print).
+
+### 6. Invoice Management (`src/pages/Invoice.tsx`)
+- Purchase bill register with HSN codes, quantity, cost, GST %, and delivery charges.
+- Payment status tracking (Paid, Unpaid, Partial).
+- Invoice voucher document upload (PDF, PNG, JPG) with instant download link.
+- **Strict Rule**: Invoices do not modify inventory unless explicitly imported.
+
+### 7. Master Settings (`src/pages/Master.tsx`)
+- 6 Configuration sections:
+  1. **SKU & Defaults**: Brand code (`TR`), product prefix (`TRIS`), default margin %, default expenses, discount %, low stock alert.
+  2. **Patterns**: Pattern catalog with live usage count.
+  3. **Colors**: Color catalog with live usage count.
+  4. **Product Types**: Saree types with live usage count.
+  5. **Vendors**: Supplier directory with contact, city, and GST number.
+  6. **Backup & Data**: Export full JSON database backups and restore from archives.
+- **Deletion Protection**: Master items currently linked to active inventory or sales records cannot be deleted accidentally.
+
+### 8. Price Catalog (`src/pages/PriceCatalog.tsx`)
+- Client-facing and wholesale price list with suggested tag prices and live availability status.
 
 ---
 
-## Clone a repository
+## 🚀 Quick Start Guide
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
+### 1. Prerequisites
+- Node.js 18+ (tested on Node v20/v22/v26)
+- npm or pnpm
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+### 2. Installation
+```bash
+# Clone or navigate to the project directory
+cd trivena
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+# Install dependencies
+npm install
+```
+
+### 3. Supabase Database Setup
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open the **SQL Editor** in your Supabase dashboard.
+3. Copy and run the entire SQL migration script from `supabase/migrations/001_initial_schema.sql`.
+4. Copy your project URL and anon public key into `.env`:
+   ```env
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   ```
+5. *(Optional)* If you run without Supabase credentials, the app automatically runs in **Local DB Mode** with browser persistence, allowing full offline operation!
+
+### 4. Run Development Server
+```bash
+npm run dev
+```
+
+### 5. Production Build
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 📐 Business Calculation Formulas
+
+```
+Landing Cost     = Purchase Price + Expense Snapshot
+Margin Amount    = Landing Cost × (1 + Margin% / 100)
+Calculated Price = Margin Amount + Extra Expenses
+Tag Price        = User Manual Override OR Calculated Price
+Discount Amount  = Tag Price − Actual Selling Price
+Discount %       = (Discount Amount / Tag Price) × 100
+Profit           = Actual Selling Price − Purchase Price − Expense Snapshot
+```
+
+---
+
+## 🎨 Brand Design Tokens
+
+- **Chocolate Brown**: `#4a2d18` (Sidebar, headings, primary branding)
+- **Trivena Gold**: `#c99b45` (Primary action buttons, active indicators)
+- **Burgundy Accent**: `#560110` (Highlight metrics, destructive badges)
+- **Warm Ivory Background**: `#f5f1ea`
+- **Card Sub-background**: `#faf6ee`
+- **Headings Font**: Playfair Display / Georgia (serif)
+- **Body Font**: Inter (sans-serif)
