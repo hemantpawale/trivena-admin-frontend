@@ -616,7 +616,7 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudfl
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{min-width:220px;flex:1}.field,select,input[type=text],input[type=number],input[type=date]{border:1px solid #e5ddd1;background:#fff;border-radius:8px;padding:10px 12px;color:var(--ink);font:inherit;outline:none}.field:focus,input:focus,select:focus{border-color:#c49a4c;box-shadow:0 0 0 3px #c49a4c22}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:900px}th{background:#f8f4ed;color:#786447;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:12px 13px;white-space:nowrap}td{padding:12px 13px;border-top:1px solid #f0ebe3;white-space:nowrap;font-size:12px}tbody tr:hover{background:#fcfaf6}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#f4ead7;color:#886329;font-size:11px;font-weight:700}.pill.green{background:#e6f4ec;color:#27734b}.money{font-variant-numeric:tabular-nums;font-weight:700}.right{text-align:right}.empty{text-align:center;padding:40px;color:var(--muted)}
 .two{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.formgroup{display:flex;flex-direction:column;gap:6px}.formgroup label{font-size:12px;color:#776b5d;font-weight:700}.note{background:#fbf5e9;border:1px solid #ead9b8;color:#765b2f;padding:13px;border-radius:9px;font-size:12px;line-height:1.55}
-.uploadzone{border:1.5px dashed #d6bd8e;background:#fcfaf6;border-radius:12px;padding:28px;text-align:center}.uploadzone strong{display:block;color:var(--brown);margin:8px 0}.uploadzone input{max-width:260px}.modalback{position:fixed;inset:0;background:#1f160fc0;display:none;align-items:center;justify-content:center;z-index:10;padding:20px}.modal{background:#fff;border-radius:15px;padding:24px;width:min(760px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.close{border:0;background:#f5eee2;border-radius:8px;padding:8px 12px;cursor:pointer}
+.uploadzone{border:1.5px dashed #d6bd8e;background:#fcfaf6;border-radius:12px;padding:28px;text-align:center}.uploadzone strong{display:block;color:var(--brown);margin:8px 0}.uploadzone input{max-width:260px}.modalback{position:fixed;inset:0;background:rgba(31,22,15,0.76);display:none;align-items:center;justify-content:center;z-index:99999!important;padding:16px;backdrop-filter:blur(2px);box-sizing:border-box}.modal{background:#fff;border-radius:15px;padding:24px;width:min(760px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.close{border:0;background:#f5eee2;border-radius:8px;padding:8px 12px;cursor:pointer}
 .rowactions{display:flex;gap:5px}.actionbtn{border:1px solid #eadcc3;background:#fbf6ed;color:#765426;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer}.actionbtn.danger{color:#b34236;border-color:#efd2ce;background:#fff7f6}.toast{position:fixed;right:24px;bottom:24px;background:#2f261d;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:20}
 @media(max-width:1000px){.sidebar{width:220px}.main{margin-left:220px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media(max-width:700px){.sidebar{width:70px;padding:15px 7px}.brand{padding:4px 2px 20px;justify-content:center}.brandtext,.navgroup,.nav span{display:none}.logo{width:48px;height:48px}.nav{justify-content:center;padding:14px 5px}.main{margin-left:70px}.content{padding:20px 14px}.topbar{padding:0 16px}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr 1fr}.pagehead{flex-direction:column}}
@@ -4483,6 +4483,228 @@ input[type="password"].login-input.has-error {
   color: #560110;
 }
 
+
+/* ─── TRIVENA MASTER & EXHIBITION SPACE OPTIMIZATION & LUXURY STYLES ─── */
+/* Fix Modal z-index above all navigation */
+.modalback {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(31, 22, 15, 0.76) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+  padding: 16px !important;
+  backdrop-filter: blur(2px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Master Space-Optimized Table matching Inventory design */
+.master-table-wrap {
+  border: 1px solid #e5ddd1 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  overflow-x: auto !important;
+  box-shadow: 0 1px 3px rgba(42, 32, 24, 0.04) !important;
+  margin-top: 8px !important;
+  max-height: calc(100vh - 360px) !important;
+}
+.master-values-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-family: Inter, system-ui, sans-serif !important;
+}
+.master-values-table thead tr {
+  background: #f5eee2 !important;
+}
+.master-values-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+  background: #f5eee2 !important;
+  color: #5c5246 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 10px 14px !important;
+  border-bottom: 2px solid #e5ddd1 !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+}
+.master-values-table td {
+  padding: 9px 14px !important;
+  font-size: 12.5px !important;
+  color: #2a2018 !important;
+  border-bottom: 1px solid #f0e6d6 !important;
+  vertical-align: middle !important;
+}
+.master-values-table tbody tr:hover {
+  background: #fbf7ee !important;
+}
+.master-values-table tbody tr.row-selected {
+  background: #fdf3e7 !important;
+}
+.master-values-table th.select-col,
+.master-values-table td.select-col {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  text-align: center !important;
+  padding: 8px 10px !important;
+}
+.master-values-table th.col-sr,
+.master-values-table td.col-sr {
+  width: 60px !important;
+  min-width: 55px !important;
+  max-width: 70px !important;
+  text-align: left !important;
+  color: #8b7c6b !important;
+  font-size: 12px !important;
+}
+.master-values-table th.col-name,
+.master-values-table td.col-name {
+  width: auto !important;
+  min-width: 180px !important;
+  text-align: left !important;
+}
+.master-values-table th.col-code,
+.master-values-table td.col-code {
+  width: 110px !important;
+  min-width: 90px !important;
+  text-align: left !important;
+}
+.master-values-table th.col-used,
+.master-values-table td.col-used {
+  width: 130px !important;
+  min-width: 110px !important;
+  text-align: left !important;
+}
+.master-values-table th.col-actions,
+.master-values-table td.col-actions {
+  width: 180px !important;
+  min-width: 170px !important;
+  text-align: right !important;
+}
+.master-color-dot {
+  display: inline-block !important;
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  vertical-align: middle !important;
+  margin-right: 8px !important;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.1) !important;
+  flex-shrink: 0 !important;
+}
+.master-usage-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 12px !important;
+  color: #635647 !important;
+}
+
+/* Exhibition Module Styling */
+.exhibition-table-wrap {
+  border: 1px solid #e5ddd1 !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  overflow-x: auto !important;
+  box-shadow: 0 1px 3px rgba(42, 32, 24, 0.04) !important;
+  margin-top: 10px !important;
+}
+.exhibition-table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-family: Inter, system-ui, sans-serif !important;
+}
+.exhibition-table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2 !important;
+  background: #f5eee2 !important;
+  color: #5c5246 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 11px 14px !important;
+  border-bottom: 2px solid #e5ddd1 !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+}
+.exhibition-table td {
+  padding: 9px 14px !important;
+  font-size: 12.5px !important;
+  color: #2a2018 !important;
+  border-bottom: 1px solid #f0e6d6 !important;
+  vertical-align: middle !important;
+}
+.exhibition-table tbody tr:hover {
+  background: #fbf7ee !important;
+}
+.exhibition-table tbody tr.row-selected {
+  background: #fdf3e7 !important;
+}
+.exh-city-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 8px !important;
+  border-radius: 12px !important;
+  background: #fdf5e7 !important;
+  border: 1px solid #ebd7b3 !important;
+  color: #7a541f !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+.exh-date-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  color: #493c31 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+.exh-status-tag {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.4px !important;
+}
+.exh-status-tag.active {
+  background: #e6f4ea !important;
+  color: #137333 !important;
+  border: 1px solid #ceead6 !important;
+}
+.exh-status-tag.upcoming {
+  background: #fef7e0 !important;
+  color: #b06000 !important;
+  border: 1px solid #fce8b2 !important;
+}
+.exh-status-tag.completed {
+  background: #f1f3f4 !important;
+  color: #5f6368 !important;
+  border: 1px solid #dadce0 !important;
+}
+.tel-link {
+  color: #560110 !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+.tel-link:hover {
+  text-decoration: underline !important;
+  color: #8b1e35 !important;
+}
+
 </style></head>
 <body>
 
@@ -4600,6 +4822,7 @@ input[type="password"].login-input.has-error {
  <a class="nav" data-page="Price Tag"><svg viewBox="0 0 24 24"><path d="M20 13 11 22 2 13V4h9z"/><circle cx="7" cy="9" r="1.5"/></svg><span>Price Tag</span></a>
  <a class="nav" data-page="Price Catalog"><svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 7a3 3 0 0 1 3-3v16a3 3 0 0 1-3-3z"/></svg><span>Price Catalog</span></a>
  <a class="nav" data-page="Inventory"><svg viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Inventory</span></a>
+ <a class="nav" data-page="Exhibition"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg><span>Exhibition</span></a>
  <div class="navgroup">SYSTEM</div>
   <a class="nav" data-page="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h5v2l2 1 2-1 2 4-2 1z"/></svg><span>Settings</span></a>
 </aside>
@@ -5241,6 +5464,11 @@ function bulkDeleteFromTable(btn){
    });
    persistMasterLists();
    persistMasterCodes();
+  } else if (kind === 'exhibition') {
+   const idsToDelete = new Set(items.map(x => String(x.value || '').trim()));
+   exhibitions = exhibitions.filter(e => !idsToDelete.has(String(e.id)));
+   persistExhibitions();
+   if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
   } else if (kind === 'inventory') {
    const codesToDelete = new Set(items.map(x => String(x.value || '').trim().toUpperCase()).filter(Boolean));
    const indicesToDelete = new Set(items.map(x => x.index).filter(idx => !isNaN(idx) && idx >= 0));
@@ -5300,7 +5528,7 @@ function bulkDeleteInventory() {
 }
 
 
-function render(){if(!persistCoreData())console.warn('Some changes could not be saved. Export a backup.');let app=document.getElementById('app');if(current==='Dashboard')app.innerHTML=dashboard();else if(current==='Purchase Details')app.innerHTML=purchasePage();else if(current==='Settings')app.innerHTML=settingsPage();else if(current==='Expenses')app.innerHTML=expensesPage();else if(current==='Selling Details')app.innerHTML=sellingPage();else if(current==='Master')app.innerHTML=masterPage();else if(current==='Price Tag')app.innerHTML=pricePage();else if(current==='Price Catalog')app.innerHTML=catalogPage();else if(current==='Invoice')app.innerHTML=invoicePage();else if(current==='Inventory')app.innerHTML=inventoryPage()}
+function render(){if(!persistCoreData())console.warn('Some changes could not be saved. Export a backup.');let app=document.getElementById('app');if(current==='Dashboard')app.innerHTML=dashboard();else if(current==='Purchase Details')app.innerHTML=purchasePage();else if(current==='Settings')app.innerHTML=settingsPage();else if(current==='Expenses')app.innerHTML=expensesPage();else if(current==='Selling Details')app.innerHTML=sellingPage();else if(current==='Master')app.innerHTML=masterPage();else if(current==='Price Tag')app.innerHTML=pricePage();else if(current==='Price Catalog')app.innerHTML=catalogPage();else if(current==='Invoice')app.innerHTML=invoicePage();else if(current==='Inventory')app.innerHTML=inventoryPage();else if(current==='Exhibition')app.innerHTML=exhibitionPage()}
 let dashboardFilters={vendor:'',type:'',status:'all'};
 function getDashboardData(){
  const soldCodes=new Set(selling.map(x=>String(x.code||'').trim().toUpperCase()));
@@ -7050,9 +7278,19 @@ const trivenaPagi = {
     } else if (key === 'invoice') {
       const tbody = document.getElementById('invoiceTableBody');
       if (tbody) this.paginateRows(tbody, 'invoice');
-    } else if (key === 'master') {
-      const tbody = document.querySelector('.master-values-table tbody');
-      if (tbody) this.paginateRows(tbody, 'master');
+    } else if (key === 'exhibition') {
+      if (typeof render === 'function' && typeof current !== 'undefined' && current === 'Exhibition') render();
+    } else if (key.startsWith('master_') || key === 'master') {
+      const kind = key.startsWith('master_') ? key.replace('master_', '') : (typeof masterTab !== 'undefined' ? (masterTab === 'colors' ? 'color' : masterTab === 'patterns' ? 'pattern' : masterTab === 'types' ? 'type' : masterTab === 'vendors' ? 'vendor' : 'product') : 'color');
+      const container = document.getElementById('masterTableContainer_' + kind);
+      if (container && typeof renderMasterTableAndPagination === 'function') {
+        const titles = { pattern: 'Patterns', color: 'Colors', type: 'Product types', vendor: 'Vendors', product: 'Products' };
+        container.innerHTML = renderMasterTableAndPagination(kind, titles[kind] || 'Records');
+        const wrap = container.querySelector('.tablewrap');
+        if (wrap && typeof updateBulkToolbar === 'function') updateBulkToolbar(wrap);
+      } else if (typeof render === 'function' && typeof current !== 'undefined' && current === 'Master') {
+        render();
+      }
     }
   }
 };
@@ -7077,33 +7315,203 @@ function syncMasterColorPicker(source){
  let value=source==='picker'?picker.value:hex.value.trim();
  if(/^#[0-9a-f]{6}$/i.test(value)){picker.value=value;hex.value=value.toUpperCase();preview.style.background=value}
 }
-function masterListTab(kind,title){
- const values=masterValues(kind).map(v => String(v || '').trim()).filter(Boolean),fieldLabel=kind==='type'?'Product type':kind==='pattern'?'Pattern':kind==='color'?'Color':'Vendor';
- const rows=values.map((v,i)=>{
-  const nProducts = (typeof products !== 'undefined' ? products : []).filter(p => String(p[masterField(kind)] || '').trim().toLowerCase() === String(v).toLowerCase()).length;
-  const nInventory = (typeof inventoryRecords !== 'undefined' ? inventoryRecords : []).filter(p => String(p[masterField(kind)] || '').trim().toLowerCase() === String(v).toLowerCase()).length;
-  const n = Math.max(nProducts, nInventory);
-  return `<tr data-master-search="${escapeMaster((v+' '+masterCodeFor(kind,v)).toLowerCase())}">
-   <td class="select-col"><input class="row-select" type="checkbox" data-kind="master-${kind}" data-value="${escapeMaster(v)}" onchange="updateBulkToolbar(this.closest('.tablewrap'))" aria-label="Select ${escapeMaster(v)}"></td>
-   <td>${i+1}</td><td><b>${kind==='color'?`<span class="master-color-dot" style="background:${safeMasterColor(masterColorFor(v))}"></span>`:''}${escapeMaster(v)}</b></td><td><span class="master-code-pill">${escapeMaster(masterCodeFor(kind,v))}</span></td>
-   <td>${n} product${n===1?'':'s'}</td>
-   <td class="master-row-actions"><button class="master-icon-btn" title="View linked products" onclick="viewMasterValue('${kind}','${encodeURIComponent(v)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="master-icon-btn" title="Edit ${fieldLabel}" onclick="editMasterValue('${kind}','${encodeURIComponent(v)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19.8 7.7a2.1 2.1 0 0 0-3-3L4 16.5Z"/><path d="m14.8 6.7 3 3"/></svg></button><button class="master-icon-btn danger" title="Delete ${fieldLabel}" aria-label="Delete ${fieldLabel}" onclick="deleteMasterValue('${kind}','${encodeURIComponent(v)}')"><svg class="master-delete-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14M10 10v7m4-7v7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
-  </tr>`;
- }).join('');
- return `<div class="master-list-page">
-  <div class="master-toolbar"><div><h2 style="margin:0">${title} <small class="master-total-count">(${values.length})</small></h2><p class="master-section-note" style="margin:5px 0 0">Manage ${title.toLowerCase()} and their codes used in product SKUs.</p></div><button class="btn gold" onclick="openMasterValue('${kind}')">＋ Add ${fieldLabel}</button></div>
-  <div class="table-tools"><div class="table-filter-group"><input id="masterSearch_${kind}" type="search" placeholder="Search ${title.toLowerCase()}" oninput="filterMasterValues('${kind}')"><select aria-label="Filter column" disabled><option>All columns</option></select></div><div class="bulk-tools"><span class="bulk-count">0 selected</span><button class="bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button></div></div>
-  <div class="tablewrap master-table-wrap"><table class="master-values-table"><thead><tr><th class="select-col"><input class="row-select select-all" type="checkbox" onchange="toggleTableSelectAll(this)" aria-label="Select all visible ${title.toLowerCase()}"></th><th>No.</th><th>Name</th><th>Code</th><th>Used in</th><th>Actions</th></tr></thead><tbody id="masterRows_${kind}">${rows||`<tr><td colspan="6" class="master-no-results">No ${title.toLowerCase()} found. Add your first value.</td></tr>`}</tbody></table></div>
-  <div id="masterSearchEmpty_${kind}" class="master-no-results" style="display:none">No matching ${title.toLowerCase()}.</div>
-  <div class="master-list-foot">Codes are used as SKU segments. Updating a name or code here updates the linked Master record; existing SKU strings are preserved.</div>
- </div>`;
+let masterSearchQueries = { pattern: '', color: '', type: '', vendor: '', product: '' };
+
+function renderMasterTableAndPagination(kind, title) {
+  const isProd = kind === 'product';
+  const allValues = isProd
+    ? (typeof products !== 'undefined' ? products : [])
+    : masterValues(kind).map(v => String(v || '').trim()).filter(Boolean);
+
+  const q = (masterSearchQueries[kind] || '').trim().toLowerCase();
+  const fieldLabel = kind === 'type' ? 'Product type' : kind === 'pattern' ? 'Pattern' : kind === 'color' ? 'Color' : kind === 'vendor' ? 'Vendor' : 'Product';
+
+  const filtered = q ? allValues.filter(v => {
+    if (isProd) {
+      const matchStr = ((v.code || '') + ' ' + (v.sku || '') + ' ' + (v.type || '') + ' ' + (v.pattern || '') + ' ' + (v.color || '') + ' ' + (v.vendor || '')).toLowerCase();
+      return matchStr.includes(q);
+    }
+    const code = (typeof masterCodeFor === 'function' ? masterCodeFor(kind, v) : '').toLowerCase();
+    return String(v).toLowerCase().includes(q) || code.includes(q);
+  }) : allValues;
+
+  const key = 'master_' + kind;
+  const s = (typeof trivenaPagi !== 'undefined') ? trivenaPagi.getState(key, 25) : { page: 1, pageSize: 25 };
+  const total = filtered.length;
+  const pageSize = s.pageSize;
+  const totalPages = pageSize === -1 ? 1 : Math.max(1, Math.ceil(total / pageSize));
+  if (s.page > totalPages) s.page = totalPages;
+  const curPage = s.page;
+  const startIdx = total === 0 ? 0 : (pageSize === -1 ? 1 : (curPage - 1) * pageSize + 1);
+  const endIdx = pageSize === -1 ? total : Math.min(curPage * pageSize, total);
+  const pagedList = pageSize === -1 ? filtered : filtered.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+  let rowsHtml = '';
+  if (isProd) {
+    rowsHtml = pagedList.map((p, idx) => {
+      const origIdx = products.indexOf(p);
+      const rowNum = (curPage - 1) * (pageSize === -1 ? 0 : pageSize) + idx + 1;
+      return `<tr data-master-search="${escapeMaster(((p.code || '') + ' ' + (p.sku || '') + ' ' + (p.type || '') + ' ' + (p.pattern || '') + ' ' + (p.color || '') + ' ' + (p.vendor || '')).toLowerCase())}">
+        <td class="select-col"><input class="row-select" type="checkbox" data-kind="product" data-index="${origIdx}" onchange="updateBulkToolbar(this.closest('.tablewrap'))" aria-label="Select ${escapeMaster(p.code)}"></td>
+        <td class="col-sr">${rowNum}</td>
+        <td><b>${escapeMaster(p.sku || '—')}</b></td>
+        <td><span class="master-code-pill">${escapeMaster(p.code || '—')}</span></td>
+        <td>${escapeMaster(p.type || '—')}</td>
+        <td>${escapeMaster(p.pattern || '—')}</td>
+        <td><div style="display:inline-flex;align-items:center;gap:6px;"><span class="master-color-dot" style="background:${safeMasterColor(masterColorFor(p.color))}"></span><span>${escapeMaster(p.color || '—')}</span></div></td>
+        <td>${escapeMaster(p.vendor || '—')}</td>
+        <td class="money">${money(p.purchase)}</td>
+        <td class="col-actions" style="text-align:right;">
+          <div class="rowactions" style="justify-content:flex-end;">
+            <button type="button" class="actionbtn" onclick="openDetails(${origIdx})" title="View Product">View</button>
+            <button type="button" class="actionbtn" onclick="openEdit(${origIdx})" title="Edit Product">Edit</button>
+            <button type="button" class="actionbtn danger" onclick="deleteRecord('product',${origIdx})" title="Delete Product">Delete</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  } else {
+    rowsHtml = pagedList.map((v, idx) => {
+      const rowNum = (curPage - 1) * (pageSize === -1 ? 0 : pageSize) + idx + 1;
+      const nProducts = (typeof products !== 'undefined' ? products : []).filter(p => String(p[masterField(kind)] || '').trim().toLowerCase() === String(v).toLowerCase()).length;
+      const nInventory = (typeof inventoryRecords !== 'undefined' ? inventoryRecords : []).filter(p => String(p[masterField(kind)] || '').trim().toLowerCase() === String(v).toLowerCase()).length;
+      const n = Math.max(nProducts, nInventory);
+      return `<tr data-master-search="${escapeMaster((v + ' ' + masterCodeFor(kind, v)).toLowerCase())}">
+        <td class="select-col"><input class="row-select" type="checkbox" data-kind="master-${kind}" data-value="${escapeMaster(v)}" onchange="updateBulkToolbar(this.closest('.tablewrap'))" aria-label="Select ${escapeMaster(v)}"></td>
+        <td class="col-sr">${rowNum}</td>
+        <td class="col-name">
+          <div style="display:inline-flex;align-items:center;gap:8px;">
+            ${kind === 'color' ? `<span class="master-color-dot" style="background:${safeMasterColor(masterColorFor(v))}"></span>` : ''}
+            <span style="font-weight:600;color:#2a2018;">${escapeMaster(v)}</span>
+          </div>
+        </td>
+        <td class="col-code"><span class="master-code-pill">${escapeMaster(masterCodeFor(kind, v))}</span></td>
+        <td class="col-used"><span class="master-usage-badge">${n} product${n === 1 ? '' : 's'}</span></td>
+        <td class="col-actions" style="text-align:right;">
+          <div class="rowactions" style="justify-content:flex-end;">
+            <button type="button" class="actionbtn" onclick="viewMasterValue('${kind}','${encodeURIComponent(v)}')" title="View linked products">View</button>
+            <button type="button" class="actionbtn" onclick="editMasterValue('${kind}','${encodeURIComponent(v)}')" title="Edit ${fieldLabel}">Edit</button>
+            <button type="button" class="actionbtn danger" onclick="deleteMasterValue('${kind}','${encodeURIComponent(v)}')" title="Delete ${fieldLabel}">Delete</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  if (!rowsHtml) {
+    const colCount = isProd ? 10 : 6;
+    rowsHtml = `<tr><td colspan="${colCount}" class="master-no-results">No matching ${title ? title.toLowerCase() : 'records'} found.</td></tr>`;
+  }
+
+  // Pagination controls matching Inventory
+  let pageButtonsHtml = '';
+  const makePagiNumBtn = (p, label, isActive = false) => {
+    return '<button type="button" class="trivena-clean-pagi-num' + (isActive ? ' active' : '') + '" onclick="trivenaPagi.setPage(&quot;' + key + '&quot;, ' + p + ')">' + label + '</button>';
+  };
+  const prevDisabled = curPage <= 1;
+  const nextDisabled = curPage >= totalPages;
+
+  pageButtonsHtml += '<button type="button" class="trivena-clean-pagi-arrow' + (prevDisabled ? ' disabled' : '') + '" ' + (prevDisabled ? 'disabled' : '') + ' onclick="trivenaPagi.setPage(&quot;' + key + '&quot;, ' + (curPage - 1) + ')" title="Previous Page">‹</button>';
+
+  let startP = Math.max(1, curPage - 1);
+  let endP = Math.min(totalPages, curPage + 1);
+  if (curPage === 1) endP = Math.min(totalPages, 3);
+  if (curPage === totalPages) startP = Math.max(1, totalPages - 2);
+
+  if (startP > 1) {
+    pageButtonsHtml += makePagiNumBtn(1, '1', curPage === 1);
+    if (startP > 2) pageButtonsHtml += '<span class="trivena-clean-pagi-ellipsis">...</span>';
+  }
+  for (let p = startP; p <= endP; p++) {
+    pageButtonsHtml += makePagiNumBtn(p, p, p === curPage);
+  }
+  if (endP < totalPages) {
+    if (endP < totalPages - 1) pageButtonsHtml += '<span class="trivena-clean-pagi-ellipsis">...</span>';
+    pageButtonsHtml += makePagiNumBtn(totalPages, totalPages, curPage === totalPages);
+  }
+  pageButtonsHtml += '<button type="button" class="trivena-clean-pagi-arrow' + (nextDisabled ? ' disabled' : '') + '" ' + (nextDisabled ? 'disabled' : '') + ' onclick="trivenaPagi.setPage(&quot;' + key + '&quot;, ' + (curPage + 1) + ')" title="Next Page">›</button>';
+
+  const pagiBarHtml = '<div class="trivena-clean-pagi-wrap">' +
+    '<div class="trivena-clean-pagi-left">' +
+      '<span>Showing <strong>' + startIdx + '</strong> to <strong>' + endIdx + '</strong> of <strong>' + total + '</strong> ' + (title ? title.toLowerCase() : 'records') + '</span>' +
+      '<span style="display:inline-flex;align-items:center;gap:4px;">' +
+        'Show ' +
+        '<select class="trivena-clean-pagi-select" onchange="trivenaPagi.setPageSize(&quot;' + key + '&quot;, this.value)">' +
+          [10, 25, 50, 100, -1].map(sz => '<option value="' + sz + '"' + (pageSize === sz ? ' selected' : '') + '>' + (sz === -1 ? 'All' : sz) + '</option>').join('') +
+        '</select>' +
+        ' per page' +
+      '</span>' +
+    '</div>' +
+    '<div class="trivena-clean-pagi-card">' +
+      pageButtonsHtml +
+    '</div>' +
+  '</div>';
+
+  const theadHtml = isProd
+    ? '<thead><tr><th class="select-col"><input class="row-select select-all" type="checkbox" onchange="toggleTableSelectAll(this)" aria-label="Select all visible products"></th><th class="col-sr">No.</th><th>SKU</th><th>Code</th><th>Product Type</th><th>Pattern / Fabric</th><th>Color</th><th>Vendor</th><th>Purchase</th><th class="col-actions" style="text-align:right;">Actions</th></tr></thead>'
+    : `<thead><tr><th class="select-col"><input class="row-select select-all" type="checkbox" onchange="toggleTableSelectAll(this)" aria-label="Select all visible ${title.toLowerCase()}"></th><th class="col-sr">No.</th><th class="col-name">Name</th><th class="col-code">Code</th><th class="col-used">Used in</th><th class="col-actions" style="text-align:right;">Actions</th></tr></thead>`;
+
+  return `
+    <div class="tablewrap master-table-wrap">
+      <table class="master-values-table">
+        ${theadHtml}
+        <tbody id="masterRows_${kind}">${rowsHtml}</tbody>
+      </table>
+    </div>
+    ${pagiBarHtml}
+  `;
 }
-function filterMasterValues(kind){
- const q=(document.getElementById('masterSearch_'+kind)?.value||'').trim().toLowerCase();
- const rows=[...document.querySelectorAll('#masterRows_'+kind+' tr[data-master-search]')];let shown=0;
- rows.forEach(r=>{const yes=r.dataset.masterSearch.includes(q);r.style.display=yes?'':'none';if(!yes){const c=r.querySelector('.row-select');if(c)c.checked=false}else shown++});
- const empty=document.getElementById('masterSearchEmpty_'+kind);if(empty)empty.style.display=rows.length&&shown===0?'block':'none';
- const wrap=document.querySelector('#masterRows_'+kind)?.closest('.tablewrap');if(wrap)updateBulkToolbar(wrap);
+
+function handleMasterSearch(kind, val, title) {
+  masterSearchQueries[kind] = val;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('master_' + kind);
+  const container = document.getElementById('masterTableContainer_' + kind);
+  if (container) {
+    container.innerHTML = renderMasterTableAndPagination(kind, title);
+    const wrap = container.querySelector('.tablewrap');
+    if (wrap && typeof updateBulkToolbar === 'function') updateBulkToolbar(wrap);
+  }
+}
+
+function masterListTab(kind, title) {
+  const values = masterValues(kind).map(v => String(v || '').trim()).filter(Boolean);
+  const fieldLabel = kind === 'type' ? 'Product type' : kind === 'pattern' ? 'Pattern' : kind === 'color' ? 'Color' : 'Vendor';
+  const query = masterSearchQueries[kind] || '';
+
+  return `<div class="master-list-page">
+    <div class="master-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px;">
+      <div>
+        <h2 style="margin:0;font:700 22px Georgia,serif;color:#560110;">${title} <small class="master-total-count" style="font-size:14px;color:#8c8275;font-weight:400;">(${values.length})</small></h2>
+        <p class="master-section-note" style="margin:4px 0 0;font-size:12.5px;color:#7a6d5f;">Manage ${title.toLowerCase()} and their codes used in product SKUs.</p>
+      </div>
+      <button class="btn gold" onclick="openMasterValue('${kind}')" style="box-shadow:0 2px 6px rgba(86,1,16,0.18);">＋ Add ${fieldLabel}</button>
+    </div>
+
+    <div class="table-tools master-table-tools" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 8px;flex-wrap:wrap;">
+      <div class="table-filter-group" style="position:relative;display:flex;align-items:center;min-width:240px;max-width:340px;flex:1;">
+        <span style="position:absolute;left:11px;color:#9b8c7b;pointer-events:none;font-size:13px;">🔍</span>
+        <input id="masterSearch_${kind}" type="search" placeholder="Search ${title.toLowerCase()}..." value="${escapeMaster(query)}" oninput="handleMasterSearch('${kind}', this.value, '${escapeMaster(title)}')" style="width:100%;height:38px;padding:0 12px 0 34px;border:1px solid #dcd1c2;border-radius:8px;background:#ffffff;font-size:12.5px;color:#2a2018;outline:none;box-sizing:border-box;">
+      </div>
+      <div class="bulk-tools" style="display:flex;align-items:center;gap:10px;">
+        <span class="bulk-count" style="font-size:12px;font-weight:600;color:#6d6255;">0 selected</span>
+        <button type="button" class="actionbtn danger bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>
+      </div>
+    </div>
+
+    <div id="masterTableContainer_${kind}">
+      ${renderMasterTableAndPagination(kind, title)}
+    </div>
+
+    <div class="master-list-foot" style="margin-top:14px;font-size:11.5px;color:#8c8275;line-height:1.5;">Codes are used as SKU segments. Updating a name or code here updates the linked Master record; existing SKU strings are preserved.</div>
+  </div>`;
+}
+
+function filterMasterValues(kind) {
+  const input = document.getElementById('masterSearch_' + kind);
+  if (input) {
+    const titles = { pattern: 'Patterns', color: 'Colors', type: 'Product types', vendor: 'Vendors', product: 'Products' };
+    handleMasterSearch(kind, input.value, titles[kind] || 'Records');
+  }
 }
 function openMasterValue(kind,oldEncoded=''){
  const modal=document.querySelector('#modalback .modal');
@@ -7178,20 +7586,684 @@ function deleteMasterValue(kind,encoded){
  delete masterCodes[masterCodeKey(kind,value)];
  persistMasterLists();persistMasterCodes();render();toast('Master value deleted; inventory records retained');
 }
+
+// ==========================================================================
+// TRIVENA EXHIBITION MODULE (SALES & FINANCE)
+// ==========================================================================
+let exhibitions = (() => {
+  try {
+    const raw = localStorage.getItem('trivena_exhibitions');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn('Failed to parse trivena_exhibitions', e);
+  }
+  return [
+    {
+      id: 'exh-101',
+      name: 'Royal Heritage Silk Expo 2026',
+      area: 'Bandra Kurla Complex (BKC)',
+      city: 'Mumbai',
+      fromDate: '2026-12-05',
+      toDate: '2026-12-08',
+      charges: 45000,
+      contactPerson: 'Sunita Sharma',
+      contactNumber: '9820145678',
+      notes: 'Premium Corner Stall A-12, Main Pavilion. Special focus on bridal silk.'
+    },
+    {
+      id: 'exh-102',
+      name: 'Pune Boutique & Handloom Festival',
+      area: 'Shivaji Nagar, Agriculture College Grounds',
+      city: 'Pune',
+      fromDate: '2026-12-18',
+      toDate: '2026-12-21',
+      charges: 28000,
+      contactPerson: 'Rahul Deshmukh',
+      contactNumber: '9422019845',
+      notes: 'Stall #34 near Central Stage. 3 saree display racks provided.'
+    },
+    {
+      id: 'exh-103',
+      name: 'The Grand Bridal & Zari Showcase',
+      area: 'JW Marriott Grand Ballroom, Senapati Bapat Rd',
+      city: 'Pune',
+      fromDate: '2027-01-10',
+      toDate: '2027-01-12',
+      charges: 55000,
+      contactPerson: 'Meera Kapur',
+      contactNumber: '9890123456',
+      notes: 'Luxury bridal buyer footfall, high margin Paithani & Tissue focus.'
+    }
+  ];
+})();
+
+function persistExhibitions() {
+  try {
+    localStorage.setItem('trivena_exhibitions', JSON.stringify(exhibitions));
+    return true;
+  } catch (e) {
+    console.error('Failed to persist exhibitions', e);
+    return false;
+  }
+}
+
+let exhibitionFilters = {
+  search: '',
+  segment: 'all',
+  city: 'all'
+};
+
+function formatExhibitionDate(dStr) {
+  if (!dStr) return '—';
+  try {
+    const parts = dStr.split('-');
+    if (parts.length === 3) {
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+    }
+    return dStr;
+  } catch (e) {
+    return dStr;
+  }
+}
+
+function getExhibitionStatus(exh) {
+  const today = new Date().toISOString().slice(0, 10);
+  if (exh.toDate && exh.toDate < today) return { label: 'Completed', cls: 'completed' };
+  if (exh.fromDate && exh.fromDate <= today && (!exh.toDate || exh.toDate >= today)) return { label: 'Active Now', cls: 'active' };
+  return { label: 'Upcoming', cls: 'upcoming' };
+}
+
+function setExhibitionSearch(val) {
+  exhibitionFilters.search = val;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionSegment(seg) {
+  exhibitionFilters.segment = seg;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionCity(city) {
+  exhibitionFilters.city = city;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+let exhibitionFilters = {
+  search: '',
+  city: 'all',
+  status: 'all',
+  timeline: 'all',
+  chargesRange: 'all',
+  sort: 'date-asc'
+};
+
+function resetExhibitionFilters() {
+  exhibitionFilters = {
+    search: '',
+    city: 'all',
+    status: 'all',
+    timeline: 'all',
+    chargesRange: 'all',
+    sort: 'date-asc'
+  };
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionStatus(status) {
+  exhibitionFilters.status = status;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionTimeline(timeline) {
+  exhibitionFilters.timeline = timeline;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionChargesRange(range) {
+  exhibitionFilters.chargesRange = range;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function setExhibitionSort(sort) {
+  exhibitionFilters.sort = sort;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('exhibition');
+  render();
+}
+
+function exhibitionPage() {
+  const all = Array.isArray(exhibitions) ? exhibitions : [];
+  const today = new Date().toISOString().slice(0, 10);
+
+  // Filter list with rich advance filters
+  let filtered = all.filter(e => {
+    // Search
+    if (exhibitionFilters.search) {
+      const q = exhibitionFilters.search.trim().toLowerCase();
+      const match = ((e.name || '') + ' ' + (e.area || '') + ' ' + (e.city || '') + ' ' + (e.contactPerson || '') + ' ' + (e.contactNumber || '') + ' ' + (e.notes || '')).toLowerCase();
+      if (!match.includes(q)) return false;
+    }
+
+    // City
+    if (exhibitionFilters.city !== 'all' && (e.city || '').toLowerCase() !== exhibitionFilters.city.toLowerCase()) return false;
+
+    // Status
+    const st = getExhibitionStatus(e).cls;
+    if (exhibitionFilters.status !== 'all' && st !== exhibitionFilters.status) return false;
+
+    // Timeline / Date
+    if (exhibitionFilters.timeline !== 'all') {
+      const from = e.fromDate || '';
+      const to = e.toDate || from;
+      const now = new Date();
+      const curMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+      const curYear = now.getFullYear().toString();
+      const ym = curYear + '-' + curMonth;
+
+      if (exhibitionFilters.timeline === 'this_month') {
+        if (!from.startsWith(ym) && !to.startsWith(ym)) return false;
+      } else if (exhibitionFilters.timeline === 'next_30') {
+        const d30 = new Date(now.getTime() + 30 * 86400000).toISOString().slice(0, 10);
+        if (from < today || from > d30) return false;
+      } else if (exhibitionFilters.timeline === 'next_90') {
+        const d90 = new Date(now.getTime() + 90 * 86400000).toISOString().slice(0, 10);
+        if (from < today || from > d90) return false;
+      } else if (exhibitionFilters.timeline === 'past') {
+        if (to >= today) return false;
+      }
+    }
+
+    // Charges Range
+    if (exhibitionFilters.chargesRange !== 'all') {
+      const c = Number(e.charges || 0);
+      if (exhibitionFilters.chargesRange === 'under_30k' && c >= 30000) return false;
+      if (exhibitionFilters.chargesRange === '30k_50k' && (c < 30000 || c > 50000)) return false;
+      if (exhibitionFilters.chargesRange === 'above_50k' && c <= 50000) return false;
+    }
+
+    return true;
+  });
+
+  // Sorting
+  const sortKey = exhibitionFilters.sort || 'date-asc';
+  filtered.sort((a, b) => {
+    if (sortKey === 'date-asc') return String(a.fromDate || '').localeCompare(String(b.fromDate || ''));
+    if (sortKey === 'date-desc') return String(b.fromDate || '').localeCompare(String(a.fromDate || ''));
+    if (sortKey === 'charges-desc') return (Number(b.charges || 0)) - (Number(a.charges || 0));
+    if (sortKey === 'charges-asc') return (Number(a.charges || 0)) - (Number(b.charges || 0));
+    if (sortKey === 'name-asc') return String(a.name || '').localeCompare(String(b.name || ''));
+    if (sortKey === 'city-asc') return String(a.city || '').localeCompare(String(b.city || ''));
+    return 0;
+  });
+
+  const cities = [...new Set(all.map(e => (e.city || '').trim()).filter(Boolean))].sort();
+
+  // Active filter chips
+  const activeChips = [];
+  if (inventoryFilters.search) {
+    activeChips.push({ label: 'Search: "' + escapeMaster(inventoryFilters.search) + '"', clear: 'setInventorySearch(&quot;&quot;)' });
+  }
+  if (inventoryFilters.vendor) {
+    activeChips.push({ label: 'Vendor: ' + escapeMaster(inventoryFilters.vendor), clear: 'setInventoryVendor(&quot;&quot;)' });
+  }
+  if (inventoryFilters.pattern) {
+    activeChips.push({ label: 'Fabric: ' + escapeMaster(inventoryFilters.pattern), clear: 'setInventoryPattern(&quot;&quot;)' });
+  }
+  if (inventoryFilters.color) {
+    activeChips.push({ label: 'Color: ' + escapeMaster(inventoryFilters.color), clear: 'setInventoryColor(&quot;&quot;)' });
+  }
+  if (inventoryFilters.type) {
+    activeChips.push({ label: 'Type: ' + escapeMaster(inventoryFilters.type), clear: 'setInventoryType(&quot;&quot;)' });
+  }
+  if (inventoryFilters.status) {
+    activeChips.push({ label: 'Status: ' + escapeMaster(inventoryFilters.status), clear: 'setInventoryStatus(&quot;&quot;)' });
+  }
+  if (inventoryFilters.marginRange) {
+    const mLabels = { high: 'High Margin (≥95%)', standard: 'Standard (70%–94%)', low: 'Low (<70%)' };
+    activeChips.push({ label: 'Margin: ' + (mLabels[inventoryFilters.marginRange] || inventoryFilters.marginRange), clear: 'setInventoryMarginRange(&quot;&quot;)' });
+  }
+  if (inventoryFilters.priceRange) {
+    const pLabels = { budget: 'Budget (< ₹1,000)', mid: 'Mid-Range (₹1,000–₹1,500)', premium: 'Premium (> ₹1,500)' };
+    activeChips.push({ label: 'Price: ' + (pLabels[inventoryFilters.priceRange] || inventoryFilters.priceRange), clear: 'setInventoryPriceRange(&quot;&quot;)' });
+  }
+
+  const activeChipsHtml = activeChips.length === 0 ? '' :
+    '<div class="exh-active-chips" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;background:#fcf9f4;border:1px solid #ebdcc5;border-radius:6px;margin-top:8px;">' +
+      '<span style="font-size:11px;font-weight:700;color:#786c5e;text-transform:uppercase;letter-spacing:0.5px;margin-right:4px;">Active Filters:</span>' +
+      activeChips.map(ch => '<span style="display:inline-flex;align-items:center;gap:5px;background:#ffffff;border:1px solid #d8c8b8;color:#560110;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;">' + ch.label + ' <span onclick="' + ch.clear + '" style="cursor:pointer;font-weight:800;color:#991b1b;margin-left:2px;font-size:12px;" title="Remove filter">×</span></span>').join('') +
+      '<button type="button" onclick="resetExhibitionFilters()" style="background:none;border:none;color:#560110;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 6px;margin-left:auto;">Clear All Filters</button>' +
+    '</div>';
+
+  // Pagination
+  const s = (typeof trivenaPagi !== 'undefined') ? trivenaPagi.getState('exhibition', 10) : { page: 1, pageSize: 10 };
+  const totalFiltered = filtered.length;
+  const pageSize = s.pageSize;
+  const totalPages = pageSize === -1 ? 1 : Math.max(1, Math.ceil(totalFiltered / pageSize));
+  if (s.page > totalPages) s.page = totalPages;
+  const curPage = s.page;
+  const startIdx = totalFiltered === 0 ? 0 : (pageSize === -1 ? 1 : (curPage - 1) * pageSize + 1);
+  const endIdx = pageSize === -1 ? totalFiltered : Math.min(curPage * pageSize, totalFiltered);
+  const pagedList = pageSize === -1 ? filtered : filtered.slice((curPage - 1) * pageSize, curPage * pageSize);
+
+  // Pagination Controls
+  let pageButtonsHtml = '';
+  const makePagiNumBtn = (p, label, isActive = false) => {
+    return '<button type="button" class="trivena-clean-pagi-num' + (isActive ? ' active' : '') + '" onclick="trivenaPagi.setPage(&quot;exhibition&quot;, ' + p + ')">' + label + '</button>';
+  };
+  const prevDisabled = curPage <= 1;
+  const nextDisabled = curPage >= totalPages;
+
+  pageButtonsHtml += '<button type="button" class="trivena-clean-pagi-arrow' + (prevDisabled ? ' disabled' : '') + '" ' + (prevDisabled ? 'disabled' : '') + ' onclick="trivenaPagi.setPage(&quot;exhibition&quot;, ' + (curPage - 1) + ')" title="Previous Page">‹</button>';
+
+  let startP = Math.max(1, curPage - 1);
+  let endP = Math.min(totalPages, curPage + 1);
+  if (curPage === 1) endP = Math.min(totalPages, 3);
+  if (curPage === totalPages) startP = Math.max(1, totalPages - 2);
+
+  if (startP > 1) {
+    pageButtonsHtml += makePagiNumBtn(1, '1', curPage === 1);
+    if (startP > 2) pageButtonsHtml += '<span class="trivena-clean-pagi-ellipsis">...</span>';
+  }
+  for (let p = startP; p <= endP; p++) {
+    pageButtonsHtml += makePagiNumBtn(p, p, p === curPage);
+  }
+  if (endP < totalPages) {
+    if (endP < totalPages - 1) pageButtonsHtml += '<span class="trivena-clean-pagi-ellipsis">...</span>';
+    pageButtonsHtml += makePagiNumBtn(totalPages, totalPages, curPage === totalPages);
+  }
+  pageButtonsHtml += '<button type="button" class="trivena-clean-pagi-arrow' + (nextDisabled ? ' disabled' : '') + '" ' + (nextDisabled ? 'disabled' : '') + ' onclick="trivenaPagi.setPage(&quot;exhibition&quot;, ' + (curPage + 1) + ')" title="Next Page">›</button>';
+
+  const pagiBarHtml = '<div class="trivena-clean-pagi-wrap">' +
+    '<div class="trivena-clean-pagi-left">' +
+      '<span>Showing <strong>' + startIdx + '</strong> to <strong>' + endIdx + '</strong> of <strong>' + totalFiltered + '</strong> exhibitions</span>' +
+      '<span style="display:inline-flex;align-items:center;gap:4px;">' +
+        'Show ' +
+        '<select class="trivena-clean-pagi-select" onchange="trivenaPagi.setPageSize(&quot;exhibition&quot;, this.value)">' +
+          [10, 25, 50, 100, -1].map(sz => '<option value="' + sz + '"' + (pageSize === sz ? ' selected' : '') + '>' + (sz === -1 ? 'All' : sz) + '</option>').join('') +
+        '</select>' +
+        ' per page' +
+      '</span>' +
+    '</div>' +
+    '<div class="trivena-clean-pagi-card">' +
+      pageButtonsHtml +
+    '</div>' +
+  '</div>';
+
+  return header('SALES &amp; FINANCE', 'Exhibition Management', 'Manage boutique exhibition stalls, venues, event dates, coordinator contacts, and venue charges.', '<button type="button" class="btn gold" onclick="openAddExhibitionModal()" style="box-shadow:0 2px 6px rgba(86,1,16,0.18);">＋ Add Exhibition</button>') +
+
+  // ── ADVANCE FILTER & BULK TOOLBAR PANEL (SPACE-OPTIMIZED) ──
+  '<div class="panel" style="padding:14px 16px;margin-bottom:12px;border:1px solid #ebd7b3;border-radius:10px;background:#ffffff;box-shadow:0 1px 3px rgba(42,32,24,0.04);">' +
+    '<div class="table-tools" style="margin-bottom:4px;gap:10px;align-items:center;flex-wrap:wrap;">' +
+      '<div class="table-filter-group" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;">' +
+        // Search Input
+        '<div style="position:relative;display:inline-flex;align-items:center;flex:1 1 200px;min-width:180px;">' +
+          '<input type="search" placeholder="Search exhibition name, city, area, coordinator..." value="' + escapeMaster(exhibitionFilters.search) + '" oninput="setExhibitionSearch(this.value)" style="width:100%;height:36px;padding:0 26px 0 10px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;">' +
+          (exhibitionFilters.search ? '<span onclick="setExhibitionSearch(&quot;&quot;)" style="position:absolute;right:8px;cursor:pointer;font-weight:700;color:#991b1b;font-size:13px;" title="Clear search">×</span>' : '') +
+        '</div>' +
+        // Advance Dropdowns
+        '<select onchange="setExhibitionCity(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="all">All Cities (' + cities.length + ')</option>' +
+          cities.map(c => '<option value="' + escapeMaster(c) + '"' + (exhibitionFilters.city.toLowerCase() === c.toLowerCase() ? ' selected' : '') + '>' + escapeMaster(c) + '</option>').join('') +
+        '</select>' +
+        '<select onchange="setExhibitionStatus(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="all">All Statuses</option>' +
+          '<option value="upcoming"' + (exhibitionFilters.status === 'upcoming' ? ' selected' : '') + '>Upcoming</option>' +
+          '<option value="active"' + (exhibitionFilters.status === 'active' ? ' selected' : '') + '>Active Now</option>' +
+          '<option value="completed"' + (exhibitionFilters.status === 'completed' ? ' selected' : '') + '>Completed</option>' +
+        '</select>' +
+        '<select onchange="setExhibitionTimeline(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="all">All Dates</option>' +
+          '<option value="this_month"' + (exhibitionFilters.timeline === 'this_month' ? ' selected' : '') + '>This Month</option>' +
+          '<option value="next_30"' + (exhibitionFilters.timeline === 'next_30' ? ' selected' : '') + '>Next 30 Days</option>' +
+          '<option value="next_90"' + (exhibitionFilters.timeline === 'next_90' ? ' selected' : '') + '>Next 90 Days</option>' +
+          '<option value="past"' + (exhibitionFilters.timeline === 'past' ? ' selected' : '') + '>Past Events</option>' +
+        '</select>' +
+        '<select onchange="setExhibitionChargesRange(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="all">All Charges</option>' +
+          '<option value="under_30k"' + (exhibitionFilters.chargesRange === 'under_30k' ? ' selected' : '') + '>Under ₹30,000</option>' +
+          '<option value="30k_50k"' + (exhibitionFilters.chargesRange === '30k_50k' ? ' selected' : '') + '>₹30,000 – ₹50,000</option>' +
+          '<option value="above_50k"' + (exhibitionFilters.chargesRange === 'above_50k' ? ' selected' : '') + '>Above ₹50,000</option>' +
+        '</select>' +
+        '<select onchange="setExhibitionSort(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="date-asc"' + (exhibitionFilters.sort === 'date-asc' ? ' selected' : '') + '>Sort: Date (Nearest First)</option>' +
+          '<option value="date-desc"' + (exhibitionFilters.sort === 'date-desc' ? ' selected' : '') + '>Sort: Date (Furthest First)</option>' +
+          '<option value="charges-desc"' + (exhibitionFilters.sort === 'charges-desc' ? ' selected' : '') + '>Sort: Charges (High → Low)</option>' +
+          '<option value="charges-asc"' + (exhibitionFilters.sort === 'charges-asc' ? ' selected' : '') + '>Sort: Charges (Low → High)</option>' +
+          '<option value="name-asc"' + (exhibitionFilters.sort === 'name-asc' ? ' selected' : '') + '>Sort: Name (A → Z)</option>' +
+          '<option value="city-asc"' + (exhibitionFilters.sort === 'city-asc' ? ' selected' : '') + '>Sort: City (A → Z)</option>' +
+        '</select>' +
+        '<button type="button" class="btn light" onclick="resetExhibitionFilters()" style="height:36px;padding:0 12px;font-size:12px;font-weight:600;" title="Reset all filters">Reset</button>' +
+      '</div>' +
+      '<div class="bulk-tools" style="display:flex;align-items:center;gap:10px;">' +
+        '<span class="bulk-count">0 selected</span>' +
+        '<button type="button" class="actionbtn danger bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>' +
+      '</div>' +
+    '</div>' +
+
+    // Active Filter Badges/Chips
+    activeChipsHtml +
+  '</div>';
+
+    <!-- Space-Optimized Exhibition Table -->
+    <div class="tablewrap exhibition-table-wrap" id="exhibitionTableWrap">
+      <table class="exhibition-table">
+        <thead>
+          <tr>
+            <th class="select-col"><input class="row-select select-all" type="checkbox" onchange="toggleTableSelectAll(this)" aria-label="Select all visible exhibitions"></th>
+            <th class="col-sr">Sr. No.</th>
+            <th style="min-width:200px;">Exhibition Name</th>
+            <th style="min-width:160px;">Location</th>
+            <th style="min-width:110px;">From Date</th>
+            <th style="min-width:110px;">To Date</th>
+            <th style="min-width:130px;">Exhibition Charges</th>
+            <th style="min-width:140px;">Contact Person</th>
+            <th style="min-width:140px;">Contact Number</th>
+            <th style="min-width:160px;text-align:right;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="exhibitionTableBody">
+          ${rowsHtml || '<tr><td colspan="10" class="empty" style="padding:40px;text-align:center;color:#8c8275;">No exhibitions found. Click &quot;＋ Add Exhibition&quot; to register your first showcase event.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Bar -->
+    ${pagiBarHtml}
+  `;
+}
+
+function openAddExhibitionModal() {
+  const modal = document.querySelector('.modal');
+  if (modal) {
+    modal.classList.remove('modal-ocr-wide', 'master-value-modal', 'master-color-modal');
+    modal.style.maxWidth = 'min(760px, 96vw)';
+    modal.style.width = 'min(760px, 96vw)';
+    modal.style.height = 'auto';
+    modal.style.maxHeight = '90vh';
+    modal.style.padding = '24px';
+    modal.style.display = 'block';
+    modal.style.overflow = 'auto';
+  }
+  document.getElementById('modtitle').textContent = 'Add New Exhibition';
+
+  const today = new Date().toISOString().slice(0, 10);
+
+  document.getElementById('modbody').innerHTML = `
+    <form id="exhibitionForm" onsubmit="event.preventDefault(); saveExhibition();" style="display:flex;flex-direction:column;gap:16px;">
+      <div class="formgroup">
+        <label style="font-size:12px;font-weight:700;color:#560110;">Exhibition Name <span style="color:#c44e42;">*</span></label>
+        <input type="text" id="exh_name" class="field" placeholder="e.g. Royal Silk & Bridal Expo 2026" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px;">
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">Exhibition Location – Area / Venue <span style="color:#c44e42;">*</span></label>
+          <input type="text" id="exh_area" class="field" placeholder="e.g. BKC Ground, Pragati Maidan" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">Exhibition Location – City <span style="color:#c44e42;">*</span></label>
+          <input type="text" id="exh_city" class="field" list="exh_cities_list" placeholder="e.g. Mumbai, Pune, Surat" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+          <datalist id="exh_cities_list">
+            <option value="Pune">
+            <option value="Mumbai">
+            <option value="Surat">
+            <option value="Ahmedabad">
+            <option value="New Delhi">
+            <option value="Bangalore">
+            <option value="Hyderabad">
+            <option value="Kolhapur">
+            <option value="Nagpur">
+          </datalist>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">From Date <span style="color:#c44e42;">*</span></label>
+          <input type="date" id="exh_fromDate" class="field" value="${today}" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">To Date <span style="color:#c44e42;">*</span></label>
+          <input type="date" id="exh_toDate" class="field" value="${today}" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">Exhibition Charges (₹) <span style="color:#c44e42;">*</span></label>
+          <input type="number" id="exh_charges" class="field" min="0" step="0.01" placeholder="e.g. 25000" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">Contact Person <span style="color:#c44e42;">*</span></label>
+          <input type="text" id="exh_contactPerson" class="field" placeholder="e.g. Organizer / Stall Lead" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+        <div class="formgroup">
+          <label style="font-size:12px;font-weight:700;color:#560110;">Contact Person Number <span style="color:#c44e42;">*</span></label>
+          <input type="tel" id="exh_contactNumber" class="field" placeholder="e.g. 9820123456" required style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+        </div>
+      </div>
+
+      <div class="formgroup">
+        <label style="font-size:12px;font-weight:700;color:#560110;">Stall / Venue Notes (Optional)</label>
+        <input type="text" id="exh_notes" class="field" placeholder="e.g. Stall #14 corner pavilion, 3 display tables included" style="width:100%;height:40px;border-radius:8px;font-size:13px;">
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;padding-top:14px;border-top:1px solid #ebd7b3;">
+        <button type="button" class="btn light" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn gold">Save Exhibition</button>
+      </div>
+    </form>
+  `;
+  openAccessibleModal();
+}
+
+function openEditExhibitionModal(id) {
+  const exh = exhibitions.find(e => String(e.id) === String(id));
+  if (!exh) return alert('Exhibition not found');
+
+  openAddExhibitionModal();
+  document.getElementById('modtitle').textContent = 'Edit Exhibition Details';
+
+  document.getElementById('exh_name').value = exh.name || '';
+  document.getElementById('exh_area').value = exh.area || '';
+  document.getElementById('exh_city').value = exh.city || '';
+  document.getElementById('exh_fromDate').value = exh.fromDate || '';
+  document.getElementById('exh_toDate').value = exh.toDate || '';
+  document.getElementById('exh_charges').value = exh.charges || '';
+  document.getElementById('exh_contactPerson').value = exh.contactPerson || '';
+  document.getElementById('exh_contactNumber').value = exh.contactNumber || '';
+  document.getElementById('exh_notes').value = exh.notes || '';
+
+  const form = document.getElementById('exhibitionForm');
+  if (form) {
+    form.onsubmit = function(event) {
+      event.preventDefault();
+      saveExhibition(id);
+    };
+  }
+}
+
+function saveExhibition(existingId = null) {
+  const name = (document.getElementById('exh_name')?.value || '').trim();
+  const area = (document.getElementById('exh_area')?.value || '').trim();
+  const city = (document.getElementById('exh_city')?.value || '').trim();
+  const fromDate = (document.getElementById('exh_fromDate')?.value || '').trim();
+  const toDate = (document.getElementById('exh_toDate')?.value || '').trim();
+  const charges = Number(document.getElementById('exh_charges')?.value || 0);
+  const contactPerson = (document.getElementById('exh_contactPerson')?.value || '').trim();
+  const contactNumber = (document.getElementById('exh_contactNumber')?.value || '').trim();
+  const notes = (document.getElementById('exh_notes')?.value || '').trim();
+
+  if (!name) return alert('Please enter the Exhibition Name');
+  if (!area) return alert('Please enter the Location Area / Venue');
+  if (!city) return alert('Please enter the Location City');
+  if (!fromDate) return alert('Please choose a valid From Date');
+  if (!toDate) return alert('Please choose a valid To Date');
+  if (fromDate > toDate) return alert('From Date cannot be later than To Date');
+  if (charges < 0) return alert('Exhibition charges cannot be negative');
+  if (!contactPerson) return alert('Please enter the Contact Person name');
+  if (!contactNumber) return alert('Please enter the Contact Person number');
+
+  if (existingId) {
+    const idx = exhibitions.findIndex(e => String(e.id) === String(existingId));
+    if (idx !== -1) {
+      exhibitions[idx] = {
+        ...exhibitions[idx],
+        name,
+        area,
+        city,
+        fromDate,
+        toDate,
+        charges,
+        contactPerson,
+        contactNumber,
+        notes
+      };
+      toast('✓ Exhibition details updated successfully.');
+    }
+  } else {
+    const newExh = {
+      id: 'exh-' + Date.now(),
+      name,
+      area,
+      city,
+      fromDate,
+      toDate,
+      charges,
+      contactPerson,
+      contactNumber,
+      notes
+    };
+    exhibitions.unshift(newExh);
+    toast('✓ New exhibition added successfully.');
+  }
+
+  persistExhibitions();
+  closeModal();
+  render();
+}
+
+function viewExhibition(id) {
+  const exh = exhibitions.find(e => String(e.id) === String(id));
+  if (!exh) return alert('Exhibition not found');
+
+  const modal = document.querySelector('.modal');
+  if (modal) {
+    modal.classList.remove('modal-ocr-wide', 'master-value-modal', 'master-color-modal');
+    modal.style.maxWidth = 'min(640px, 96vw)';
+    modal.style.width = 'min(640px, 96vw)';
+    modal.style.height = 'auto';
+    modal.style.padding = '24px';
+    modal.style.display = 'block';
+  }
+
+  document.getElementById('modtitle').textContent = exh.name || 'Exhibition Details';
+
+  const st = getExhibitionStatus(exh);
+  const rawNumber = String(exh.contactNumber || '').trim();
+
+  document.getElementById('modbody').innerHTML = `
+    <div style="background:#fdf9f2;border:1px solid #ebd7b3;border-radius:10px;padding:18px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0 0 4px;font:700 20px Georgia,serif;color:#560110;">${escapeMaster(exh.name)}</h3>
+          <div style="font-size:13px;color:#6b5a48;">📍 ${escapeMaster(exh.area)}, <span class="exh-city-pill">${escapeMaster(exh.city)}</span></div>
+        </div>
+        <span class="exh-status-tag ${st.cls}" style="font-size:12px;padding:4px 10px;">${st.label}</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#ffffff;border:1px solid #f0e6d6;border-radius:8px;padding:14px;margin-bottom:12px;">
+        <div>
+          <small style="display:block;font-size:11px;color:#8c8275;text-transform:uppercase;font-weight:700;">Duration</small>
+          <strong style="color:#2a2018;font-size:13px;">${formatExhibitionDate(exh.fromDate)} — ${formatExhibitionDate(exh.toDate)}</strong>
+        </div>
+        <div>
+          <small style="display:block;font-size:11px;color:#8c8275;text-transform:uppercase;font-weight:700;">Exhibition Charges</small>
+          <strong style="color:#560110;font-size:16px;">${money(exh.charges)}</strong>
+        </div>
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #f0e6d6;border-radius:8px;padding:14px;">
+        <small style="display:block;font-size:11px;color:#8c8275;text-transform:uppercase;font-weight:700;margin-bottom:4px;">Coordinator Contact</small>
+        <div style="font-size:13.5px;font-weight:600;color:#2a2018;">${escapeMaster(exh.contactPerson)}</div>
+        ${rawNumber ? `<div style="margin-top:4px;"><a href="tel:${rawNumber.replace(/[^0-9+]/g, '')}" class="tel-link">📞 ${escapeMaster(rawNumber)} (Click to Call)</a></div>` : ''}
+      </div>
+
+      ${exh.notes ? `
+        <div style="margin-top:12px;font-size:12.5px;color:#665545;line-height:1.5;background:#faf5eb;padding:10px 14px;border-radius:6px;border:1px dashed #ebd7b3;">
+          <strong>Notes:</strong> ${escapeMaster(exh.notes)}
+        </div>
+      ` : ''}
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" class="btn light" onclick="closeModal()">Close</button>
+      <button type="button" class="btn gold" onclick="closeModal(); openEditExhibitionModal('${escapeMaster(exh.id)}');">Edit Exhibition</button>
+    </div>
+  `;
+  openAccessibleModal();
+}
+
+function deleteExhibition(id) {
+  const exh = exhibitions.find(e => String(e.id) === String(id));
+  if (!exh) return;
+  if (!confirm(`Are you sure you want to delete exhibition "${exh.name}"? This action cannot be undone.`)) return;
+
+  exhibitions = exhibitions.filter(e => String(e.id) !== String(id));
+  persistExhibitions();
+  render();
+  toast('✓ Exhibition deleted successfully.');
+}
+
 function masterProductsTab(){
- return `<div class="master-toolbar"><div><h2 style="margin:0">Products</h2><p class="master-section-note" style="margin:5px 0 0">All products currently registered in Purchase Details.</p></div><button class="btn gold" onclick="openAdd()">＋ Add Product</button></div>
- ${table(['Sr. No.','SKU','Code','Product Type','Pattern','Color','Vendor','Purchase','Actions'],products.map((p,i)=>`<tr><td>${i+1}</td><td>${escapeMaster(p.sku||'—')}</td><td><b>${escapeMaster(p.code||'—')}</b></td><td>${escapeMaster(p.type||'—')}</td><td>${escapeMaster(p.pattern||'—')}</td><td>${escapeMaster(p.color||'—')}</td><td>${escapeMaster(p.vendor||'—')}</td><td>${money(p.purchase)}</td><td>${rowActions('product',i)}</td></tr>`).join(''))}`;
+  const query = masterSearchQueries['product'] || '';
+  return `<div class="master-list-page">
+    <div class="master-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px;">
+      <div>
+        <h2 style="margin:0;font:700 22px Georgia,serif;color:#560110;">Products <small class="master-total-count" style="font-size:14px;color:#8c8275;font-weight:400;">(${products.length})</small></h2>
+        <p class="master-section-note" style="margin:4px 0 0;font-size:12.5px;color:#7a6d5f;">All products currently registered in Purchase Details.</p>
+      </div>
+      <button class="btn gold" onclick="openAdd()" style="box-shadow:0 2px 6px rgba(86,1,16,0.18);">＋ Add Product</button>
+    </div>
+
+    <div class="table-tools master-table-tools" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 8px;flex-wrap:wrap;">
+      <div class="table-filter-group" style="position:relative;display:flex;align-items:center;min-width:240px;max-width:340px;flex:1;">
+        <span style="position:absolute;left:11px;color:#9b8c7b;pointer-events:none;font-size:13px;">🔍</span>
+        <input id="masterSearch_product" type="search" placeholder="Search products by Code, SKU, Type..." value="${escapeMaster(query)}" oninput="handleMasterSearch('product', this.value, 'Products')" style="width:100%;height:38px;padding:0 12px 0 34px;border:1px solid #dcd1c2;border-radius:8px;background:#ffffff;font-size:12.5px;color:#2a2018;outline:none;box-sizing:border-box;">
+      </div>
+      <div class="bulk-tools" style="display:flex;align-items:center;gap:10px;">
+        <span class="bulk-count" style="font-size:12px;font-weight:600;color:#6d6255;">0 selected</span>
+        <button type="button" class="actionbtn danger bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>
+      </div>
+    </div>
+
+    <div id="masterTableContainer_product">
+      ${renderMasterTableAndPagination('product', 'Products')}
+    </div>
+  </div>`;
 }
 function masterBackupTab(){
  return `<h2>Backup & data</h2><p class="master-section-note">Export a copy of your current Trivena records or restore from a previously exported JSON backup.</p><div class="master-backup-grid"><div class="master-backup-card"><h3>Export backup</h3><p>Download products, selling records, expenses, purchase expense settings and Master defaults in one JSON file.</p><button class="btn gold" onclick="exportMasterBackup()">Download Backup</button></div><div class="master-backup-card"><h3>Restore backup</h3><p>Restore records from a Trivena JSON backup. Existing browser-session records will be replaced.</p><input type="file" id="masterBackupFile" accept=".json,application/json" style="font-size:11px;max-width:100%;margin-bottom:10px"><button class="btn light" onclick="restoreMasterBackup()">Choose & Restore</button></div></div><div class="note" style="margin-top:14px">This standalone HTML stores data in the current browser session. Download backups regularly. A connected cloud database is required for multi-device synchronization.</div>`;
 }
 function exportMasterBackup(){
- const data={format:'trivena-admin-backup',version:2,createdAt:new Date().toISOString(),products,selling,expenseRows,expenses,invoiceRecords,masterDefaults,masterLists,masterCodes,masterColorHex:typeof masterColorHex!=='undefined'?masterColorHex:{}};
+ const data={format:'trivena-admin-backup',version:2,createdAt:new Date().toISOString(),products,selling,expenseRows,expenses,invoiceRecords,masterDefaults,masterLists,masterCodes,masterColorHex:typeof masterColorHex!=='undefined'?masterColorHex:{},exhibitions:typeof exhibitions!=='undefined'?exhibitions:[]};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trivena-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded');
 }
 function restoreMasterBackup(){
  const file=document.getElementById('masterBackupFile')?.files?.[0];if(!file)return alert('Choose a JSON backup file first.');
- const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(d.format!=='trivena-admin-backup'||!Array.isArray(d.products)||!Array.isArray(d.selling)||!Array.isArray(d.expenses))throw new Error('Invalid Trivena backup file');if(!confirm('Restore this backup? Current saved records in this browser will be replaced.'))return;products=d.products;selling=d.selling;expenseRows=Array.isArray(d.expenseRows)?d.expenseRows:[];expenses=d.expenses;invoiceRecords=Array.isArray(d.invoiceRecords)?d.invoiceRecords:[];masterDefaults={...masterDefaults,...(d.masterDefaults||{})};masterLists=d.masterLists||{};masterCodes=d.masterCodes||{};if(typeof masterColorHex!=='undefined')masterColorHex=d.masterColorHex||{};persistMasterCodes();persistInvoices();persistCoreData();localStorage.setItem('trivenaMasterDefaults',JSON.stringify(masterDefaults));persistMasterLists();render();toast('Backup restored successfully')}catch(e){alert('Restore failed: '+e.message)}};reader.readAsText(file);
+ const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(d.format!=='trivena-admin-backup'||!Array.isArray(d.products)||!Array.isArray(d.selling)||!Array.isArray(d.expenses))throw new Error('Invalid Trivena backup file');if(!confirm('Restore this backup? Current saved records in this browser will be replaced.'))return;products=d.products;selling=d.selling;expenseRows=Array.isArray(d.expenseRows)?d.expenseRows:[];expenses=d.expenses;invoiceRecords=Array.isArray(d.invoiceRecords)?d.invoiceRecords:[];masterDefaults={...masterDefaults,...(d.masterDefaults||{})};masterLists=d.masterLists||{};masterCodes=d.masterCodes||{};if(typeof masterColorHex!=='undefined')masterColorHex=d.masterColorHex||{};if(Array.isArray(d.exhibitions)){exhibitions=d.exhibitions;persistExhibitions();}persistMasterCodes();persistInvoices();persistCoreData();localStorage.setItem('trivenaMasterDefaults',JSON.stringify(masterDefaults));persistMasterLists();render();toast('Backup restored successfully')}catch(e){alert('Restore failed: '+e.message)}};reader.readAsText(file);
 }
 let priceTagBatch=[{id:1,code:'',price:''}];
 let nextPriceTagId=2;
@@ -13253,8 +14325,10 @@ let inventoryFilters = {
   vendor: '',
   pattern: '',
   color: '',
+  type: '',
   status: '',
-  segment: 'all',
+  marginRange: '',
+  priceRange: '',
   sortCol: 'sr',
   sortAsc: true
 };
@@ -13354,17 +14428,28 @@ function getFilteredInventory() {
     return recalcInventoryRecord(copy);
   });
   
-  // Segment filtering
-  if (seg === 'in_stock') {
-    list = list.filter(r => (Number(r.stock) > 0 && r.status !== 'Sold'));
-  } else if (seg === 'sold') {
-    list = list.filter(r => (Number(r.sold) > 0 || r.status === 'Sold'));
-  } else if (seg === 'high_margin') {
+  const t = String(inventoryFilters.type || '').trim();
+  const mRange = String(inventoryFilters.marginRange || '').trim();
+  const pRange = String(inventoryFilters.priceRange || '').trim();
+
+  if (t) {
+    list = list.filter(r => String(r.type || '').trim().toLowerCase() === t.toLowerCase());
+  }
+
+  if (mRange === 'high') {
     list = list.filter(r => Number(r.margin || 0) >= 95);
-  } else if (seg === 'premium') {
-    list = list.filter(r => Number(r.tag || r.calcPrice || 0) >= 1500);
-  } else if (seg === 'budget') {
-    list = list.filter(r => Number(r.tag || r.calcPrice || 0) < 1500);
+  } else if (mRange === 'standard') {
+    list = list.filter(r => Number(r.margin || 0) >= 70 && Number(r.margin || 0) < 95);
+  } else if (mRange === 'low') {
+    list = list.filter(r => Number(r.margin || 0) < 70);
+  }
+
+  if (pRange === 'budget') {
+    list = list.filter(r => Number(r.tag || r.calcPrice || 0) < 1000);
+  } else if (pRange === 'mid') {
+    list = list.filter(r => Number(r.tag || r.calcPrice || 0) >= 1000 && Number(r.tag || r.calcPrice || 0) <= 1500);
+  } else if (pRange === 'premium') {
+    list = list.filter(r => Number(r.tag || r.calcPrice || 0) > 1500);
   }
   
   if (q) {
@@ -13445,6 +14530,7 @@ function inventoryPage() {
   const vendors = [...new Set(all.map(r => String(r.vendor || '').trim()).filter(Boolean))].sort();
   const patterns = [...new Set(all.map(r => String(r.pattern || '').trim()).filter(Boolean))].sort();
   const colors = [...new Set(all.map(r => String(r.color || '').trim()).filter(Boolean))].sort();
+  const types = [...new Set(all.map(r => String(r.type || '').trim()).filter(Boolean))].sort();
 
   const s = trivenaPagi.getState('inventory', 25);
   const totalInv = filtered.length;
@@ -13542,99 +14628,72 @@ function inventoryPage() {
     '</div>'
   ) +
   
-  // ── 3. INVENTORY DASHBOARD SUMMARY CARDS (6 CARDS) ──
-  '<div class="inv-summary-grid">' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Total Products</span><span class="inv-kpi-icon">📦</span></div>' +
-      '<div class="inv-kpi-val">' + totalProducts + '</div>' +
-      '<div class="inv-kpi-sub">Unique SKU entries registered</div>' +
-    '</div>' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Total Stock Value</span><span class="inv-kpi-icon">💎</span></div>' +
-      '<div class="inv-kpi-val" style="color:#560110;">' + money(totalStockValue) + '</div>' +
-      '<div class="inv-kpi-sub">Realized potential asset value</div>' +
-    '</div>' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Total Purchase Amount</span><span class="inv-kpi-icon">🏷️</span></div>' +
-      '<div class="inv-kpi-val">' + money(totalPurchase) + '</div>' +
-      '<div class="inv-kpi-sub">Direct inventory investment</div>' +
-    '</div>' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Total Landing Cost</span><span class="inv-kpi-icon">🚚</span></div>' +
-      '<div class="inv-kpi-val">' + money(totalLanding) + '</div>' +
-      '<div class="inv-kpi-sub">Purchase + landed freight/handling</div>' +
-    '</div>' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Average Margin %</span><span class="inv-kpi-icon">📈</span></div>' +
-      '<div class="inv-kpi-val" style="color:#198754;">' + avgMargin + '%</div>' +
-      '<div class="inv-kpi-sub">Profit markup on landing cost</div>' +
-    '</div>' +
-    '<div class="inv-kpi-card">' +
-      '<div class="inv-kpi-head"><span class="inv-kpi-title">Total Available Stock</span><span class="inv-kpi-icon">🥻</span></div>' +
-      '<div class="inv-kpi-val" style="color:#b7791f;">' + totalStock + ' <span style="font-size:12px;font-weight:600;">pcs</span></div>' +
-      '<div class="inv-kpi-sub">' + (totalProducts - totalStock) + ' items sold</div>' +
-    '</div>' +
-  '</div>' +
-
-  // ── 4. MODERN ADVANCED FILTER & BULK TOOLBAR PANEL ──
-  '<div class="panel" style="padding:16px 18px;margin-bottom:16px;">' +
-    // Trending Quick Status Segment Pills
-    '<div class="inv-segment-bar">' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'all' ? ' active' : '') + '" onclick="setInventorySegment(&quot;all&quot;)">All <span class="inv-segment-count">' + countAll + '</span></button>' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'in_stock' ? ' active' : '') + '" onclick="setInventorySegment(&quot;in_stock&quot;)">In Stock <span class="inv-segment-count">' + countInStock + '</span></button>' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'sold' ? ' active' : '') + '" onclick="setInventorySegment(&quot;sold&quot;)">Sold <span class="inv-segment-count">' + countSold + '</span></button>' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'high_margin' ? ' active' : '') + '" onclick="setInventorySegment(&quot;high_margin&quot;)">High Margin (≥95%) <span class="inv-segment-count">' + countHighMargin + '</span></button>' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'premium' ? ' active' : '') + '" onclick="setInventorySegment(&quot;premium&quot;)">Premium (≥₹1,500) <span class="inv-segment-count">' + countPremium + '</span></button>' +
-      '<button type="button" class="inv-segment-pill' + (curSeg === 'budget' ? ' active' : '') + '" onclick="setInventorySegment(&quot;budget&quot;)">Budget (&lt;₹1,500) <span class="inv-segment-count">' + countBudget + '</span></button>' +
-    '</div>' +
-
-    // Filter Controls & Bulk Action Tools
-    '<div class="table-tools" style="margin-bottom:8px;">' +
-      '<div class="table-filter-group">' +
+  // ── ADVANCE FILTER & BULK TOOLBAR PANEL (SPACE-OPTIMIZED) ──
+  '<div class="panel" style="padding:14px 16px;margin-bottom:14px;border:1px solid #ebd7b3;border-radius:10px;background:#ffffff;box-shadow:0 1px 3px rgba(42,32,24,0.04);">' +
+    '<div class="table-tools" style="margin-bottom:8px;gap:8px;align-items:center;flex-wrap:wrap;">' +
+      '<div class="table-filter-group" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;">' +
+        // Search Input
         '<div style="position:relative;display:inline-flex;align-items:center;flex:1 1 200px;min-width:180px;">' +
-          '<input type="text" placeholder="Search Code, SKU, Type, Color, Vendor..." value="' + escapeMaster(inventoryFilters.search) + '" oninput="setInventorySearch(this.value)" style="width:100%;padding-right:26px;">' +
+          '<input type="search" placeholder="Search Code, SKU, Type, Color, Vendor..." value="' + escapeMaster(inventoryFilters.search) + '" oninput="setInventorySearch(this.value)" style="width:100%;height:36px;padding:0 26px 0 10px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;">' +
           (inventoryFilters.search ? '<span onclick="setInventorySearch(&quot;&quot;)" style="position:absolute;right:8px;cursor:pointer;font-weight:700;color:#991b1b;font-size:13px;" title="Clear search">×</span>' : '') +
         '</div>' +
-        '<select onchange="setInventoryVendor(this.value)">' +
+        // Advance Dropdowns
+        '<select onchange="setInventoryVendor(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
           '<option value="">All Vendors (' + vendors.length + ')</option>' +
           vendors.map(v => '<option value="' + escapeMaster(v) + '"' + (inventoryFilters.vendor === v ? ' selected' : '') + '>' + escapeMaster(v) + '</option>').join('') +
         '</select>' +
-        '<select onchange="setInventoryPattern(this.value)">' +
-          '<option value="">All Fabrics / Patterns (' + patterns.length + ')</option>' +
+        '<select onchange="setInventoryPattern(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="">All Fabrics (' + patterns.length + ')</option>' +
           patterns.map(p => '<option value="' + escapeMaster(p) + '"' + (inventoryFilters.pattern === p ? ' selected' : '') + '>' + escapeMaster(p) + '</option>').join('') +
         '</select>' +
-        '<select onchange="setInventoryColor(this.value)">' +
+        '<select onchange="setInventoryColor(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
           '<option value="">All Colors (' + colors.length + ')</option>' +
           colors.map(c => '<option value="' + escapeMaster(c) + '"' + (inventoryFilters.color === c ? ' selected' : '') + '>' + escapeMaster(c) + '</option>').join('') +
         '</select>' +
-        '<select onchange="setInventoryStatus(this.value)">' +
+        '<select onchange="setInventoryType(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="">All Types (' + types.length + ')</option>' +
+          types.map(t => '<option value="' + escapeMaster(t) + '"' + (inventoryFilters.type === t ? ' selected' : '') + '>' + escapeMaster(t) + '</option>').join('') +
+        '</select>' +
+        '<select onchange="setInventoryStatus(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
           '<option value="">All Stock Statuses</option>' +
           '<option value="In Stock"' + (inventoryFilters.status === 'In Stock' ? ' selected' : '') + '>In Stock</option>' +
           '<option value="Low Stock"' + (inventoryFilters.status === 'Low Stock' ? ' selected' : '') + '>Low Stock</option>' +
           '<option value="Out of Stock"' + (inventoryFilters.status === 'Out of Stock' ? ' selected' : '') + '>Out of Stock</option>' +
           '<option value="Sold"' + (inventoryFilters.status === 'Sold' ? ' selected' : '') + '>Sold</option>' +
         '</select>' +
-        '<select onchange="setInventorySortDropdown(this.value)">' +
-          '<option value="sr-asc"' + (inventoryFilters.sortCol === 'sr' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Sr. No. (1-' + totalProducts + ')</option>' +
+        '<select onchange="setInventoryMarginRange(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="">All Margins</option>' +
+          '<option value="high"' + (inventoryFilters.marginRange === 'high' ? ' selected' : '') + '>High Margin (≥95%)</option>' +
+          '<option value="standard"' + (inventoryFilters.marginRange === 'standard' ? ' selected' : '') + '>Standard (70%–94%)</option>' +
+          '<option value="low"' + (inventoryFilters.marginRange === 'low' ? ' selected' : '') + '>Low (&lt;70%)</option>' +
+        '</select>' +
+        '<select onchange="setInventoryPriceRange(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="">All Prices</option>' +
+          '<option value="budget"' + (inventoryFilters.priceRange === 'budget' ? ' selected' : '') + '>Budget (&lt; ₹1,000)</option>' +
+          '<option value="mid"' + (inventoryFilters.priceRange === 'mid' ? ' selected' : '') + '>Mid-Range (₹1,000–₹1,500)</option>' +
+          '<option value="premium"' + (inventoryFilters.priceRange === 'premium' ? ' selected' : '') + '>Premium (&gt; ₹1,500)</option>' +
+        '</select>' +
+        '<select onchange="setInventorySortDropdown(this.value)" style="height:36px;padding:0 8px;border:1px solid #dcd1c2;border-radius:6px;font-size:12px;color:#4a3b2c;background:#fff;">' +
+          '<option value="sr-asc"' + (inventoryFilters.sortCol === 'sr' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Sr. No.</option>' +
           '<option value="code-asc"' + (inventoryFilters.sortCol === 'code' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Code (A → Z)</option>' +
           '<option value="tag-desc"' + (inventoryFilters.sortCol === 'tag' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Tag Price (High → Low)</option>' +
           '<option value="tag-asc"' + (inventoryFilters.sortCol === 'tag' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Tag Price (Low → High)</option>' +
-          '<option value="landing-desc"' + (inventoryFilters.sortCol === 'landing' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Landing Cost (High → Low)</option>' +
+          '<option value="landing-desc"' + (inventoryFilters.sortCol === 'landing' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Landing (High → Low)</option>' +
           '<option value="margin-desc"' + (inventoryFilters.sortCol === 'margin' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Margin % (High → Low)</option>' +
           '<option value="actualSelling-desc"' + (inventoryFilters.sortCol === 'actualSelling' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Actual Selling (High → Low)</option>' +
         '</select>' +
-        '<button type="button" class="btn light" onclick="resetInventoryFilters()" style="height:38px;padding:6px 14px;font-size:12px;font-weight:600;" title="Reset all filters">Reset</button>' +
+        '<button type="button" class="btn light" onclick="resetInventoryFilters()" style="height:36px;padding:0 12px;font-size:12px;font-weight:600;" title="Reset all filters">Reset</button>' +
       '</div>' +
       '<div class="bulk-tools" id="invBulkTools">' +
         '<span class="bulk-count">0 selected</span>' +
-        '<button class="bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>' +
+        '<button class="actionbtn danger bulk-delete" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>' +
       '</div>' +
     '</div>' +
 
     // Active Filter Badges/Chips
     activeChipsHtml +
 
-    // ── 5. LUXURY INVENTORY TABLE MATCHING USER REFERENCE DESIGN ──
+  // ── 5. LUXURY INVENTORY TABLE MATCHING USER REFERENCE DESIGN ──
     '<div class="tablewrap" id="inventoryTableWrap">' +
       '<table style="min-width:1850px;">' +
         '<thead>' +
@@ -13753,14 +14812,31 @@ function setInventorySortDropdown(val) {
   if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('inventory');
   render();
 }
+function setInventoryType(val) {
+  inventoryFilters.type = val;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('inventory');
+  render();
+}
+function setInventoryMarginRange(val) {
+  inventoryFilters.marginRange = val;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('inventory');
+  render();
+}
+function setInventoryPriceRange(val) {
+  inventoryFilters.priceRange = val;
+  if (typeof trivenaPagi !== 'undefined') trivenaPagi.reset('inventory');
+  render();
+}
 function resetInventoryFilters() {
   inventoryFilters = {
     search: '',
     vendor: '',
     pattern: '',
     color: '',
+    type: '',
     status: '',
-    segment: 'all',
+    marginRange: '',
+    priceRange: '',
     sortCol: 'sr',
     sortAsc: true
   };
@@ -14327,6 +15403,8 @@ window.TRIVENA_LOGO_FALLBACK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABA
         { page: 'Master', label: 'Master', icon: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>' },
         { page: 'Price Tag', label: 'Price Tag', icon: '<path d="M20 13 11 22 2 13V4h9z"/><circle cx="7" cy="9" r="1.5"/>' },
         { page: 'Price Catalog', label: 'Catalog', icon: '<path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 7a3 3 0 0 1 3-3v16a3 3 0 0 1-3-3z"/>' },
+        { page: 'Inventory', label: 'Inventory', icon: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>' },
+        { page: 'Exhibition', label: 'Exhibition', icon: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>' },
         { page: 'Settings', label: 'Settings', icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>' }
       ];
       sheet.innerHTML = `
