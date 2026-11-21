@@ -60,6 +60,18 @@ function closeDashboardCalendar() {
 }
 window.closeDashboardCalendar = closeDashboardCalendar;
 
+function jumpCalMonth(m) {
+  calViewMonth = m;
+  renderCalGrid();
+}
+window.jumpCalMonth = jumpCalMonth;
+
+function jumpCalYear(y) {
+  calViewYear = y;
+  renderCalGrid();
+}
+window.jumpCalYear = jumpCalYear;
+
 function navCalMonth(dir) {
   calViewMonth += dir;
   if (calViewMonth < 0) {
@@ -186,6 +198,10 @@ function renderCalGrid() {
   if (titleEl) {
     titleEl.textContent = CAL_MONTHS[calViewMonth] + ' ' + calViewYear;
   }
+  const mSelect = document.getElementById('calMonthSelect');
+  if (mSelect) mSelect.value = calViewMonth;
+  const ySelect = document.getElementById('calYearSelect');
+  if (ySelect) ySelect.value = calViewYear;
   const gridEl = document.getElementById('calDaysGrid');
   if (!gridEl) return;
 
@@ -584,14 +600,14 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudfl
 <style>
 :root{--bg:#f5f1ea;--brown:#560110;--brown2:#3f000c;--gold:#c99b45;--gold2:#e0bd70;--ink:#30271f;--muted:#8b8176;--line:#e9e1d5;--white:#fff;--green:#198754;--red:#c44e42;--shadow:0 10px 30px #38231512}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,#560110,#3f000c);color:#e8d9bf;padding:24px 14px;overflow:auto;z-index:5;transition:.25s}
+.sidebar{position:fixed;inset:0 auto 0 0;width:216px;background:linear-gradient(180deg,#560110,#3f000c);color:#e8d9bf;padding:10px 8px 16px;overflow:auto;z-index:5;transition:.25s}
 .brand{display:flex;align-items:center;gap:12px;padding:4px 12px 34px;border-bottom:1px solid #80603b55;margin-bottom:26px}
 .logo{width:52px;height:52px;border-radius:50%;border:2px solid #d4ae60;background:#f7edda;color:#6b431d;display:grid;place-items:center;font-family:Georgia,serif;font-weight:bold;font-size:12px;text-align:center;line-height:1.05}
 .brandname{font:700 23px Georgia,serif;letter-spacing:6px;color:#d7b263}.tagline{font:italic 13px Georgia;color:#cbb99c;margin-top:4px}
 .navgroup{font-size:11px;letter-spacing:2px;color:#a88f72;font-weight:800;padding:16px 16px 9px}
 .nav{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:3px 0;border-radius:22px;color:#d1c0a7;text-decoration:none;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent}
 .nav svg{width:20px;height:20px;stroke:#c59a4b;fill:none;stroke-width:1.8}.nav:hover{background:#ffffff0d;color:#fff}.nav.active{background:linear-gradient(100deg,#560110,#3f000c);color:white;border-color:#c99b45;box-shadow:0 8px 20px #c99b4533}.nav.active svg{stroke:white}
-.main{margin-left:270px;min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:3}
+.main{margin-left:216px;min-height:100vh}.topbar{height:46px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:3}
 .crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--brown)}.topright{display:flex;align-items:center;gap:14px}.avatar{width:36px;height:36px;border-radius:50%;background:#f0dfbc;color:#6d481f;display:grid;place-items:center;font-weight:800}
 .content{padding:28px 32px 50px;max-width:1600px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.eyebrow{color:#a17a3d;text-transform:uppercase;font-size:11px;letter-spacing:1.8px;font-weight:800}.pagehead h1{font:700 28px Georgia,serif;color:var(--brown);margin:6px 0}.sub{color:var(--muted);font-size:13px}
 .btn{border:0;border-radius:9px;padding:11px 16px;background:var(--brown);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn.gold{background:linear-gradient(110deg,#560110,#560110);color:#fff}.btn.light{background:#f5eee2;color:#67461e;border:1px solid #eadcc3}.btn:hover{filter:brightness(1.05)}.btn:disabled{opacity:.45;cursor:not-allowed}
@@ -3942,7 +3958,7 @@ input[type="password"].login-input.has-error {
 
 
 
-/* ─── TRIVENA LUXURY INTERACTIVE CALENDAR POPOVER ─── */
+/* ─── TRIVENA LUXURY COMPACT CALENDAR POPOVER ─── */
 .db-date-picker-wrap {
   position: relative;
   display: inline-flex;
@@ -3951,14 +3967,14 @@ input[type="password"].login-input.has-error {
 .db-date-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: #ffffff;
   border: 1px solid #ebdcc5;
-  padding: 8px 14px;
-  border-radius: 10px;
+  padding: 7px 13px;
+  border-radius: 9px;
   box-shadow: 0 1px 3px rgba(48, 39, 31, 0.04);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.16s ease;
   user-select: none;
 }
 .db-date-btn:hover {
@@ -3968,153 +3984,149 @@ input[type="password"].login-input.has-error {
 }
 .db-calendar-popover {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   right: 0;
   z-index: 1050;
   display: none;
-  flex-direction: row;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid #ebdcc5;
-  border-radius: 16px;
-  box-shadow: 0 16px 40px rgba(48, 39, 31, 0.16), 0 4px 12px rgba(86, 1, 16, 0.06);
-  width: 490px;
-  max-width: 95vw;
-  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(48, 39, 31, 0.16), 0 3px 10px rgba(86, 1, 16, 0.06);
+  width: 310px;
+  max-width: 92vw;
+  box-sizing: border-box;
+  padding: 12px 14px;
   font-family: inherit;
-  animation: calPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: calPopIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes calPopIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Presets Sidebar */
-.cal-presets-col {
-  width: 145px;
-  background: #fdfbf7;
-  border-right: 1px solid #ebdcc5;
-  padding: 14px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.cal-presets-header {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #8c8275;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  padding-left: 6px;
-}
-.cal-preset-btn {
-  text-align: left;
-  background: transparent;
-  border: 1px solid transparent;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #443c33;
-  cursor: pointer;
-  transition: all 0.14s ease;
+/* Horizontal Quick Presets Bar */
+.cal-quick-pills {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0ebe1;
+  scrollbar-width: none;
 }
-.cal-preset-btn:hover {
-  background: #f4ecdf;
+.cal-quick-pills::-webkit-scrollbar { display: none; }
+
+.cal-pill {
+  flex-shrink: 0;
+  background: #fdfbf7;
+  border: 1px solid #ebdcc5;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #554b40;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.cal-pill:hover {
+  background: #f5ebe0;
   color: #560110;
+  border-color: #c99b45;
 }
-.cal-preset-btn.active {
+.cal-pill.active {
   background: #560110;
   color: #ffffff;
   font-weight: 700;
   border-color: #560110;
 }
 
-/* Calendar Main Panel */
-.cal-main-col {
-  flex: 1;
-  padding: 16px 18px 14px 18px;
-  display: flex;
-  flex-direction: column;
-}
+/* Calendar Header Bar */
 .cal-header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+  padding: 0 2px;
 }
 .cal-month-title {
   font-family: Georgia, serif;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #560110;
+  letter-spacing: 0.2px;
 }
 .cal-nav-btn {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid #ebdcc5;
   background: #ffffff;
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 700;
   color: #560110;
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
+  line-height: 1;
 }
 .cal-nav-btn:hover {
-  background: #faf6ef;
-  border-color: #c99b45;
+  background: #560110;
+  color: #ffffff;
+  border-color: #560110;
 }
 
-/* Weekdays */
+/* Weekday Labels */
 .cal-weekdays-row {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   text-align: center;
 }
 .cal-weekday-cell {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
-  color: #8c8275;
+  color: #9c9285;
   text-transform: uppercase;
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
-/* Days Grid */
+/* Day Numbers Grid */
 .cal-days-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 3px;
   text-align: center;
 }
 .cal-day {
-  height: 32px;
+  height: 29px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  font-size: 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #292522;
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: all 0.12s ease;
   user-select: none;
+  box-sizing: border-box;
 }
 .cal-day.current-month:hover {
   background: #f7efe4;
   color: #560110;
+  font-weight: 700;
 }
 .cal-day.other-month {
-  color: #c7bcae;
+  color: #d1c7bc;
   cursor: default;
 }
 .cal-day.is-today {
@@ -4127,45 +4139,25 @@ input[type="password"].login-input.has-error {
   color: #ffffff !important;
   font-weight: 800;
   border-color: #560110;
-  box-shadow: 0 2px 5px rgba(86, 1, 16, 0.3);
+  box-shadow: 0 1px 4px rgba(86, 1, 16, 0.3);
 }
 
-/* Custom Range Inputs Row */
-.cal-range-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #f0ebe1;
-}
-.cal-range-input {
-  flex: 1;
-  padding: 5px 8px;
-  border: 1px solid #ebdcc5;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #292522;
-  background: #ffffff;
-  outline: none;
-}
-.cal-range-input:focus {
-  border-color: #560110;
-}
-
-/* Footer Action Bar */
+/* Compact Footer Action Bar */
 .cal-footer-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid #f0ebe1;
 }
 .cal-status-text {
-  font-size: 11.5px;
+  font-size: 11px;
   color: #786f64;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
 }
 .cal-status-text strong {
   color: #560110;
@@ -5192,55 +5184,44 @@ function dashboard(){
 
       '<!-- CALENDAR POPOVER -->' +
       '<div class="db-calendar-popover" id="dbCalendarPopover" onclick="event.stopPropagation()">' +
-        '<!-- Presets Sidebar -->' +
-        '<div class="cal-presets-col">' +
-          '<div class="cal-presets-header">Presets</div>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'today' ? 'active' : '') + '" data-preset="today" onclick="selectCalPreset(\'today\')">Today</button>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'yesterday' ? 'active' : '') + '" data-preset="yesterday" onclick="selectCalPreset(\'yesterday\')">Yesterday</button>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'week' ? 'active' : '') + '" data-preset="week" onclick="selectCalPreset(\'week\')">This Week</button>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'month' ? 'active' : '') + '" data-preset="month" onclick="selectCalPreset(\'month\')">This Month</button>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'last_month' ? 'active' : '') + '" data-preset="last_month" onclick="selectCalPreset(\'last_month\')">Last Month</button>' +
-          '<button type="button" class="cal-preset-btn ' + (calActivePreset === 'all' ? 'active' : '') + '" data-preset="all" onclick="selectCalPreset(\'all\')">All Dates</button>' +
+        '<!-- Horizontal Quick Presets -->' +
+        '<div class="cal-quick-pills">' +
+          '<button type="button" class="cal-pill ' + (calActivePreset === 'today' ? 'active' : '') + '" data-preset="today" onclick="selectCalPreset(\'today\')">Today</button>' +
+          '<button type="button" class="cal-pill ' + (calActivePreset === 'yesterday' ? 'active' : '') + '" data-preset="yesterday" onclick="selectCalPreset(\'yesterday\')">Yesterday</button>' +
+          '<button type="button" class="cal-pill ' + (calActivePreset === 'week' ? 'active' : '') + '" data-preset="week" onclick="selectCalPreset(\'week\')">This Week</button>' +
+          '<button type="button" class="cal-pill ' + (calActivePreset === 'month' ? 'active' : '') + '" data-preset="month" onclick="selectCalPreset(\'month\')">This Month</button>' +
+          '<button type="button" class="cal-pill ' + (calActivePreset === 'all' ? 'active' : '') + '" data-preset="all" onclick="selectCalPreset(\'all\')">All Time</button>' +
         '</div>' +
 
-        '<!-- Interactive Month Grid -->' +
-        '<div class="cal-main-col">' +
-          '<div class="cal-header-bar">' +
-            '<button type="button" class="cal-nav-btn" onclick="navCalMonth(-1)" title="Previous Month">‹</button>' +
-            '<div class="cal-month-title" id="calMonthYearTitle">' + CAL_MONTHS[calViewMonth] + ' ' + calViewYear + '</div>' +
-            '<button type="button" class="cal-nav-btn" onclick="navCalMonth(1)" title="Next Month">›</button>' +
-          '</div>' +
+        '<!-- Month Navigation Bar -->' +
+        '<div class="cal-header-bar">' +
+          '<button type="button" class="cal-nav-btn" onclick="navCalMonth(-1)" title="Previous Month">‹</button>' +
+          '<div class="cal-month-title" id="calMonthYearTitle">' + CAL_MONTHS[calViewMonth] + ' ' + calViewYear + '</div>' +
+          '<button type="button" class="cal-nav-btn" onclick="navCalMonth(1)" title="Next Month">›</button>' +
+        '</div>' +
 
-          '<div class="cal-weekdays-row">' +
-            '<span class="cal-weekday-cell">Su</span>' +
-            '<span class="cal-weekday-cell">Mo</span>' +
-            '<span class="cal-weekday-cell">Tu</span>' +
-            '<span class="cal-weekday-cell">We</span>' +
-            '<span class="cal-weekday-cell">Th</span>' +
-            '<span class="cal-weekday-cell">Fr</span>' +
-            '<span class="cal-weekday-cell">Sa</span>' +
-          '</div>' +
+        '<!-- Weekdays Header -->' +
+        '<div class="cal-weekdays-row">' +
+          '<span class="cal-weekday-cell">Su</span>' +
+          '<span class="cal-weekday-cell">Mo</span>' +
+          '<span class="cal-weekday-cell">Tu</span>' +
+          '<span class="cal-weekday-cell">We</span>' +
+          '<span class="cal-weekday-cell">Th</span>' +
+          '<span class="cal-weekday-cell">Fr</span>' +
+          '<span class="cal-weekday-cell">Sa</span>' +
+        '</div>' +
 
-          '<div class="cal-days-grid" id="calDaysGrid">' +
-            '<!-- Days rendered dynamically -->' +
-          '</div>' +
+        '<!-- Days Grid -->' +
+        '<div class="cal-days-grid" id="calDaysGrid">' +
+          '<!-- Days rendered dynamically -->' +
+        '</div>' +
 
-          '<!-- Custom Date Range -->' +
-          '<div class="cal-range-row">' +
-            '<span style="font-size:10.5px;font-weight:700;color:#8c8275;">Range:</span>' +
-            '<input type="date" id="calFromInput" class="cal-range-input" value="' + (calRangeStart || calSelectedDate) + '">' +
-            '<span style="font-size:11px;color:#8c8275;">to</span>' +
-            '<input type="date" id="calToInput" class="cal-range-input" value="' + (calRangeEnd || calSelectedDate) + '">' +
-            '<button type="button" class="btn light" style="padding:4px 8px;font-size:11px;font-weight:700;" onclick="applyCustomDateInputs()">Set</button>' +
-          '</div>' +
-
-          '<!-- Footer -->' +
-          '<div class="cal-footer-bar">' +
-            '<div class="cal-status-text">Selected: <strong id="calStatusText">' + calSelectedLabel + '</strong></div>' +
-            '<div style="display:flex;gap:8px;">' +
-              '<button type="button" class="btn light" style="padding:4px 10px;font-size:11px;" onclick="closeDashboardCalendar()">Close</button>' +
-              '<button type="button" class="btn gold" style="padding:4px 12px;font-size:11px;font-weight:700;" onclick="applyDashboardCalendar()">Apply</button>' +
-            '</div>' +
+        '<!-- Compact Footer -->' +
+        '<div class="cal-footer-bar">' +
+          '<div class="cal-status-text"><strong id="calStatusText">' + calSelectedLabel + '</strong></div>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<button type="button" class="btn light" style="padding:3px 8px;font-size:11px;" onclick="closeDashboardCalendar()">Close</button>' +
+            '<button type="button" class="btn gold" style="padding:3px 10px;font-size:11px;font-weight:700;" onclick="applyDashboardCalendar()">Apply</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -11482,6 +11463,704 @@ body.mobile-sheet-open {
   .image-lightbox-body, .ocr-review-split { grid-template-columns: 1fr !important; gap: 14px !important; }
   .image-lightbox-img { max-height: 230px !important; }
   .bulk-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+}
+</style>
+
+
+
+<style id="trivena-space-optimized-saas">
+/* ═══════════════════════════════════════════════════════════════════════════════
+   TRIVENA ULTRA-COMPACT HIGH-DENSITY SAAS DESIGN SYSTEM (GLOBAL SPACE OPTIMIZED)
+   - Refined, compact proportions for maximum information density without clutter
+   - Decreased font sizes, margins, paddings, and component heights across all views
+   - Refined luxury palette: Burgundy (#560110), Warm Gold (#c99b45), Ivory (#faf7f2)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. GLOBAL TYPOGRAPHY & BASE RESET ── */
+html, body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: #292522 !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+h1, .h1 {
+  font-family: Georgia, serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 4px !important;
+  color: #560110 !important;
+}
+
+h2, .h2 {
+  font-family: Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 4px !important;
+  color: #560110 !important;
+}
+
+h3, .h3 {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2px 0 3px !important;
+  color: #382c20 !important;
+}
+
+p, .sub, .text-muted, .text-secondary {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  color: #7a7064 !important;
+  margin: 2px 0 !important;
+}
+
+.eyebrow, .dash-eyebrow {
+  font-size: 9px !important;
+  letter-spacing: 1px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  color: #a17a3d !important;
+}
+
+/* ── 2. SIDEBAR SPACE OPTIMIZATION (COMPACT 216px WIDTH FOR DESKTOP) ── */
+@media (min-width: 901px) {
+  .sidebar {
+    width: 216px !important;
+    padding: 10px 8px 16px !important;
+    background: linear-gradient(180deg, #560110 0%, #3a000b 100%) !important;
+    box-shadow: 2px 0 12px rgba(48, 10, 18, 0.18) !important;
+    z-index: 100 !important;
+  }
+
+  .sidebar .brand {
+    padding: 2px 4px 8px !important;
+    margin-bottom: 6px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .trivena-logo-banner {
+    padding: 2px 0 !important;
+  }
+
+  .trivena-new-logo-img {
+    max-height: 42px !important;
+    width: auto !important;
+  }
+
+  .sidebar .navgroup {
+    font-size: 8.5px !important;
+    letter-spacing: 0.9px !important;
+    color: #c9ab86 !important;
+    font-weight: 800 !important;
+    padding: 5px 8px 2px !important;
+    margin-top: 4px !important;
+  }
+
+  .sidebar .nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 5px 9px !important;
+    margin: 1.5px 0 !important;
+    border-radius: 6px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: #e2d2bc !important;
+    text-decoration: none !important;
+    transition: all 0.12s ease !important;
+    line-height: 1.2 !important;
+  }
+
+  .sidebar .nav:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  .sidebar .nav.active {
+    background: linear-gradient(90deg, #780218 0%, #560110 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(201, 155, 69, 0.45) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  .sidebar .nav svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke-width: 1.8 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .main, main {
+    margin-left: 216px !important;
+    min-height: 100vh !important;
+    background: #f7f3ec !important;
+  }
+}
+
+/* ── 3. TOPBAR COMPACT SIZING ── */
+.topbar {
+  height: 46px !important;
+  padding: 0 16px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #ebdcc5 !important;
+  box-shadow: 0 1px 4px rgba(48, 39, 31, 0.03) !important;
+}
+
+.topbar .side-toggle {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 13px !important;
+  border-radius: 5px !important;
+}
+
+.crumb {
+  font-size: 11px !important;
+  color: #7a7064 !important;
+}
+
+.crumb b {
+  color: #560110 !important;
+  font-weight: 700 !important;
+}
+
+.topright {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.avatar {
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  border-radius: 50% !important;
+}
+
+.content {
+  padding: 10px 14px 22px !important;
+  max-width: 1720px !important;
+  margin: 0 auto !important;
+}
+
+.pagehead, .st-pagehead {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 8px !important;
+}
+
+.pagehead h1, .st-pagehead h1 {
+  font-size: 17px !important;
+  margin: 0 !important;
+}
+
+.pagehead .sub, .st-pagehead p {
+  font-size: 10.5px !important;
+  margin-top: 1px !important;
+}
+
+/* ── 4. DASHBOARD COMPACT VIEW ── */
+.db-welcome-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 7px 11px !important;
+  margin-bottom: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #ebdcc5 !important;
+  border-radius: 7px !important;
+  box-shadow: 0 1px 4px rgba(48, 39, 31, 0.03) !important;
+}
+
+.db-greeting-title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #560110 !important;
+  margin: 0 0 1px !important;
+}
+
+.db-greeting-sub {
+  font-size: 10.5px !important;
+  color: #7a7064 !important;
+  margin: 0 !important;
+}
+
+.db-welcome-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.db-calendar-trigger {
+  height: 27px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+  border-radius: 5px !important;
+  border: 1px solid #ebdcc5 !important;
+  background: #ffffff !important;
+  color: #42382e !important;
+  gap: 5px !important;
+}
+
+.db-calendar-trigger svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Calendar Popover: Super Sleek Compact Popover (285px) */
+.db-calendar-popover {
+  width: 285px !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(48, 39, 31, 0.16) !important;
+}
+
+.cal-quick-pills {
+  gap: 3px !important;
+  padding-bottom: 4px !important;
+  margin-bottom: 5px !important;
+}
+
+.cal-pill {
+  padding: 2px 6px !important;
+  font-size: 9.5px !important;
+  border-radius: 4px !important;
+}
+
+.cal-header-bar {
+  margin-bottom: 4px !important;
+}
+
+.cal-month-title {
+  font-size: 12px !important;
+}
+
+.cal-nav-btn {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 11px !important;
+  border-radius: 4px !important;
+}
+
+.cal-weekday-labels {
+  gap: 1px !important;
+  margin-bottom: 2px !important;
+}
+
+.cal-wd {
+  font-size: 8.5px !important;
+  height: 15px !important;
+  line-height: 15px !important;
+}
+
+.cal-days-grid {
+  gap: 1.5px !important;
+}
+
+.cal-day {
+  height: 23px !important;
+  font-size: 10px !important;
+  border-radius: 3.5px !important;
+}
+
+.cal-footer-bar {
+  margin-top: 5px !important;
+  padding-top: 4px !important;
+}
+
+.cal-status-text {
+  font-size: 9px !important;
+}
+
+.cal-footer-bar .btn {
+  padding: 2px 6px !important;
+  font-size: 9.5px !important;
+  min-height: 20px !important;
+}
+
+/* KPI Row: High Density 4-Card Grid */
+.db-kpi-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.db-kpi-card {
+  padding: 7px 10px !important;
+  min-height: 70px !important;
+  border-radius: 7px !important;
+  border: 1px solid #ebdcc5 !important;
+  box-shadow: 0 1px 4px rgba(48, 39, 31, 0.03) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.db-kpi-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.db-kpi-title {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #7a7064 !important;
+}
+
+.db-kpi-icon {
+  font-size: 12px !important;
+}
+
+.db-kpi-val {
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  color: #560110 !important;
+  line-height: 1.15 !important;
+  margin: 1px 0 !important;
+}
+
+.db-kpi-sub {
+  font-size: 9px !important;
+  color: #8b8176 !important;
+  line-height: 1.15 !important;
+}
+
+.db-kpi-sparkline {
+  height: 18px !important;
+}
+
+/* Mid Grid & Three Grid */
+.db-mid-grid {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.db-three-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.db-panel-card {
+  padding: 8px 11px !important;
+  border-radius: 7px !important;
+  border: 1px solid #ebdcc5 !important;
+  box-shadow: 0 1px 4px rgba(48, 39, 31, 0.03) !important;
+}
+
+.db-panel-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 6px !important;
+}
+
+.db-panel-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #560110 !important;
+  margin: 0 !important;
+}
+
+.db-panel-sub {
+  font-size: 9.5px !important;
+  color: #8b8176 !important;
+}
+
+.db-chart-pill-btn {
+  padding: 2px 6px !important;
+  font-size: 9.5px !important;
+  border-radius: 4px !important;
+}
+
+.db-summary-strip {
+  padding: 5px 8px !important;
+  gap: 8px !important;
+  border-radius: 5px !important;
+  margin-top: 6px !important;
+}
+
+.db-sum-label {
+  font-size: 8.5px !important;
+}
+
+.db-sum-val {
+  font-size: 11.5px !important;
+}
+
+/* ── 5. TABLES ACROSS ALL MODULES (PURCHASE, EXPENSES, SELLING, INVOICES, MASTER, CATALOG) ── */
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 10.5px !important;
+}
+
+thead th, th {
+  padding: 4px 7px !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  background: #f7f1e7 !important;
+  color: #6b5742 !important;
+  border-bottom: 1.5px solid #e5d8c3 !important;
+  height: 25px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+tbody td, td {
+  padding: 3.5px 7px !important;
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+  color: #382c20 !important;
+  border-bottom: 1px solid #f0e8dc !important;
+  height: 25px !important;
+  white-space: nowrap !important;
+}
+
+tbody tr:hover {
+  background: #fbf7f0 !important;
+}
+
+/* Table Actions & Mini Buttons */
+td .btn, td .action-btn, td .btn-sm, td .tbl-btn {
+  padding: 1.5px 5px !important;
+  font-size: 9.5px !important;
+  min-height: 19px !important;
+  height: 19px !important;
+  line-height: 1 !important;
+  border-radius: 3px !important;
+  gap: 3px !important;
+}
+
+/* Badges & Status Pills */
+.badge, .tag, .status-pill, .chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 4.5px !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  border-radius: 3.5px !important;
+  line-height: 1.2 !important;
+}
+
+/* ── 6. TOOLBARS, FILTER BARS & SEARCH CONTROLS ── */
+.dash-filterbar, .filter-bar, .search-bar, .toolbar, .expense-bar, .v11-toolbar {
+  padding: 5px 8px !important;
+  margin-bottom: 7px !important;
+  gap: 5px !important;
+  border-radius: 6px !important;
+  border: 1px solid #ebdcc5 !important;
+  background: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+}
+
+.mob-search-box input, .filter-bar input, .dash-filterbar input, .toolbar input {
+  height: 25px !important;
+  min-height: 25px !important;
+  font-size: 10.5px !important;
+  padding: 2px 6px 2px 26px !important;
+  border-radius: 4.5px !important;
+  border: 1px solid #ebdcc5 !important;
+}
+
+.filter-bar select, .dash-filterbar select, .toolbar select {
+  height: 25px !important;
+  min-height: 25px !important;
+  font-size: 10.5px !important;
+  padding: 2px 5px !important;
+  border-radius: 4.5px !important;
+  border: 1px solid #ebdcc5 !important;
+}
+
+/* ── 7. FORMS, INPUTS & BUTTONS ── */
+.btn {
+  border: 0 !important;
+  border-radius: 4.5px !important;
+  padding: 3.5px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  min-height: 25px !important;
+  height: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  cursor: pointer !important;
+  transition: all 0.12s ease !important;
+  line-height: 1.2 !important;
+}
+
+.btn svg {
+  width: 11.5px !important;
+  height: 11.5px !important;
+  flex-shrink: 0 !important;
+}
+
+.btn.sm, .btn-sm {
+  padding: 2px 6px !important;
+  font-size: 9.5px !important;
+  min-height: 20px !important;
+}
+
+.field, .form-group, .form-item {
+  margin-bottom: 6px !important;
+}
+
+label, .label, .field-label, .st-label {
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  color: #635343 !important;
+  margin-bottom: 2px !important;
+  display: block !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+select,
+.field {
+  height: 25px !important;
+  min-height: 25px !important;
+  font-size: 10.5px !important;
+  padding: 2px 6px !important;
+  border-radius: 4.5px !important;
+  border: 1px solid #dcd1c2 !important;
+  background: #ffffff !important;
+  color: #292522 !important;
+  box-sizing: border-box !important;
+}
+
+textarea {
+  font-size: 10.5px !important;
+  padding: 3px 6px !important;
+  border-radius: 4.5px !important;
+  border: 1px solid #dcd1c2 !important;
+  background: #ffffff !important;
+  color: #292522 !important;
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: #560110 !important;
+  box-shadow: 0 0 0 2px rgba(86, 1, 16, 0.1) !important;
+}
+
+/* ── 8. CARDS, PANELS & BOXES ── */
+.card, .panel, .box, .stat, .st-card {
+  padding: 8px 11px !important;
+  border-radius: 7px !important;
+  border: 1px solid #ebdcc5 !important;
+  background: #ffffff !important;
+  margin-bottom: 8px !important;
+  box-shadow: 0 1px 4px rgba(48, 39, 31, 0.03) !important;
+}
+
+.grid {
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+/* ── 9. MODALS ── */
+.modal {
+  padding: 12px 15px !important;
+  border-radius: 8px !important;
+  max-width: 580px !important;
+  box-shadow: 0 14px 36px rgba(35, 10, 16, 0.22) !important;
+}
+
+.modal-head, .modal-header {
+  margin-bottom: 6px !important;
+  padding-bottom: 5px !important;
+}
+
+.modal h2, .modal h3 {
+  font-size: 13.5px !important;
+  margin: 0 !important;
+}
+
+.modal-foot, .modal-footer {
+  margin-top: 6px !important;
+  padding-top: 5px !important;
+  gap: 5px !important;
+}
+
+/* ── 10. SETTINGS TABS & BUTTONS ── */
+.st-tabs, .settings-tab-bar, .tab-bar, .tab-strip {
+  display: flex !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  background: #ede6dc !important;
+  border-radius: 6px !important;
+  margin-bottom: 8px !important;
+  border: 1px solid #ded5c8 !important;
+}
+
+.st-tab, .settings-tab-bar .tab-btn, .tab-btn {
+  padding: 4px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  border-radius: 4.5px !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+.st-tab.active, .settings-tab-bar .tab-btn.active, .tab-btn.active {
+  background: #560110 !important;
+  color: #ffffff !important;
+}
+
+.st-form-grid {
+  gap: 8px 12px !important;
+}
+
+.st-save {
+  margin-top: 10px !important;
+  padding: 4px 12px !important;
+  border-radius: 5px !important;
+}
+
+/* Master Navigation Tabs */
+.master-nav-tab {
+  padding: 3.5px 8px !important;
+  font-size: 10px !important;
+  border-radius: 4.5px !important;
+}
+
+/* Expense Register Head & KPIs */
+.expense-kpis {
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+.expense-register-panel {
+  padding: 8px 11px !important;
+}
+
+/* OCR Review Modal Space Optimization */
+.ocr-review-split {
+  grid-template-columns: 280px 1fr !important;
+  gap: 12px !important;
+}
+
+.ocr-review-docpreview {
+  max-height: 380px !important;
 }
 </style>
 
