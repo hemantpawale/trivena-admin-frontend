@@ -723,112 +723,16 @@ export const Settings: React.FC = () => {
       {/* Tab 4: Security */}
       {activeTab === 'security' && (
         <div className="space-y-6">
+          {/* Change Admin Password Card */}
           <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
-          <div className="mb-6">
-            <h2 className="text-xl font-serif font-bold text-[#560110]">
-              Security
-            </h2>
-            <p className="text-xs text-[#776b5d] mt-1">
-              Configure local workspace safety preferences.
-            </p>
-          </div>
-
-          <div className="space-y-6 mb-8">
-            {/* Confirm before delete */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
-              <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Confirm before deleting records
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Ask for confirmation before destructive actions where supported.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.confirmDelete}
-                  onChange={(e) =>
-                    setSecurity({ ...security, confirmDelete: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
+            <div className="mb-6">
+              <h2 className="text-xl font-serif font-bold text-[#560110]">
+                Security &amp; Password
+              </h2>
+              <p className="text-xs text-[#776b5d] mt-1">
+                Update the sign-in password for the <b>trivenaadmin</b> administrator account.
+              </p>
             </div>
-
-            {/* Session lock preference */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
-              <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Session lock preference
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Remember the preference to lock this workspace when you step away. A real lock screen requires authentication.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.sessionLock}
-                  onChange={(e) =>
-                    setSecurity({ ...security, sessionLock: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
-            </div>
-
-            {/* Login alerts */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
-              <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Login activity alerts
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Store the preference for login alerts when authentication is connected.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.loginAlerts}
-                  onChange={(e) =>
-                    setSecurity({ ...security, loginAlerts: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
-            </div>
-          </div>
-
-          <div className="mb-6">
-            <button
-              type="button"
-              onClick={handleSaveSecurity}
-              className="px-6 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
-            >
-              Save security settings
-            </button>
-          </div>
-
-          <div className="bg-[#fcfaf6] border border-[#eadcc3] rounded-xl p-4 text-xs text-[#776b5d]">
-            Security controls above are saved preferences only in this workspace.
-          </div>
-        </section>
-
-        {/* Change Admin Password Card */}
-        <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs mt-6">
-          <div className="mb-6">
-            <h2 className="text-xl font-serif font-bold text-[#560110]">
-              Change Admin Password
-            </h2>
-            <p className="text-xs text-[#776b5d] mt-1">
-              Update the sign-in password for the <b>trivenaadmin</b> administrator account.
-            </p>
-          </div>
 
           {pwdError && (
             <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs font-semibold flex items-center gap-2">
