@@ -4,6 +4,9 @@ import {
   Palette,
   Users,
   Shield,
+  Lock,
+  Eye,
+  EyeOff,
   Database,
   Plus,
   Trash2,
@@ -199,6 +202,53 @@ export const Settings: React.FC = () => {
       loginAlerts: true,
     };
   });
+
+
+  // Password Change State
+  const [currentPwd, setCurrentPwd] = useState('');
+  const [newPwd, setNewPwd] = useState('');
+  const [confirmPwd, setConfirmPwd] = useState('');
+  const [showCurrentPwd, setShowCurrentPwd] = useState(false);
+  const [showNewPwd, setShowNewPwd] = useState(false);
+  const [showConfirmPwd, setShowConfirmPwd] = useState(false);
+  const [pwdError, setPwdError] = useState('');
+  const [pwdSuccess, setPwdSuccess] = useState('');
+
+  const handleChangePassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwdError('');
+    setPwdSuccess('');
+
+    const savedPassword = localStorage.getItem('trivena_admin_password') || 'Trivena@2026';
+
+    if (!currentPwd.trim() || !newPwd.trim() || !confirmPwd.trim()) {
+      setPwdError('Please fill in all three password fields.');
+      return;
+    }
+    if (currentPwd !== savedPassword) {
+      setPwdError('Current password is incorrect.');
+      return;
+    }
+    if (newPwd.length < 6) {
+      setPwdError('New password must be at least 6 characters long.');
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      setPwdError('New password and confirmation do not match.');
+      return;
+    }
+
+    try {
+      localStorage.setItem('trivena_admin_password', newPwd);
+      setPwdSuccess('Password changed successfully! Next login requires your new password.');
+      setCurrentPwd('');
+      setNewPwd('');
+      setConfirmPwd('');
+      success('Admin password updated successfully.');
+    } catch {
+      setPwdError('Failed to save new password to storage.');
+    }
+  };
 
   const handleSaveSecurity = () => {
     try {
@@ -672,101 +722,125 @@ export const Settings: React.FC = () => {
 
       {/* Tab 4: Security */}
       {activeTab === 'security' && (
-        <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
-          <div className="mb-6">
-            <h2 className="text-xl font-serif font-bold text-[#560110]">
-              Security
-            </h2>
-            <p className="text-xs text-[#776b5d] mt-1">
-              Configure local workspace safety preferences.
-            </p>
-          </div>
-
-          <div className="space-y-6 mb-8">
-            {/* Confirm before delete */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
-              <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Confirm before deleting records
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Ask for confirmation before destructive actions where supported.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.confirmDelete}
-                  onChange={(e) =>
-                    setSecurity({ ...security, confirmDelete: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
+        <div className="space-y-6">
+          {/* Change Admin Password Card */}
+          <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
+            <div className="mb-6">
+              <h2 className="text-xl font-serif font-bold text-[#560110]">
+                Security &amp; Password
+              </h2>
+              <p className="text-xs text-[#776b5d] mt-1">
+                Update the sign-in password for the <b>trivenaadmin</b> administrator account.
+              </p>
             </div>
 
-            {/* Session lock preference */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
+          {pwdError && (
+            <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs font-semibold flex items-center gap-2">
+              <span>⚠️</span>
+              <span>{pwdError}</span>
+            </div>
+          )}
+
+          {pwdSuccess && (
+            <div className="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-xs font-semibold flex items-center gap-2">
+              <span>✓</span>
+              <span>{pwdSuccess}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleChangePassword} className="space-y-4 max-w-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Session lock preference
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Remember the preference to lock this workspace when you step away. A real lock screen requires authentication.
-                </p>
+                <label className="block text-xs font-semibold text-[#4b3e32] mb-1">
+                  Current Password
+                </label>
+                <div className="relative flex items-center">
+                  <input
+                    type={showCurrentPwd ? 'text' : 'password'}
+                    value={currentPwd}
+                    onChange={(e) => setCurrentPwd(e.target.value)}
+                    placeholder="Current password"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCurrentPwd(!showCurrentPwd)}
+                    className="absolute right-2 text-gray-400 hover:text-gray-600 p-1"
+                  >
+                    {showCurrentPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.sessionLock}
-                  onChange={(e) =>
-                    setSecurity({ ...security, sessionLock: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4b3e32] mb-1">
+                  New Password
+                </label>
+                <div className="relative flex items-center">
+                  <input
+                    type={showNewPwd ? 'text' : 'password'}
+                    value={newPwd}
+                    onChange={(e) => setNewPwd(e.target.value)}
+                    placeholder="Min 6 characters"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPwd(!showNewPwd)}
+                    className="absolute right-2 text-gray-400 hover:text-gray-600 p-1"
+                  >
+                    {showNewPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4b3e32] mb-1">
+                  Confirm Password
+                </label>
+                <div className="relative flex items-center">
+                  <input
+                    type={showConfirmPwd ? 'text' : 'password'}
+                    value={confirmPwd}
+                    onChange={(e) => setConfirmPwd(e.target.value)}
+                    placeholder="Re-enter password"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPwd(!showConfirmPwd)}
+                    className="absolute right-2 text-gray-400 hover:text-gray-600 p-1"
+                  >
+                    {showConfirmPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
             </div>
 
-            {/* Login alerts */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3]">
-              <div>
-                <strong className="block text-sm font-bold text-[#30271f]">
-                  Login activity alerts
-                </strong>
-                <p className="text-xs text-[#776b5d] mt-0.5">
-                  Store the preference for login alerts when authentication is connected.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={security.loginAlerts}
-                  onChange={(e) =>
-                    setSecurity({ ...security, loginAlerts: e.target.checked })
-                  }
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-[#e5ddd1] peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#560110]"></div>
-              </label>
+            <div className="pt-2 flex items-center gap-3">
+              <button
+                type="submit"
+                className="px-5 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer"
+              >
+                Update password
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentPwd('');
+                  setNewPwd('');
+                  setConfirmPwd('');
+                  setPwdError('');
+                  setPwdSuccess('');
+                }}
+                className="px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl text-xs transition cursor-pointer"
+              >
+                Clear
+              </button>
             </div>
-          </div>
-
-          <div className="mb-6">
-            <button
-              type="button"
-              onClick={handleSaveSecurity}
-              className="px-6 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
-            >
-              Save security settings
-            </button>
-          </div>
-
-          <div className="bg-[#fcfaf6] border border-[#eadcc3] rounded-xl p-4 text-xs text-[#776b5d]">
-            Security controls above are saved preferences only in this standalone HTML. They do not provide password management, authentication, audit logs or server-side access control.
-          </div>
+          </form>
         </section>
+        </div>
       )}
 
       {/* Tab 5: Data & Backup */}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Database, LogOut, Search, Menu } from 'lucide-react';
+import { Database, LogOut, Search, Menu, ChevronDown, Shield, Settings as SettingsIcon } from 'lucide-react';
 import { NavigationPage } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import { useData } from '../../contexts/DataContext';
@@ -9,6 +9,7 @@ interface TopbarProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
   onOpenMobile: () => void;
+  onNavigate?: (page: NavigationPage) => void;
 }
 
 export const Topbar: React.FC<TopbarProps> = ({
@@ -16,11 +17,24 @@ export const Topbar: React.FC<TopbarProps> = ({
   collapsed,
   onToggleCollapse,
   onOpenMobile,
+  onNavigate,
 }) => {
   const { user, isConfigured, signOut } = useAuth();
   const { products, sellingRecords } = useData();
 
   const availableStock = Math.max(0, products.length - sellingRecords.length);
+  const [isProfileOpen, setIsProfileOpen] = React.useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setIsProfileOpen(false);
+      }
+    };
+    window.addEventListener('click', handleOutsideClick);
+    return () => window.removeEventListener('click', handleOutsideClick);
+  }, []);
 
   return (
     <header className="app-topbar no-print h-14 bg-white border-b border-[#e5ddd1] px-3 sm:px-6 flex items-center justify-between shadow-2xs z-30 shrink-0">
@@ -95,29 +109,84 @@ export const Topbar: React.FC<TopbarProps> = ({
           </span>
         </div>
 
-        {/* User Info & Signout */}
-        <div className="flex items-center gap-2 pl-2 border-l border-[#e5ddd1]">
-          <div
-            className="w-8 h-8 rounded-full bg-[#560110] text-[#eac775] flex items-center justify-center font-bold text-xs shadow-xs select-none"
-            title={user?.email || 'Administrator'}
+        {/* User Profile Dropdown Menu */}
+        <div className="relative pl-2 border-l border-[#e5ddd1]" ref={dropdownRef}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsProfileOpen(!isProfileOpen);
+            }}
+            className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full bg-[#fbf7ef] hover:bg-white border border-[#ebdcc5] hover:border-[#c99b45] transition shadow-2xs cursor-pointer"
+            aria-expanded={isProfileOpen}
+            aria-label="User account menu"
           >
-            {user?.email?.charAt(0).toUpperCase() || 'A'}
-          </div>
-          <div className="hidden xl:block text-left">
-            <div className="text-xs font-semibold text-[#560110] leading-tight">
-              {user?.full_name || 'TRIVENA Administrator'}
+            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#560110] to-[#3f000c] text-[#f7e6c4] border border-[#d4ae60] flex items-center justify-center font-bold text-[11px] shadow-xs select-none">
+              TA
             </div>
-            <div className="text-[10px] text-[#5c5246]">{user?.email || 'admin@trivena.com'}</div>
-          </div>
-          {isConfigured && (
-            <button
-              onClick={signOut}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg text-[#5c5246] hover:text-[#560110] hover:bg-[#ebdcc4] flex items-center justify-center transition cursor-pointer"
-              title="Sign Out"
-              aria-label="Sign out"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+            <span className="text-xs font-semibold text-[#4a2d18] hidden sm:inline">
+              trivenaadmin
+            </span>
+            <ChevronDown className={`w-3.5 h-3.5 text-[#8c7e70] transition-transform ${isProfileOpen ? 'rotate-180 text-[#560110]' : ''}`} />
+          </button>
+
+          {/* Floating Dropdown Card */}
+          {isProfileOpen && (
+            <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-[#ebdcc5] rounded-2xl shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="p-2.5 bg-[#fbf7ef] rounded-xl mb-1 flex items-center justify-between">
+                <div>
+                  <strong className="block text-xs font-bold text-[#560110] leading-tight">
+                    trivenaadmin
+                  </strong>
+                  <span className="text-[10px] text-[#8c7e70]">System Administrator</span>
+                </div>
+                <span className="text-[10px] font-bold text-[#27734b] bg-[#e6f4ec] px-2 py-0.5 rounded-full">
+                  Online
+                </span>
+              </div>
+
+              <div className="h-px bg-[#f0e6d8] my-1" />
+
+              <div className="space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsProfileOpen(false);
+                    onNavigate?.('Settings');
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[#560110] rounded-lg transition text-left cursor-pointer"
+                >
+                  <SettingsIcon className="w-3.5 h-3.5 text-[#8c7e70]" />
+                  <span>Account Settings</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsProfileOpen(false);
+                    onNavigate?.('Settings');
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[#560110] rounded-lg transition text-left cursor-pointer"
+                >
+                  <Shield className="w-3.5 h-3.5 text-[#8c7e70]" />
+                  <span>Security &amp; Password</span>
+                </button>
+              </div>
+
+              <div className="h-px bg-[#f0e6d8] my-1" />
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProfileOpen(false);
+                  signOut();
+                }}
+                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#b52b27] hover:bg-[#fff4f2] hover:text-[#921e1a] rounded-lg transition text-left cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5 text-[#b52b27]" />
+                <span>Sign out</span>
+              </button>
+            </div>
           )}
         </div>
       </div>

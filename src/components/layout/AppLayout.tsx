@@ -48,6 +48,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((c) => !c)}
           onOpenMobile={() => setIsMobileOpen(true)}
+          onNavigate={onNavigate}
         />
         <main
           className="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-6"
