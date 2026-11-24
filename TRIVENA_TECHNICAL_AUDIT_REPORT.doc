@@ -1,0 +1,495 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<title>Trivena Admin Console - Technical Audit Report</title>
+<!--[if gte mso 9]>
+<xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:DoNotOptimizeForBrowser/>
+ </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1C1917; line-height: 1.5; }
+h1 { color: #5B1424; font-size: 18pt; border-bottom: 2pt solid #5B1424; padding-bottom: 6pt; }
+h2 { color: #5B1424; font-size: 14pt; border-bottom: 1pt solid #D1D5DB; margin-top: 18pt; }
+table { border-collapse: collapse; width: 100%; margin-top: 10pt; margin-bottom: 10pt; }
+th, td { border: 1pt solid #D1D5DB; padding: 6pt 8pt; text-align: left; font-size: 10pt; }
+th { background-color: #F3F4F6; color: #5B1424; font-weight: bold; }
+code { font-family: Consolas, monospace; background-color: #F3F4F6; padding: 1pt 3pt; font-size: 9.5pt; color: #8E203A; }
+.callout { background-color: #FEF3C7; border-left: 4pt solid #F59E0B; padding: 10pt; margin-top: 10pt; margin-bottom: 10pt; }
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trivena Admin Console - Technical Audit Report</title>
+  <style>
+    :root {
+      --burgundy: #5B1424;
+      --burgundy-dark: #3F0C18;
+      --gold: #C99700;
+      --bg: #FDFCFA;
+      --surface: #FFFFFF;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --border: #E7E0D8;
+      --card-bg: #F8F5F0;
+      --accent: #8E203A;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --danger-text: #991B1B;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FDE68A;
+      --warning-text: #92400E;
+      --success-bg: #F0FDF4;
+      --success-border: #BBF7D0;
+      --success-text: #166534;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    .no-print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #292524;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      margin-bottom: 28px;
+    }
+
+    .btn-print {
+      background: #C99700;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-print:hover { background: #ab7f00; }
+
+    .header {
+      border-bottom: 2px solid var(--burgundy);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      color: var(--burgundy);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .meta-item strong { color: var(--text); }
+
+    h2 {
+      color: var(--burgundy);
+      font-size: 18px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 15px;
+      color: #292524;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 12px; font-size: 14.5px; }
+
+    ul, ol { margin-left: 24px; margin-bottom: 14px; font-size: 14px; }
+    li { margin-bottom: 6px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-used { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .badge-unused { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge-none { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
+
+    .callout {
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin: 18px 0;
+      border-left: 4px solid;
+      font-size: 14px;
+    }
+    .callout-warning {
+      background: var(--warning-bg);
+      border-color: #F59E0B;
+      color: var(--warning-text);
+    }
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: #EF4444;
+      color: var(--danger-text);
+    }
+    .callout-info {
+      background: #EFF6FF;
+      border-color: #3B82F6;
+      color: #1E40AF;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: #F5F1EA;
+      color: var(--burgundy-dark);
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background: #FAF8F5;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Andale Mono", monospace;
+      background: #F3ECE2;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #8E203A;
+    }
+
+    pre {
+      background: #292524;
+      color: #F5F5F4;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      margin: 14px 0;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .no-print-bar { display: none; }
+      h2 { page-break-after: avoid; }
+      table, pre, .callout { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+      <div>
+        <button class="btn-print" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="header">
+      <h1>SENIOR FULL-STACK SOFTWARE ARCHITECT TECHNICAL AUDIT REPORT</h1>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Project Name:</strong> Trivena Admin Console</div>
+        <div class="meta-item"><strong>Workspace:</strong> <code>d:\Trivena\trivena_admin_consol</code></div>
+        <div class="meta-item"><strong>Audit Type:</strong> Read-Only Technical Audit</div>
+        <div class="meta-item"><strong>Audit Date:</strong> November 23, 2026</div>
+        <div class="meta-item"><strong>Auditor:</strong> Senior Full-Stack Software Architect</div>
+      </div>
+    </div>
+
+    <div class="callout callout-warning">
+      <strong>CRITICAL ARCHITECTURAL FINDING: DUAL-CODEBASE COEXISTENCE</strong><br/>
+      The repository currently houses two parallel, disconnected codebases:
+      <ol style="margin-top: 8px; margin-bottom: 0;">
+        <li><strong>Active Production Runtime (<code>index.html</code>)</strong>: A 16,313-line standalone Single Page Application written in Vanilla JavaScript, CSS custom variables, and HTML5. It handles all business logic, client-side OCR via Tesseract.js, Excel I/O via SheetJS, and stores records in browser <code>localStorage</code>.</li>
+        <li><strong>Dormant Next-Gen Application (<code>src/</code>)</strong>: A modern React 19 + TypeScript + Tailwind CSS v4 + Supabase client codebase. <strong>Crucially, <code>index.html</code> does not load <code>src/main.tsx</code> or include <code>&lt;div id="root"&gt;&lt;/div&gt;</code></strong>, meaning none of the React components currently execute at runtime.</li>
+      </ol>
+    </div>
+
+    <h2>1. Frontend Technology Analysis</h2>
+    <ul>
+      <li><strong>Active Frontend Framework:</strong> Vanilla JavaScript (ES6+), pure DOM manipulation in <code>index.html</code>.</li>
+      <li><strong>Installed / Dormant Framework:</strong> React 19 (<code>react: ^19.3.1</code>, <code>react-dom: ^19.3.1</code>) via Vite.</li>
+      <li><strong>Programming Languages:</strong> JavaScript (ES6+ active), TypeScript (<code>~7.0.2</code> dormant), HTML5, CSS3.</li>
+      <li><strong>UI Framework (Active):</strong> Custom luxury design tokens defined via CSS Custom Properties on <code>:root</code> (<code>--burgundy: #5B1424;</code>, <code>--gold: #C99700;</code>, <code>--bg: #FAF7F2;</code>).</li>
+      <li><strong>UI Framework (Dormant):</strong> Tailwind CSS v4 (<code>tailwindcss: ^4.3.5</code>) with Vite plugin (<code>@tailwindcss/vite: ^4.3.5</code>).</li>
+      <li><strong>Icon Libraries:</strong> Active runtime uses raw inline SVG vectors. Dormant React codebase has Lucide React (<code>lucide-react: ^1.73.0</code>).</li>
+      <li><strong>Animation Libraries:</strong> None (Not Found). Pure CSS transitions are used.</li>
+      <li><strong>Routing:</strong> State-driven DOM view switching via <code>go(page)</code> in <code>index.html</code> (lines 5454-5550). No React Router or Vue Router.</li>
+      <li><strong>State Management:</strong> In-memory global objects synchronized to browser <code>localStorage</code> (<code>trivenaProducts</code>, <code>trivenaSelling</code>, etc.). Redux/Zustand: Not Found.</li>
+      <li><strong>Form Handling:</strong> Native HTML forms with custom imperative JavaScript validation routines. Formik/React Hook Form: Not Found.</li>
+      <li><strong>Chart & Visualization:</strong> Active app uses custom trigonometric SVG geometry (<code>describeArc</code>) to render donuts and bars. Dormant app has Recharts (<code>recharts: ^3.10.1</code>).</li>
+      <li><strong>Client-Side CDN Dependencies:</strong>
+        <ul>
+          <li><strong>SheetJS (<code>xlsx@0.18.5</code>):</strong> Client-side Excel reading and writing.</li>
+          <li><strong>Tesseract.js (<code>v5</code>):</strong> In-browser WebAssembly OCR text recognition for supplier invoices.</li>
+          <li><strong>Mozilla PDF.js (<code>3.11.174</code>):</strong> Client-side PDF rasterization to canvas.</li>
+          <li><strong>Google Fonts:</strong> <code>Inter</code> font family.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>2. Backend Technology Analysis</h2>
+    <ul>
+      <li><strong>Backend Framework (Express, Nest, Django, Laravel, Spring Boot):</strong> <span class="badge badge-none">Explicitly Not Found</span>. No dedicated backend server exists.</li>
+      <li><strong>Backend Model:</strong> Serverless / Client-Heavy Local Architecture. In the active app, 100% of operations execute locally on the client.</li>
+      <li><strong>API Architecture:</strong> No network APIs in active app. Dormant app configured for Supabase PostgREST RESTful APIs over HTTPS.</li>
+      <li><strong>Backend Entry Point:</strong> None.</li>
+      <li><strong>File Upload & Storage:</strong> No S3, GCS, or Cloudinary. Files and photos are converted to Base64 strings via <code>FileReader.readAsDataURL()</code> and stored in <code>localStorage</code>.</li>
+      <li><strong>Background Jobs:</strong> None. Pure client-side JS timers (<code>setInterval</code>).</li>
+    </ul>
+
+    <h2>3. Database Analysis</h2>
+    <ul>
+      <li><strong>Active Runtime Database:</strong> Browser <code>localStorage</code> (Key-Value storage, JSON serialized).</li>
+      <li><strong>Configured Cloud Database:</strong> Supabase PostgreSQL (PostgreSQL 15+).</li>
+      <li><strong>ORM:</strong> None (Not Found). Database client is <code>@supabase/supabase-js</code> (<code>^2.119.0</code>).</li>
+      <li><strong>Relational Schema (10 Tables):</strong> Defined in <code>supabase/migrations/001_initial_schema.sql</code>:
+        <code>profiles</code>, <code>master_defaults</code>, <code>master_patterns</code>, <code>master_colors</code>, <code>master_product_types</code>, <code>master_vendors</code>, <code>products</code>, <code>selling_records</code>, <code>expense_records</code>, <code>invoices</code>.
+      </li>
+      <li><strong>Foreign Keys & Constraints:</strong> Relational references between products, vendors, categories, sales, and invoices fully specified in DDL.</li>
+      <li><strong>Migration Tools:</strong> Supabase SQL migration files.</li>
+    </ul>
+
+    <h2>4. Authentication and Security</h2>
+    <ul>
+      <li><strong>Active Authentication:</strong> Mock session stored in <code>localStorage.trivena_auth_session</code>. Password matching in plain text against <code>trivenaadmin</code> and local user accounts.</li>
+      <li><strong>Dormant Authentication:</strong> Supabase Auth SDK (JWT Bearer tokens, Argon2/bcrypt password hashing).</li>
+      <li><strong>Role-Based Access Control:</strong> Simulated 3 roles (<code>Owner</code>, <code>Manager</code>, <code>Staff</code>) by hiding/showing HTML DOM sections in JavaScript. PostgreSQL Row Level Security (RLS) policies configured in schema.</li>
+      <li><strong>Password Hashing:</strong> None in active runtime.</li>
+      <li><strong>Environment Variables:</strong> Managed via Vite (<code>.env.example</code> with <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>).</li>
+    </ul>
+
+    <h2>5. Third-Party Services and Integrations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Service / Library</th>
+          <th>Status</th>
+          <th>Operational Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Spreadsheet Engine</td>
+          <td>SheetJS (xlsx v0.18.5)</td>
+          <td><span class="badge badge-used">Actively Used</span></td>
+          <td>Parses Excel files on import; exports Excel workbooks for Products, Sales, Invoices.</td>
+        </tr>
+        <tr>
+          <td>OCR Text Extraction</td>
+          <td>Tesseract.js (v5)</td>
+          <td><span class="badge badge-used">Actively Used</span></td>
+          <td>Client-side WebAssembly OCR engine for scanned invoice receipts.</td>
+        </tr>
+        <tr>
+          <td>Document Rasterization</td>
+          <td>Mozilla PDF.js (v3.11.174)</td>
+          <td><span class="badge badge-used">Actively Used</span></td>
+          <td>Renders PDF pages onto HTML5 canvas for OCR analysis.</td>
+        </tr>
+        <tr>
+          <td>Web Typography</td>
+          <td>Google Fonts (Inter)</td>
+          <td><span class="badge badge-used">Actively Used</span></td>
+          <td>Loaded via CDN for typography across all UI modules.</td>
+        </tr>
+        <tr>
+          <td>Cloud Backend / Database</td>
+          <td>Supabase Cloud</td>
+          <td><span class="badge badge-unused">Configured / Dormant</span></td>
+          <td>Initialized in <code>src/config/supabase.ts</code> for PostgREST & Auth.</td>
+        </tr>
+        <tr>
+          <td>Payment Gateways</td>
+          <td>Razorpay, Stripe, Paytm</td>
+          <td><span class="badge badge-none">Not Found</span></td>
+          <td>No payment gateway integration exists.</td>
+        </tr>
+        <tr>
+          <td>Transactional Email / SMS</td>
+          <td>SendGrid, Twilio, Meta API</td>
+          <td><span class="badge badge-none">Not Found</span></td>
+          <td>No email, SMS, or WhatsApp APIs integrated.</td>
+        </tr>
+        <tr>
+          <td>Cloud File Storage</td>
+          <td>AWS S3, Cloudinary</td>
+          <td><span class="badge badge-none">Not Found</span></td>
+          <td>Images stored as local Base64 strings.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Project Architecture</h2>
+    <p>The system operates as a zero-backend client-heavy application. Vite acts strictly as a static web server serving <code>index.html</code>.</p>
+    <pre>
+[User Browser]
+      |
+      +---> index.html (16,313 Lines, Standalone SPA)
+                |
+                +---> View Switching: go(page)
+                +---> Math & Tax Calculations: tests/calculations.js logic
+                +---> Optical OCR: Tesseract.js WASM + PDF.js Canvas
+                +---> Excel I/O: SheetJS (xlsx)
+                +---> Data Storage: window.localStorage (trivenaProducts, trivenaSelling, etc.)
+    </pre>
+
+    <h2>7. Development and Deployment Tools</h2>
+    <ul>
+      <li><strong>Build Tool:</strong> Vite <code>v8.3.6</code> (plugins: <code>@vitejs/plugin-react</code>, <code>@tailwindcss/vite</code>).</li>
+      <li><strong>Package Manager:</strong> npm (lockfile v3).</li>
+      <li><strong>Dev Server:</strong> Vite Dev Server running on <code>http://localhost:5173/</code>.</li>
+      <li><strong>npm Scripts:</strong> <code>npm run dev</code>, <code>npm run build</code>, <code>npm run preview</code>, <code>npm run test</code>.</li>
+      <li><strong>Test Suite:</strong> Custom ES Module runner in <code>tests/run-tests.mjs</code> testing 14 business formulas in <code>tests/calculations.js</code> via Node native <code>node:assert</code>. Passing 100%.</li>
+      <li><strong>CI/CD & Docker:</strong> None (Not Found).</li>
+    </ul>
+
+    <h2>8. Technology Stack Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Technology Used</th>
+          <th>Version</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Frontend (Active)</td><td>Vanilla JavaScript / HTML5 / CSS3</td><td>ES6+</td><td><code>index.html</code> (16,313 lines)</td></tr>
+        <tr><td>Frontend (Dormant)</td><td>React / React DOM</td><td>^19.3.1</td><td><code>package.json</code>, <code>src/main.tsx</code></td></tr>
+        <tr><td>Backend</td><td>None (Client-Side Architecture)</td><td>N/A</td><td>No backend server files</td></tr>
+        <tr><td>Programming Language</td><td>JavaScript / TypeScript</td><td>ES6+ / ~7.0.2</td><td><code>index.html</code>, <code>src/</code>, <code>tests/</code></td></tr>
+        <tr><td>UI Tokens (Active)</td><td>Custom Luxury CSS Tokens</td><td>Native CSS</td><td><code>index.html</code> (:root variables)</td></tr>
+        <tr><td>CSS Framework (Dormant)</td><td>Tailwind CSS</td><td>^4.3.5</td><td><code>package.json</code>, <code>vite.config.ts</code></td></tr>
+        <tr><td>Database (Active)</td><td>Browser localStorage</td><td>HTML5 Spec</td><td><code>index.html</code> (lines 5390-5450)</td></tr>
+        <tr><td>Database (Cloud)</td><td>Supabase PostgreSQL</td><td>PostgreSQL 15+</td><td><code>supabase/migrations/001_initial_schema.sql</code></td></tr>
+        <tr><td>ORM</td><td>None (Supabase PostgREST client)</td><td>^2.119.0</td><td><code>package.json</code> (@supabase/supabase-js)</td></tr>
+        <tr><td>API Architecture</td><td>Direct BaaS REST (PostgREST) / None</td><td>N/A</td><td><code>src/config/supabase.ts</code></td></tr>
+        <tr><td>Authentication (Active)</td><td>Local Session Storage</td><td>Custom Mock</td><td><code>index.html</code> (lines 4807-4835)</td></tr>
+        <tr><td>Authentication (Dormant)</td><td>Supabase Auth (JWT)</td><td>^2.119.0</td><td><code>src/contexts/AuthContext.tsx</code></td></tr>
+        <tr><td>State Management</td><td>In-Memory Arrays + localStorage</td><td>Native JS</td><td><code>index.html</code> (lines 5390-5450)</td></tr>
+        <tr><td>Routing</td><td>DOM Switcher (go(page))</td><td>Native JS</td><td><code>index.html</code> (lines 5454-5550)</td></tr>
+        <tr><td>Icons (Active)</td><td>Inline SVG Vectors</td><td>SVG 1.1</td><td><code>index.html</code> inline tags</td></tr>
+        <tr><td>Icons (Dormant)</td><td>Lucide React</td><td>^1.73.0</td><td><code>package.json</code>, <code>src/components/</code></td></tr>
+        <tr><td>Charts (Active)</td><td>SVG Arc Math Generator (describeArc)</td><td>Custom JS</td><td><code>index.html</code> (lines 5735-5850)</td></tr>
+        <tr><td>Charts (Dormant)</td><td>Recharts</td><td>^3.10.1</td><td><code>package.json</code>, <code>src/components/AnalyticsDashboard.tsx</code></td></tr>
+        <tr><td>Spreadsheet Engine</td><td>SheetJS (xlsx)</td><td>0.18.5</td><td><code>index.html</code> (line 12 CDN)</td></tr>
+        <tr><td>OCR Engine</td><td>Tesseract.js</td><td>5.x</td><td><code>index.html</code> (line 13 CDN)</td></tr>
+        <tr><td>PDF Engine</td><td>Mozilla PDF.js</td><td>3.11.174</td><td><code>index.html</code> (line 14 CDN)</td></tr>
+        <tr><td>Build Tool</td><td>Vite</td><td>^8.3.6</td><td><code>package.json</code>, <code>vite.config.ts</code></td></tr>
+        <tr><td>Package Manager</td><td>npm</td><td>v10+ (lockfile v3)</td><td><code>package-lock.json</code></td></tr>
+        <tr><td>Testing Framework</td><td>Node.js Test Script (node:assert)</td><td>Node v20+</td><td><code>package.json</code>, <code>tests/run-tests.mjs</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>9. File-Level Evidence</h2>
+    <ol>
+      <li><strong>SheetJS (<code>xlsx</code>):</strong> <code>index.html</code> (Line 12 CDN, Lines 8722-8735, 9201-9208, 11728-11767). Used for bulk saree Excel import and register exports. <span class="badge badge-used">Actually Used</span>.</li>
+      <li><strong>Tesseract.js:</strong> <code>index.html</code> (Line 13 CDN, Lines 9784-9905). Runs client-side WebAssembly OCR on invoice images. <span class="badge badge-used">Actually Used</span>.</li>
+      <li><strong>Mozilla PDF.js:</strong> <code>index.html</code> (Line 14 CDN, Line 602, Lines 9801-9810). Rasterizes multi-page PDF documents for OCR. <span class="badge badge-used">Actually Used</span>.</li>
+      <li><strong>React 19 & React DOM:</strong> <code>package.json</code> (lines 12-13), <code>src/main.tsx</code> (lines 1-10), <code>src/App.tsx</code>. <span class="badge badge-unused">Installed but Unused at Runtime</span> (unmounted by <code>index.html</code>).</li>
+      <li><strong>Tailwind CSS v4:</strong> <code>package.json</code> (lines 24-25), <code>vite.config.ts</code> (line 7), <code>src/index.css</code>. <span class="badge badge-unused">Installed but Unused at Runtime</span>.</li>
+      <li><strong>Lucide React:</strong> <code>package.json</code> (line 14), <code>src/components/Sidebar.tsx</code>. <span class="badge badge-unused">Installed but Unused at Runtime</span>.</li>
+      <li><strong>Recharts:</strong> <code>package.json</code> (line 16), <code>src/components/AnalyticsDashboard.tsx</code>. <span class="badge badge-unused">Installed but Unused at Runtime</span>.</li>
+      <li><strong>Supabase Client:</strong> <code>package.json</code> (line 17), <code>src/config/supabase.ts</code> (lines 1-16). <span class="badge badge-unused">Installed but Unused at Runtime</span>.</li>
+      <li><strong>Supabase PostgreSQL Schema:</strong> <code>supabase/migrations/001_initial_schema.sql</code> (lines 1-177). Defines 10 tables, triggers, and RLS policies. <span class="badge badge-unused">Dormant Cloud Schema</span>.</li>
+      <li><strong>Custom Test Suite:</strong> <code>tests/run-tests.mjs</code>, <code>tests/calculations.js</code>, <code>package.json</code> (line 9). Validates 14 financial and margin formulas. <span class="badge badge-used">Actively Used</span>.</li>
+    </ol>
+
+    <h2>10. Final Technical Report Summary</h2>
+    <div class="callout callout-danger">
+      <strong>CRITICAL RISKS IDENTIFIED:</strong>
+      <ul style="margin-top: 8px; margin-bottom: 0;">
+        <li><strong>Storage Quota Depletion (QUOTA_EXCEEDED_ERR):</strong> Browser localStorage is capped at ~5-10 MB. Storing base64 product images and invoice scans will quickly exceed this quota and crash saves.</li>
+        <li><strong>Data Loss Risk:</strong> Because data is solely stored in the browser's localStorage, clearing browser cache or switching devices causes permanent loss of all business records.</li>
+        <li><strong>Maintenance Overhead:</strong> <code>index.html</code> contains 16,313 lines, combining CSS, HTML, and JS in a single monolithic file.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>RECOMMENDED ROADMAP FOR PRODUCTION READINESS:</strong>
+      <ol style="margin-top: 8px; margin-bottom: 0;">
+        <li><strong>Codebase Decision:</strong> Either mount the React 19 application in <code>index.html</code> by linking <code>/src/main.tsx</code> and migrating features, or prune unused React dependencies from <code>package.json</code>.</li>
+        <li><strong>Deploy Database:</strong> Connect Supabase Cloud and migrate <code>localStorage</code> data to the 10 PostgreSQL tables.</li>
+        <li><strong>Cloud Blob Storage:</strong> Store images in Supabase Storage instead of Base64 strings.</li>
+        <li><strong>Add CI/CD:</strong> Run <code>npm run test</code> automatically on Git commits.</li>
+      </ol>
+    </div>
+
+    <div class="footer">
+      Generated automatically by Senior Full-Stack Software Architect Audit Engine &bull; Trivena Admin Console &bull; Confidential
+    </div>
+  </div>
+
+</body>
+</html>
+</body>
+</html>
