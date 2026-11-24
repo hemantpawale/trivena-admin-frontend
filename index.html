@@ -6268,6 +6268,110 @@ input[type="checkbox"].select-all:hover,
   align-items: center !important;
 }
 </style>
+<style>
+/* ─── Trivena Responsive Bulk Import Modal (Compact, Viewport-Safe & Dual Scrollbars) ─── */
+.modal.modal-bulk-wide {
+  width: min(940px, 94vw) !important;
+  max-width: 940px !important;
+  height: min(620px, 86vh) !important;
+  max-height: 86vh !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 60px rgba(45, 12, 18, 0.35) !important;
+  background: #ffffff !important;
+  border: 1px solid #ebd7b3 !important;
+  box-sizing: border-box !important;
+}
+
+.modal.modal-bulk-wide .modalhead {
+  flex-shrink: 0 !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+  background: #fbf8f3 !important;
+  border-bottom: 1px solid #ebdcc5 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.modal.modal-bulk-wide .modalhead h3 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #560110 !important;
+  font-family: Georgia, serif !important;
+  letter-spacing: 0.3px !important;
+}
+
+.modal.modal-bulk-wide .modalhead .close {
+  background: #f0e6d8 !important;
+  color: #560110 !important;
+  border: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.15s ease !important;
+}
+.modal.modal-bulk-wide .modalhead .close:hover {
+  background: #560110 !important;
+  color: #ffffff !important;
+}
+
+.modal.modal-bulk-wide #modbody {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 12px 16px !important;
+  min-height: 0 !important;
+  background: #fffcf8 !important;
+  box-sizing: border-box !important;
+}
+
+.modal.modal-bulk-wide #modfoot {
+  flex-shrink: 0 !important;
+  padding: 10px 18px !important;
+  background: #fbf8f3 !important;
+  border-top: 1px solid #ebdcc5 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  z-index: 10 !important;
+  box-sizing: border-box !important;
+}
+
+/* Custom Luxury Scrollbars for Modal Body and Preview Tables */
+.inv-preview-scroll-wrap::-webkit-scrollbar,
+.modal.modal-bulk-wide #modbody::-webkit-scrollbar,
+.bulk-preview-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.inv-preview-scroll-wrap::-webkit-scrollbar-track,
+.modal.modal-bulk-wide #modbody::-webkit-scrollbar-track,
+.bulk-preview-wrap::-webkit-scrollbar-track {
+  background: #f7f2ea;
+  border-radius: 4px;
+}
+.inv-preview-scroll-wrap::-webkit-scrollbar-thumb,
+.modal.modal-bulk-wide #modbody::-webkit-scrollbar-thumb,
+.bulk-preview-wrap::-webkit-scrollbar-thumb {
+  background: #c9b097;
+  border-radius: 4px;
+}
+.inv-preview-scroll-wrap::-webkit-scrollbar-thumb:hover,
+.modal.modal-bulk-wide #modbody::-webkit-scrollbar-thumb:hover,
+.bulk-preview-wrap::-webkit-scrollbar-thumb:hover {
+  background: #560110;
+}
+</style>
 </head>
 <body>
 
@@ -18162,6 +18266,866 @@ function getFilteredInventory() {
   return list;
 }
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+// TRIVENA INVENTORY EXCEL BULK IMPORT & PHOTO MATCHING ENGINE
+// ═════════════════════════════════════════════════════════════════════════════
+
+let inventoryBulkExcelData = null;
+let inventoryBulkSelectedImages = [];
+let pendingInventoryImport = null;
+let isInvImportPanelCollapsed = false;
+
+function toggleInventoryImportPanel() {
+  const p = document.getElementById('invImportPanelContent');
+  const btn = document.getElementById('btnToggleInvImport');
+  if (!p) return;
+  if (p.style.display === 'none') {
+    p.style.display = 'block';
+    if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><polyline points="18 15 12 9 6 15"/></svg> Close Import Panel';
+  } else {
+    p.style.display = 'none';
+    if (btn) btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> 📥 Upload Excel';
+  }
+}
+
+function handleInventoryImagesSelect(input) {
+  const files = Array.from(input.files || []);
+  if (!files.length) return;
+
+  const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  const validFiles = files.filter(f => validTypes.includes(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name));
+
+  if (!validFiles.length) {
+    toast('Please select valid image files (JPG, PNG, WEBP).');
+    return;
+  }
+
+  inventoryBulkSelectedImages = [];
+  let loaded = 0;
+
+  validFiles.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const clean = file.name.replace(/\.[^/.]+$/, '').trim().toUpperCase();
+      inventoryBulkSelectedImages.push({
+        name: file.name,
+        cleanName: clean,
+        size: file.size,
+        dataUrl: e.target.result
+      });
+      loaded++;
+      if (loaded === validFiles.length) {
+        const statusEl = document.getElementById('invBulkImagesStatus');
+        if (statusEl) {
+          statusEl.style.display = 'block';
+          statusEl.innerHTML = `✓ <b>${loaded} photo(s) selected</b> (ready for Code matching)`;
+        }
+        toast(`${loaded} saree photos selected.`);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function parseInventoryExcelRows(rawRows, fileName) {
+  const norm = v => String(v ?? '').trim().toLowerCase().replace(/[\s._\-()]+/g, '');
+  const aliases = {
+    srNo: ['srno', 'sr', 'sno', 'serialno'],
+    sku: ['sku', 'skucode', 'itemsku'],
+    code: ['code', 'sareecode', 'itemcode', 'productcode', 'triscode', 'tris'],
+    product: ['product', 'productname', 'item'],
+    type: ['producttype', 'type', 'sareetype', 'designname', 'design'],
+    color: ['color', 'colour'],
+    pattern: ['pattern', 'fabric', 'design'],
+    vendor: ['vendor', 'buyer', 'supplier', 'buyervendor'],
+    city: ['location', 'city', 'vendorlocation', 'sourcingcity'],
+    purchase: ['purchase', 'purchaseprice', 'buyingprice', 'costprice', 'cost'],
+    expenses: ['expenses', 'purchaseexpenses', 'expense'],
+    landing: ['landingcost', 'landingprice', 'landedcost'],
+    margin: ['margin', 'margin%', 'marginpct'],
+    marginAmount: ['marginamount', 'marginamt'],
+    extra: ['extraexpenses', 'extraexpense', 'extra'],
+    calcPrice: ['calculateprice', 'calculatedprice', 'calcprice'],
+    tag: ['tagprice', 'tag', 'mrp'],
+    discount: ['discount', 'disc'],
+    delivery: ['deliverycharges', 'deliverycharge', 'shipping'],
+    actualSelling: ['actualsellingprice', 'sellingprice', 'actualprice', 'soldprice'],
+    stock: ['availablestock', 'stock', 'available', 'qty', 'quantity'],
+    sold: ['soldquantity', 'sold', 'soldqty'],
+    status: ['stockstatus', 'status']
+  };
+
+  const findCol = (headers, key) => {
+    const names = aliases[key] || [key];
+    const exact = headers.findIndex(h => names.includes(norm(h)));
+    if (exact >= 0) return exact;
+    return headers.findIndex(h => names.some(n => norm(h).includes(n)));
+  };
+
+  let headerRowIdx = -1;
+  let headers = [];
+
+  for (let ri = 0; ri < Math.min(rawRows.length, 60); ri++) {
+    const r = rawRows[ri] || [];
+    const normParts = r.map(c => norm(c));
+    if (normParts.includes('code') && (normParts.includes('purchase') || normParts.includes('product') || normParts.includes('tagprice') || normParts.includes('vendor'))) {
+      headerRowIdx = ri;
+      headers = r;
+      break;
+    }
+  }
+
+  if (headerRowIdx === -1) {
+    throw new Error('Could not identify a valid header row containing "Code" and "Purchase" or "Product".');
+  }
+
+  const cols = {};
+  Object.keys(aliases).forEach(k => {
+    cols[k] = findCol(headers, k);
+  });
+
+  // Check if city is the column right after vendor with empty header (common Excel pattern: "Vendor,,Purchase")
+  if (cols.city === -1 && cols.vendor >= 0 && (headers[cols.vendor + 1] === '' || !headers[cols.vendor + 1])) {
+    cols.city = cols.vendor + 1;
+  }
+
+  const parseNum = (v, def = 0) => {
+    if (v === '' || v === null || v === undefined || v === 'Not Implemented') return def;
+    const n = parseFloat(String(v).replace(/[₹,\s]/g, ''));
+    return isNaN(n) ? def : n;
+  };
+
+  const parsed = [];
+  const dataRows = rawRows.slice(headerRowIdx + 1);
+
+  dataRows.forEach((row, rIdx) => {
+    const val = (idx) => (idx >= 0 && idx < row.length ? String(row[idx] ?? '').trim() : '');
+
+    const code = val(cols.code);
+    if (!code) return; // skip blank rows
+
+    const sku = val(cols.sku) || ('TRSA' + code);
+    const product = val(cols.product) || 'Saree';
+    const type = val(cols.type);
+    const color = val(cols.color);
+    const pattern = val(cols.pattern);
+    const vendor = val(cols.vendor);
+    const city = val(cols.city) || 'Pune';
+
+    const purchase = parseNum(val(cols.purchase), 0);
+    const expenses = parseNum(val(cols.expenses), 60);
+    const landing = purchase + expenses;
+
+    let rawMargin = val(cols.margin);
+    let marginPct = 95;
+    if (rawMargin && rawMargin !== 'Not Implemented') {
+      let mVal = parseFloat(rawMargin);
+      if (!isNaN(mVal)) {
+        if (mVal > 0 && mVal <= 1) mVal = mVal * 100;
+        marginPct = mVal;
+      }
+    }
+
+    const marginAmt = (landing * marginPct) / 100;
+    const extra = parseNum(val(cols.extra), 160);
+    const calcPrice = landing + marginAmt + extra;
+
+    let tag = parseNum(val(cols.tag), 0);
+    if (tag === 0) tag = Math.round(calcPrice);
+
+    const discount = parseNum(val(cols.discount), 0);
+    const delivery = parseNum(val(cols.delivery), 0);
+
+    const rawActualSelling = val(cols.actualSelling);
+    const actualSelling = parseNum(rawActualSelling, 0);
+
+    // If actualSelling > 0 was provided in the file, item was sold!
+    const isSold = actualSelling > 0;
+    const stock = cols.stock >= 0 ? parseNum(val(cols.stock), isSold ? 0 : 1) : (isSold ? 0 : 1);
+    const sold = cols.sold >= 0 ? parseNum(val(cols.sold), isSold ? 1 : 0) : (isSold ? 1 : 0);
+    const status = isSold || stock <= 0 ? 'Sold' : 'In Stock';
+
+    parsed.push({
+      srNo: rIdx + 1,
+      sku,
+      code,
+      product,
+      type,
+      color,
+      pattern,
+      vendor,
+      city,
+      purchase,
+      expenses,
+      landing,
+      margin: marginPct,
+      marginAmount: marginAmt,
+      extra,
+      calcPrice,
+      tag,
+      discount,
+      delivery,
+      actualSelling: isSold ? actualSelling : (tag - discount + delivery),
+      stock,
+      sold,
+      status
+    });
+  });
+
+  return parsed;
+}
+
+function handleInventoryExcelSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const statusEl = document.getElementById('invBulkExcelStatus');
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.textContent = `Reading ${file.name}...`;
+  }
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      let rawRows = [];
+      if (file.name.endsWith('.csv')) {
+        const text = typeof e.target.result === 'string' ? e.target.result : new TextDecoder().decode(e.target.result);
+        rawRows = text.split('\n').map(line => line.split(',').map(c => c.trim()));
+      } else {
+        if (!window.XLSX) throw new Error('Excel library unavailable. Please check your internet connection.');
+        const book = XLSX.read(e.target.result, { type: 'array', cellDates: true });
+        const firstSheet = book.Sheets[book.SheetNames[0]];
+        rawRows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '', blankrows: false });
+      }
+
+      const imported = parseInventoryExcelRows(rawRows, file.name);
+
+      if (!imported.length) {
+        throw new Error('No saree records with valid Code and Purchase price found in the file.');
+      }
+
+      const inStock = imported.filter(r => r.status === 'In Stock').length;
+      const sold = imported.filter(r => r.status === 'Sold').length;
+
+      inventoryBulkExcelData = {
+        fileName: file.name,
+        rows: imported
+      };
+
+      if (statusEl) {
+        statusEl.innerHTML = `✓ <b>${file.name}</b> (${imported.length} sarees detected: <span style="color:#198754;">${inStock} In Stock</span>, <span style="color:#8b1e32;">${sold} Sold</span>)`;
+      }
+
+      toast(`✓ Excel loaded: ${imported.length} saree records ready for preview.`);
+    } catch (err) {
+      alert('Excel read error: ' + err.message);
+      if (statusEl) statusEl.textContent = '❌ ' + err.message;
+    }
+  };
+
+  if (file.name.endsWith('.csv')) {
+    reader.readAsText(file);
+  } else {
+    reader.readAsArrayBuffer(file);
+  }
+}
+
+// ── FAST ONE-CLICK LOAD FOR SHARED 151 SAREES WORK SHEET ──
+const TRIVENA_SHARED_INVENTORY_CSV = `,,,,,,,,,,,,,,,,,,,,
+,,Expenses ,Price ,,,,,,,,,,,,,,,,,
+,,Tag Price ,1,,,,,,,,,,,,,,,,,
+,,Delivery Bag,9,,,,,,,,,,,,,,,,,
+,,Shipping ,50,,,,,,,,,,,,,,,,,
+,,Total,60,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,Product Details ,,,,,,,,,,,,,,,,,,,
+,Sr. No,SKU,Code,Product,Product Type,Color,Pattern,Vendor,,Purchase,Expenses,Landing Cost,Margin %,Margin Amount,Extra Expenses,Calculate Price ,Tag Price ,Discount,Delivery Charges ,Actual Selling Price 
+,1,TRSATIPE01,TRIS01,Saree,Morani Sequence,Peach,Tissue,Bharat Synthetics,Pune,745,0,745,Not Implemented ,,,,1499,,,
+,2,TRSATIPI02,TRIS02,Saree,Morani Sequence,Pista,Tissue,Bharat Synthetics,Pune,745,0,745,,,,,1499,,,1499
+,3,TRSATIME03,TRIS03,Saree,Morani Sequence,Mehandi ,Tissue,Bharat Synthetics,Pune,745,0,745,,,,,1499,,,
+,4,TRSATIPK04,TRIS04,Saree,Morani Sequence,Pink,Tissue,Bharat Synthetics,Pune,745,0,745,,,,,1499,,,
+,5,TRSATIMP05,TRIS05,Saree,Morani Sequence,Morpankhi,Tissue,Bharat Synthetics,Pune,745,0,745,,,,,1499,,,
+,6,TRSAMAMR06,TRIS06,Saree,Gunjan Silk,Brown,Maheshwari,Bharat Synthetics,Pune,685,0,685,,,,,1599,,,
+,7,TRSAMABL07,TRIS07,Saree,Gunjan Silk,Magenta,Maheshwari,Bharat Synthetics,Pune,685,0,685,,,,,1599,,,
+,8,TRSAMADP08,TRIS08,Saree,Gunjan Silk,Morpankhi,Maheshwari,Bharat Synthetics,Pune,685,0,685,Not Implemented ,,,,1599,,,
+,9,TRSAMAGR09,TRIS09,Saree,Gunjan Silk,Brown,Maheshwari,Bharat Synthetics,Pune,685,0,685,,,,,1599,,,
+,10,TRSAMAWI10,TRIS10,Saree,Gunjan Silk,Black,Maheshwari,Bharat Synthetics,Pune,685,0,685,,,,,1599,,,
+,11,TRSAMAPU11,TRIS11,Saree,Gunjan Silk,Purple,Maheshwari,Bharat Synthetics,Pune,685,0,685,,,,,1599,,,
+,12,TRSADSPK12,TRIS12,Saree,Manvi Dolla R/P,Pink,Dolla Silk,Bharat Synthetics,Pune,845,0,845,,,,,1799,,,
+,13,TRSADSPU13,TRIS13,Saree,Manvi Dolla R/P,Purple,Dolla Silk,Bharat Synthetics,Pune,845,0,845,,,,,1799,,,1500
+,14,TRSADSMU14,TRIS14,Saree,Manvi Dolla R/P,Mustard,Dolla Silk,Bharat Synthetics,Pune,845,0,845,,,,,1799,,,
+,15,TRSADSGR15,TRIS15,Saree,Manvi Dolla R/P,Green,Dolla Silk,Bharat Synthetics,Pune,845,0,845,Not Implemented ,,,,1799,,,
+,16,TRSADSMP16,TRIS16,Saree,Manvi Dolla R/P,Morpankhi,Dolla Silk,Bharat Synthetics,Pune,845,0,845,,,,,1799,,,
+,17,TRSAJAWI17,TRIS17,Saree,HMV -6352 (HMV),Wine,Jamdani,Kamal Textile ,Pune,690,0,690,,,,,1599,,,1450
+,18,TRSAJAGY18,TRIS18,Saree,HMV -6352 (HMV),Gray,Jamdani,Kamal Textile ,Pune,690,0,690,,,,,1599,,,1300
+,19,TRSAJABK19,TRIS19,Saree,HMV -6352 (HMV),Black,Jamdani,Kamal Textile ,Pune,690,0,690,,,,,1599,,,
+,20,TRSAJAGR20,TRIS20,Saree,HMV -6352 (HMV),Green,Jamdani,Kamal Textile ,Pune,690,0,690,,,,,1599,,,
+,21,TRSAJAMR21,TRIS21,Saree,HMV -6352 (HMV),Maroon,Jamdani,Kamal Textile ,Pune,690,0,690,,,,,1599,,,
+,22,TRSAJABL22,TRIS22,Saree,HMV -6352 (HMV),Blue,Jamdani,Kamal Textile ,Pune,690,0,690,Not Implemented ,,,,1599,,,
+,23,TRSADTBL23,TRIS23,Saree,KIYA (SB),Blue,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,
+,24,TRSADTBL24,TRIS24,Saree,KIYA (SB),Blue,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,
+,25,TRSADTMR25,TRIS25,Saree,KIYA (SB),Maroon,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,
+,26,TRSADTPU26,TRIS26,Saree,KIYA (SB),Purple,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,1150
+,27,TRSADTPU27,TRIS27,Saree,KIYA (SB),Purple,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,1140
+,28,TRSADTGR28,TRIS28,Saree,KIYA (SB),Green,Double Tone Maheshwari,Kamal Textile ,Pune,480,0,480,,,,,1199,,,1080
+,29,TRSAMCGR29,TRIS29,Saree,RUHI (KRISHNA),Green,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,Not Implemented ,,,,1399,,,1250
+,30,TRSAMCPU30,TRIS30,Saree,RUHI (KRISHNA),Purple,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,1250
+,31,TRSAMCME31,TRIS31,Saree,RUHI (KRISHNA),Mehandi ,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,
+,32,TRSAMCMR32,TRIS32,Saree,RUHI (KRISHNA),Maroon,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,1350
+,33,TRSAMCMR33,TRIS33,Saree,RUHI (KRISHNA),Maroon,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,1250
+,34,TRSAMCWH34,TRIS34,Saree,RUHI (KRISHNA),White,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,
+,35,TRSAMCOR35,TRIS35,Saree,RUHI (KRISHNA),Orange,Maheshwari Cotton,Kamal Textile ,Pune,670,0,670,,,,,1399,,,1260
+,36,TRSALCCR36,TRIS36,Saree,SARGAM LINEN (KAN),Cream,Linen Cotton,Kamal Textile ,Pune,500,0,500,Not Implemented ,,,,1235,,,
+,37,TRSALCSB37,TRIS37,Saree,SARGAM LINEN (KAN),Sky Blue,Linen Cotton,Kamal Textile ,Pune,500,0,500,,,,,1235,,,1050
+,38,TRSALCGY38,TRIS38,Saree,SARGAM LINEN (KAN),Gray,Linen Cotton,Kamal Textile ,Pune,500,0,500,,,,,1235,,,
+,39,TRSALCPI39,TRIS39,Saree,SARGAM LINEN (KAN),Pista,Linen Cotton,Kamal Textile ,Pune,500,0,500,,,,,1235,,,
+,40,TRSALCPK40,TRIS40,Saree,SARGAM LINEN (KAN),Pink,Linen Cotton,Kamal Textile ,Pune,500,0,500,,,,,1235,,,
+,41,TRSALCLP41,TRIS41,Saree,SARGAM LINEN (KAN),Light Purple,Linen Cotton,Kamal Textile ,Pune,500,0,500,,,,,1235,,,1111
+,42,TRSAGCGR42,TRIS42,Saree,AARNI CHECKS (SAMPU),Green,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,,,,,1599,,,
+,43,TRSAGCPU43,TRIS43,Saree,AARNI CHECKS (SAMPU),Purple,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,Not Implemented ,,,,1599,,,
+,44,TRSAGCRD44,TRIS44,Saree,AARNI CHECKS (SAMPU),Light Pink,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,,,,,1599,,,
+,45,TRSAGCLK45,TRIS45,Saree,AARNI CHECKS (SAMPU),Red,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,,,,,1599,,,1300
+,46,TRSAGCBL46,TRIS46,Saree,AARNI CHECKS (SAMPU),Blue,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,,,,,1599,,,1200
+,47,TRSAGCBL47,TRIS47,Saree,AARNI CHECKS (SAMPU),Blue,Gadhwal Checks,Kamal Textile ,Pune,720,0,720,,,,,1599,,,
+,48,TRSANPPU48,TRIS48,Saree,STAR PLUS (NMM),Purple,Narayanpeth Cotton,Kamal Textile ,Pune,585,0,585,,,,,1399,,,
+,49,TRSANPPU49,TRIS49,Saree,STAR PLUS (NMM),Purple,Narayanpeth Cotton,Kamal Textile ,Pune,585,0,585,,,,,1399,,,
+,50,TRSANPGR50,TRIS50,Saree,STAR PLUS (NMM),Green,Narayanpeth Cotton,Kamal Textile ,Pune,585,0,585,Not Implemented ,,,,1399,,,
+,51,TRSADECF51,TRIS51,Saree,DAISY (LT),Coffee,Designer,Kamal Textile ,Pune,560,0,560,,,,,1299,,,1170
+,52,TRSADECF52,TRIS52,Saree,DAISY (LT),Coffee,Designer,Kamal Textile ,Pune,560,0,560,,,,,1299,,,1000
+,53,TRSABTYE53,TRIS53,Saree,Vibhuti Paithani Bamboo,Yellow,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,54,TRSABTCR54,TRIS54,Saree,Vibhuti Paithani Bamboo,Cream,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,55,TRSABTPI55,TRIS55,Saree,Vibhuti Paithani Bamboo,Pista,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,56,TRSABTTG56,TRIS56,Saree,Vibhuti Paithani Bamboo,Teal Green,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,57,TRSABTPE57,TRIS57,Saree,Vibhuti Paithani Bamboo,Peach,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,Not Implemented ,,,,1899,,,
+,58,TRSABTPE58,TRIS58,Saree,Vibhuti Paithani Bamboo,Peach,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,59,TRSABTAB59,TRIS59,Saree,Vibhuti Paithani Bamboo,Aboli,Bamboo tissue Silk,Agarwal Creations,Pune,956,0,956,,,,,1899,,,
+,60,TRSATIMT60,TRIS60,Saree,Aastha Powerfull,Multicolor,Tissue,Mohit Textile,Pune,583,0,583,,,,,1299,,,
+,61,TRSATIMT61,TRIS61,Saree,Aastha Powerfull,Multicolor,Tissue,Mohit Textile,Pune,583,0,583,,,,,1299,,,
+,62,TRSAFELY62,TRIS62,Saree,SMTW Aroma,Light Yellow,Floral Embroidered Cotton,Mohit Textile,Pune,792,60,852,,,,,1850,,,
+,63,TRSAFELK63,TRIS63,Saree,SMTW Aroma,Light Pink,Floral Embroidered Cotton,Mohit Textile,Pune,792,60,852,,,,,1850,,,
+,64,TRSAFELP64,TRIS64,Saree,SMTW Aroma,Light Purple,Floral Embroidered Cotton,Mohit Textile,Pune,792,60,852,Not Implemented ,,,,1850,,,
+,65,TRSAMBLY65,TRIS65,Saree,SMTW Unnati,Light Yellow,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,1380
+,66,TRSAMBLP66,TRIS66,Saree,SMTW Unnati,Light Purple,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,1320
+,67,TRSAMBSG67,TRIS67,Saree,SMTW Unnati,See Green,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,1300
+,68,TRSAMBLG68,TRIS68,Saree,SMTW Unnati,Light Golden,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,
+,69,TRSAMBLK69,TRIS69,Saree,SMTW Unnati,Light Pink,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,1100
+,70,TRSAMBLI70,TRIS70,Saree,SMTW Unnati,Light Pista,Madhuban Cotton,Mohit Textile,Pune,615,60,675,,,,,1499,,,
+,71,TRSACOPI71,TRIS71,Saree,AS Jamdani,Pista,Cotton,Mohit Textile,Pune,457,60,517,Not Implemented ,,,,949,,,
+,72,TRSACOSG72,TRIS72,Saree,AS Jamdani,See Green,Cotton,Mohit Textile,Pune,457,60,517,,,,,949,,,
+,73,TRSACOLK73,TRIS73,Saree,AS Jamdani,Light Pink,Cotton,Mohit Textile,Pune,457,60,517,,,,,949,,,
+,74,TRSACOAB74,TRIS74,Saree,AS Jamdani,Aboli,Cotton,Mohit Textile,Pune,457,60,517,,,,,949,,,
+,75,TRSACOYE75,TRIS75,Saree,AS Jamdani,Yellow,Cotton,Mohit Textile,Pune,457,60,517,,,,,949,,,800
+,76,TRSACOLO76,TRIS76,Saree,AS Jamdani,Light Orange,Cotton,Mohit Textile,Pune,457,60,517,,,,,949,,,
+,77,TRSAIRBR77,TRIS77,Saree,Bentex Butta,Brown,Irkal Temple Border,Kartik Collection,Pune,700,60,760,,,,,1599,,,1354
+,78,,TRIS78,Saree,Bentex Butta,Red,Irkal Temple Border,Kartik Collection,Pune,700,60,760,Not Implemented ,,,,1599,,,1300
+,79,,TRIS79,Saree,Bentex Butta,Blue,Irkal Temple Border,Kartik Collection,Pune,700,60,760,,,,,1599,,,1300
+,80,,TRIS80,Saree,Bentex Butta,Orange,Irkal Temple Border,Kartik Collection,Pune,700,60,760,,,,,1599,,,1300
+,81,,TRIS81,Saree,Tissue Mul,,Tissue,Bengal Handloom,Pune,700,60,760,,,,,1599,,,
+,82,,TRIS82,Saree,Tissue Mul,,Tissue,Bengal Handloom,Pune,700,60,760,,,,,1599,,,
+,83,,TRIS83,Saree,Tissue Mul,,Tissue,Bengal Handloom,Pune,700,60,760,,,,,1599,,,
+,84,,TRIS84,Saree,Tissue Mul,,Tissue,Bengal Handloom,Pune,700,60,760,,,,,1599,,,
+,85,,TRIS85,Saree,KIYA (SB),Red Blue,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,Not Implemented ,,,,1199,,,
+,86,,TRIS86,Saree,KIYA (SB),Morpankhi,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,,,,,1199,,,
+,87,,TRIS87,Saree,KIYA (SB),Brown,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,,,,,1199,,,
+,88,,TRIS88,Saree,KIYA (SB),Navy Blue,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,,,,,1199,,,
+,89,,TRIS89,Saree,KIYA (SB),Coffee,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,,,,,1199,,,
+,90,,TRIS90,Saree,KIYA (SB),Green,Double Tone Maheshwari,Kamal Textile ,Pune,504,60,564,,,,,1199,,,
+,91,,TRIS91,Saree,Madhushree,Morpankhi,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,92,,TRIS92,Saree,Madhushree,Purple,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,93,,TRIS93,Saree,Madhushree,Wangi,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,94,,TRIS94,Saree,Madhushree,Mehandi ,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,95,,TRIS95,Saree,Madhushree,Brown,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,96,,TRIS96,Saree,Madhushree,Blue,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,97,,TRIS97,Saree,Madhushree,Pink,Silk,Kamal Textile ,Pune,745.5,60,805.5,0.95,1570.725,160,1730.725,1730,,,
+,98,,TRIS98,Saree,Zari Check,Green,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,99,,TRIS99,Saree,Zari Check,Brown,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,100,,TRIS100,Saree,Zari Check,Pink,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,101,,TRIS101,Saree,Zari Check,Black,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,102,,TRIS102,Saree,Zari Check,Red,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,103,,TRIS103,Saree,Zari Check,Blue,Mul Cotton,Bhitika Saree,Pune,581,60,641,0.95,1249.95,160,1409.95,1399,,,
+,104,,TRIS104,Saree,Zari Stripe,Chocolate Brown,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,105,,TRIS105,Saree,Zari Stripe,Purple,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,106,,TRIS106,Saree,Zari Stripe,Magenta,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,107,,TRIS107,Saree,Zari Stripe,Black,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,108,,TRIS108,Saree,Zari Stripe,Mehandi ,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,109,,TRIS109,Saree,Zari Stripe,,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,110,,TRIS110,Saree,Multicolor check,,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,111,,TRIS111,Saree,Multicolor check,Gray Red,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,112,,TRIS112,Saree,Multicolor check,Dark Light Blue,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,113,,TRIS113,Saree,Multicolor check,Pink Brown,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,114,,TRIS114,Saree,Multicolor check,Pink Green,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,115,,TRIS115,Saree,Multicolor check,,Mul Cotton,Bhitika Saree,Pune,431,60,491,0.95,957.44999999999993,160,1117.4499999999998,1120,,,
+,116,,TRIS116,Saree,Tissue Mirror,Purple,Tissue,Bengal Handloom,Pune,600,60,660,0.95,1287,160,1447,1450,,,750
+,117,,TRIS117,Saree,Tissue Mirror,Morpankhi,Tissue,Bengal Handloom,Pune,600,60,660,0.95,1287,160,1447,1450,,,
+,118,,TRIS118,Saree,Kanchi Border,Peach,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,119,,TRIS119,Saree,Kanchi Border,Peach,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,120,,TRIS120,Saree,Kanchi Border,Peach,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,121,,TRIS121,Saree,Mul Embroidery,Yellow,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,122,,TRIS122,Saree,Mul Embroidery,Purple,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,123,,TRIS123,Saree,Mul Embroidery,Sky Blue,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,124,,TRIS124,Saree,Mul Embroidery,Pink,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,125,,TRIS125,Saree,Mul Embroidery,Mustard,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,126,,TRIS126,Saree,Mul Embroidery,See Green,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,127,,TRIS127,Saree,Mul Embroidery,Orange,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,128,,TRIS128,Saree,Mul Embroidery,Pink,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,129,,TRIS129,Saree,Mul Embroidery,Baby Pink,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,130,,TRIS130,Saree,Mul Embroidery,Sky Blue,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,131,,TRIS131,Saree,Mul Embroidery,Off white,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,132,,TRIS132,Saree,Mul Embroidery,Off white,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,133,,TRIS133,Saree,Mul Embroidery,Off white,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,134,,TRIS134,Saree,Mul Embroidery,Light Peach,Mul Cotton,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,135,,TRIS135,Saree,Tissue Mul,Golden,Tissue,Bengal Handloom,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,136,,TRIS136,Saree,Bentex Butta,Rani Pink,Irkal Temple Border,Kartik Collection,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,137,,TRIS137,Saree,Bentex Butta,Orange,Irkal Temple Border,Kartik Collection,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,138,,TRIS138,Saree,Bentex Butta,Red,Irkal Temple Border,Kartik Collection,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,139,,TRIS139,Saree,Bentex Butta,Mehandi ,Irkal Temple Border,Kartik Collection,Pune,700,60,760,0.95,1482,160,1642,1650,,,
+,140,,TRIS140,Saree,Maheshwari,Green,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,141,,TRIS141,Saree,Maheshwari,Black,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,142,,TRIS142,Saree,Maheshwari,Sky Blue,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,143,,TRIS143,Saree,Maheshwari,Bottle Green,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,144,,TRIS144,Saree,Maheshwari,Pink,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,145,,TRIS145,Saree,Maheshwari,Royal Blue,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,146,,TRIS146,Saree,Maheshwari,Red,Cotton Silk,Bengal Handloom,Pune,450,60,510,0.95,994.5,160,1154.5,1160,,,
+,147,,TRIS147,Saree,Maheshwari Temple ,Purple,Cotton Silk,Bengal Handloom,Pune,500,60,560,0.95,1092,160,1252,1250,,,
+,148,,TRIS148,Saree,Maheshwari Temple ,Coffee,Cotton Silk,Bengal Handloom,Pune,500,60,560,0.95,1092,160,1252,1250,,,
+,149,,TRIS149,Saree,Maheshwari Temple ,Morpankhi,Cotton Silk,Bengal Handloom,Pune,500,60,560,0.95,1092,160,1252,1250,,,
+,150,,TRIS150,Saree,Maheshwari Temple ,Gray,Cotton Silk,Bengal Handloom,Pune,500,60,560,0.95,1092,160,1252,1250,,,1179
+,151,,TRIS151,Saree,Banarshri,Light Purple,Cora Silk,NK Shree,Pune,1349,60,1409,0.95,2747.5499999999997,160,2907.5499999999997,2300,,,`;
+
+function loadSharedInventoryWorksheet() {
+  try {
+    const rawRows = TRIVENA_SHARED_INVENTORY_CSV.split('\n').map(l => l.split(',').map(c => c.trim()));
+    const imported = parseInventoryExcelRows(rawRows, 'Trivena_Shared_Inventory_151.xlsx');
+
+    const inStock = imported.filter(r => r.status === 'In Stock').length;
+    const sold = imported.filter(r => r.status === 'Sold').length;
+
+    inventoryBulkExcelData = {
+      fileName: 'Trivena_Shared_Inventory_151.xlsx',
+      rows: imported
+    };
+
+    const statusEl = document.getElementById('invBulkExcelStatus');
+    if (statusEl) {
+      statusEl.style.display = 'block';
+      statusEl.innerHTML = `✓ <b>Trivena_Shared_Inventory_151.xlsx</b> (151 sarees detected: <span style="color:#198754;">${inStock} In Stock</span>, <span style="color:#8b1e32;">${sold} Sold</span>)`;
+    }
+
+    toast('✓ Loaded 151 shared inventory sarees. Opening preview...');
+    generateInventoryImportPreview();
+  } catch (err) {
+    alert('Could not load shared worksheet: ' + err.message);
+  }
+}
+
+// Auto-seed default 151 sarees if inventory is currently empty
+if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords) && inventoryRecords.length === 0) {
+  try {
+    const _defRows = TRIVENA_SHARED_INVENTORY_CSV.split('\n').map(l => l.split(',').map(c => c.trim()));
+    const _defParsed = parseInventoryExcelRows(_defRows, 'Trivena_Shared_Inventory_151.xlsx');
+    if (_defParsed && _defParsed.length > 0) {
+      inventoryRecords = _defParsed;
+      if (typeof persistCoreData === 'function') persistCoreData();
+    }
+  } catch(e) {
+    console.warn('Auto-seed inventoryRecords notice:', e);
+  }
+}
+
+function generateInventoryImportPreview() {
+  if (!inventoryBulkExcelData || !inventoryBulkExcelData.rows || !inventoryBulkExcelData.rows.length) {
+    toast('Please choose a valid Inventory Excel file or click "Load Shared Worksheet" first.');
+    return;
+  }
+
+  const existingCodes = new Set(inventoryRecords.map(r => String(r.code || '').trim().toUpperCase()).filter(Boolean));
+
+  // Build photo lookup map by clean filename
+  const imgLookup = new Map();
+  inventoryBulkSelectedImages.forEach(img => {
+    imgLookup.set(img.cleanName, img);
+  });
+
+  const matchedImgNames = new Set();
+  let matchedCount = 0;
+  let duplicateCount = 0;
+
+  const previewRows = inventoryBulkExcelData.rows.map(row => {
+    const codeNorm = String(row.code || '').trim().toUpperCase();
+    const isDup = existingCodes.has(codeNorm);
+    if (isDup) duplicateCount++;
+
+    let matchedImage = null;
+
+    // Direct Code Match (e.g. "TRIS01" or "TRIS91")
+    if (codeNorm && imgLookup.has(codeNorm)) {
+      matchedImage = imgLookup.get(codeNorm);
+      matchedImgNames.add(matchedImage.cleanName);
+    } 
+    // Stripped TRIS match (e.g. "01.jpg" for "TRIS01")
+    else if (codeNorm.startsWith('TRIS') && imgLookup.has(codeNorm.replace(/^TRIS/, ''))) {
+      matchedImage = imgLookup.get(codeNorm.replace(/^TRIS/, ''));
+      matchedImgNames.add(matchedImage.cleanName);
+    }
+    // Leading zero tolerance (e.g. "TRIS1.jpg" for "TRIS01")
+    else if (codeNorm.startsWith('TRIS0') && imgLookup.has('TRIS' + codeNorm.replace(/^TRIS0/, ''))) {
+      matchedImage = imgLookup.get('TRIS' + codeNorm.replace(/^TRIS0/, ''));
+      matchedImgNames.add(matchedImage.cleanName);
+    }
+
+    if (matchedImage) matchedCount++;
+
+    return {
+      ...row,
+      isDup,
+      matchedImage
+    };
+  });
+
+  const unmatchedImages = inventoryBulkSelectedImages.filter(img => !matchedImgNames.has(img.cleanName));
+
+  pendingInventoryImport = {
+    fileName: inventoryBulkExcelData.fileName,
+    rows: previewRows,
+    totalCount: previewRows.length,
+    matchedCount,
+    duplicateCount,
+    unmatchedImages
+  };
+
+  openInventoryImportPreviewModal(pendingInventoryImport);
+}
+
+function openInventoryImportPreviewModal(data) {
+  const modal = document.querySelector('.modal');
+  if (modal) {
+    modal.classList.remove('modal-ocr-wide', 'modal-ocr-scanning', 'modal-inv-wide');
+    modal.classList.add('modal-bulk-wide');
+    modal.style.width = 'min(940px, 94vw)';
+    modal.style.maxWidth = '940px';
+    modal.style.height = 'min(620px, 86vh)';
+    modal.style.maxHeight = '86vh';
+    modal.style.padding = '0';
+    modal.style.display = 'flex';
+    modal.style.flexDirection = 'column';
+    modal.style.overflow = 'hidden';
+    modal.style.borderRadius = '14px';
+  }
+
+  document.getElementById('modtitle').textContent = 'Preview & Confirm Inventory Import (' + (data.fileName || 'Inventory.xlsx') + ')';
+
+  const inStockCount = data.rows.filter(r => r.status === 'In Stock').length;
+  const soldCount = data.rows.filter(r => r.status === 'Sold').length;
+  const totalLanding = data.rows.reduce((sum, r) => sum + (Number(r.landing) || 0), 0);
+  const totalTag = data.rows.reduce((sum, r) => sum + (Number(r.tag) || 0), 0);
+
+  const dupWarning = data.duplicateCount > 0
+    ? `<div style="background:#fff9eb;border:1px solid #f0dfb3;border-radius:6px;padding:6px 12px;font-size:11.5px;color:#7a5a18;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+         <span>⚠️</span>
+         <span><b>${data.duplicateCount} saree(s) already exist in Inventory:</b> They will be updated/merged with latest data.</span>
+       </div>`
+    : '';
+
+  const unmatchedNote = data.unmatchedImages.length
+    ? `<div style="background:#f0f7ff;border:1px solid #c8e1ff;border-radius:6px;padding:6px 12px;font-size:11.5px;color:#034488;margin-bottom:8px;">
+         ℹ️ <b>${data.unmatchedImages.length} uploaded photo(s) did not match:</b> ${data.unmatchedImages.map(x => escapeMaster(x.name)).slice(0, 5).join(', ')}${data.unmatchedImages.length > 5 ? '...' : ''}
+       </div>`
+    : '';
+
+  document.getElementById('modbody').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <!-- Ultra-Compact Stats Summary Strip -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(130px, 1fr));gap:8px;">
+        <div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:16px;font-weight:800;color:#560110;line-height:1.2;">${data.totalCount}</div>
+          <div style="font-size:9.5px;color:#7a6d5f;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">Total Sarees</div>
+        </div>
+        <div style="background:#ffffff;border:1px solid #b7eb8f;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:16px;font-weight:800;color:#198754;line-height:1.2;">${inStockCount}</div>
+          <div style="font-size:9.5px;color:#198754;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">In Stock</div>
+        </div>
+        <div style="background:#ffffff;border:1px solid #ffbb96;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:16px;font-weight:800;color:#d4380d;line-height:1.2;">${soldCount}</div>
+          <div style="font-size:9.5px;color:#d4380d;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">Sold</div>
+        </div>
+        <div style="background:#ffffff;border:1px solid #91d5ff;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:16px;font-weight:800;color:#096dd9;line-height:1.2;">${data.matchedCount}</div>
+          <div style="font-size:9.5px;color:#096dd9;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">Photos Matched</div>
+        </div>
+        <div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:15px;font-weight:800;color:#33261d;line-height:1.2;">₹${Math.round(totalLanding).toLocaleString('en-IN')}</div>
+          <div style="font-size:9.5px;color:#7a6d5f;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">Total Landing</div>
+        </div>
+        <div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:6px 8px;text-align:center;">
+          <div style="font-size:15px;font-weight:800;color:#560110;line-height:1.2;">₹${Math.round(totalTag).toLocaleString('en-IN')}</div>
+          <div style="font-size:9.5px;color:#7a6d5f;text-transform:uppercase;font-weight:700;letter-spacing:0.3px;">Total Tag Value</div>
+        </div>
+      </div>
+
+      ${dupWarning}
+      ${unmatchedNote}
+
+      <!-- Compact Options Row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;background:#fcf9f4;border:1px solid #ebdcc5;border-radius:6px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label style="font-size:11.5px;font-weight:700;color:#3a2e22;">Import Mode:</label>
+          <select id="invImportMode" class="field" style="padding:3px 8px;font-size:11.5px;border-radius:5px;height:28px;">
+            <option value="merge" selected>Merge / Update Existing Records (Recommended)</option>
+            <option value="replace">Replace Entire Inventory</option>
+            <option value="append">Append New Only (Skip Duplicates)</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="invSyncCatalogCheckbox" checked style="width:15px;height:15px;cursor:pointer;">
+          <label for="invSyncCatalogCheckbox" style="font-size:11.5px;font-weight:600;color:#560110;cursor:pointer;">Auto-sync unique designs to Price Catalog</label>
+        </div>
+      </div>
+
+      <!-- Table Wrapper with Dual Scrollbars (Both Horizontal & Vertical) -->
+      <div class="inv-preview-scroll-wrap" style="overflow-x:auto;overflow-y:auto;max-height:calc(86vh - 240px);min-height:220px;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;">
+        <table style="min-width:1150px;width:100%;border-collapse:collapse;font-size:11.5px;text-align:left;">
+          <thead style="position:sticky;top:0;background:#f6efe5;z-index:3;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+            <tr>
+              <th style="padding:8px 6px;text-align:center;width:34px;border-bottom:1px solid #decbb5;">#</th>
+              <th style="padding:8px 6px;text-align:center;width:48px;border-bottom:1px solid #decbb5;">PHOTO</th>
+              <th style="padding:8px 8px;text-align:left;width:95px;border-bottom:1px solid #decbb5;">CODE (TRIS)</th>
+              <th style="padding:8px 8px;text-align:left;width:115px;border-bottom:1px solid #decbb5;">SKU</th>
+              <th style="padding:8px 8px;text-align:left;width:150px;border-bottom:1px solid #decbb5;">PRODUCT TYPE</th>
+              <th style="padding:8px 8px;text-align:left;width:150px;border-bottom:1px solid #decbb5;">COLOR / FABRIC</th>
+              <th style="padding:8px 8px;text-align:left;width:160px;border-bottom:1px solid #decbb5;">VENDOR &amp; CITY</th>
+              <th style="padding:8px 8px;text-align:right;width:85px;border-bottom:1px solid #decbb5;">PURCHASE</th>
+              <th style="padding:8px 8px;text-align:right;width:85px;border-bottom:1px solid #decbb5;">LANDING</th>
+              <th style="padding:8px 8px;text-align:right;width:75px;border-bottom:1px solid #decbb5;">MARGIN %</th>
+              <th style="padding:8px 8px;text-align:right;width:90px;border-bottom:1px solid #decbb5;">TAG PRICE</th>
+              <th style="padding:8px 8px;text-align:center;width:85px;border-bottom:1px solid #decbb5;">STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.rows.map((r, i) => {
+              const photoHtml = r.matchedImage
+                ? `<img src="${r.matchedImage.dataUrl}" style="width:32px;height:32px;border-radius:4px;object-fit:cover;border:1px solid #d4c2aa;vertical-align:middle;" alt="Pic">`
+                : `<div style="width:32px;height:32px;border-radius:4px;background:#ede3d5;display:inline-flex;align-items:center;justify-content:center;color:#8c8275;font-size:9.5px;font-weight:600;">No Pic</div>`;
+              const statusTag = r.status === 'Sold'
+                ? `<span style="background:#fff1f0;color:#cf1322;border:1px solid #ffa39e;padding:2px 7px;border-radius:10px;font-size:10.5px;font-weight:700;">Sold</span>`
+                : `<span style="background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f;padding:2px 7px;border-radius:10px;font-size:10.5px;font-weight:700;">In Stock</span>`;
+              return `
+                <tr style="border-bottom:1px solid #f2e9de;${r.isDup ? 'background:#fffdf7;' : ''}">
+                  <td style="padding:6px 6px;text-align:center;color:#8c8275;font-weight:600;">${i + 1}</td>
+                  <td style="padding:4px 6px;text-align:center;">${photoHtml}</td>
+                  <td style="padding:6px 8px;"><b style="color:#560110;font-family:monospace;font-size:12px;">${escapeMaster(r.code)}</b></td>
+                  <td style="padding:6px 8px;font-family:monospace;font-size:10.5px;color:#6b5d52;">${escapeMaster(r.sku)}</td>
+                  <td style="padding:6px 8px;font-weight:600;color:#2c221e;">${escapeMaster(r.type || 'Saree')}</td>
+                  <td style="padding:6px 8px;color:#55493f;">${escapeMaster(r.color || '—')} / ${escapeMaster(r.pattern || '—')}</td>
+                  <td style="padding:6px 8px;color:#55493f;">${escapeMaster(r.vendor || '—')} (${escapeMaster(r.city || 'Pune')})</td>
+                  <td style="padding:6px 8px;text-align:right;font-weight:600;">₹${Number(r.purchase || 0).toLocaleString('en-IN')}</td>
+                  <td style="padding:6px 8px;text-align:right;font-weight:600;color:#198754;">₹${Number(r.landing || 0).toLocaleString('en-IN')}</td>
+                  <td style="padding:6px 8px;text-align:right;">${r.margin}%</td>
+                  <td style="padding:6px 8px;text-align:right;font-weight:700;color:#560110;">₹${Number(r.tag || 0).toLocaleString('en-IN')}</td>
+                  <td style="padding:6px 8px;text-align:center;">${statusTag}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modfoot').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;">
+      <span style="font-size:12px;color:#6b5d52;font-weight:600;">
+        Showing <b>${data.totalCount}</b> sarees ready to import
+      </span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn light" onclick="closeModal()" style="font-size:12px;padding:6px 16px;border-radius:6px;">Cancel</button>
+        <button type="button" class="btn gold" onclick="confirmInventoryBulkImport()" style="background:var(--primary-color, #560110) !important;color:#fff !important;font-weight:700;font-size:12px;padding:7px 22px;border-radius:6px;box-shadow:0 2px 6px rgba(86,1,16,0.25);">
+          ✓ Confirm &amp; Import ${data.totalCount} Sarees into Inventory
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalback').style.display = 'flex';
+}
+
+async function confirmInventoryBulkImport() {
+  if (!pendingInventoryImport || !pendingInventoryImport.rows || !pendingInventoryImport.rows.length) {
+    closeModal();
+    return;
+  }
+
+  const mode = document.getElementById('invImportMode')?.value || 'merge';
+  const shouldSyncCatalog = document.getElementById('invSyncCatalogCheckbox')?.checked ?? true;
+  const importedRows = pendingInventoryImport.rows;
+
+  // Process photo savings
+  let photoSavedCount = 0;
+  for (const r of importedRows) {
+    if (r.matchedImage && r.matchedImage.dataUrl && typeof saveProductImageToDB === 'function') {
+      try {
+        await saveProductImageToDB(r.sku || r.code, r.matchedImage.dataUrl);
+        photoSavedCount++;
+      } catch (err) {
+        console.warn('Could not save photo to IndexedDB for ' + r.code, err);
+      }
+    }
+  }
+
+  // Recalculate each item through business engine
+  const finalizedRecords = importedRows.map((r, idx) => {
+    return recalcInventoryRecord({
+      srNo: idx + 1,
+      sku: r.sku,
+      code: r.code,
+      product: r.product || 'Saree',
+      type: r.type,
+      color: r.color,
+      pattern: r.pattern,
+      vendor: r.vendor,
+      city: r.city,
+      purchase: r.purchase,
+      expenses: r.expenses,
+      margin: r.margin,
+      extra: r.extra,
+      tag: r.tag,
+      discount: r.discount,
+      delivery: r.delivery,
+      actualSelling: r.actualSelling,
+      stock: r.stock,
+      sold: r.sold,
+      status: r.status
+    });
+  });
+
+  if (mode === 'replace') {
+    inventoryRecords = finalizedRecords;
+  } else if (mode === 'append') {
+    const existingSet = new Set(inventoryRecords.map(x => x.code.toUpperCase()));
+    finalizedRecords.forEach(r => {
+      if (!existingSet.has(r.code.toUpperCase())) {
+        inventoryRecords.push(r);
+        existingSet.add(r.code.toUpperCase());
+      }
+    });
+  } else {
+    // Mode: Merge / Update existing
+    finalizedRecords.forEach(newRec => {
+      const idx = inventoryRecords.findIndex(x => x.code.toUpperCase() === newRec.code.toUpperCase());
+      if (idx !== -1) {
+        inventoryRecords[idx] = newRec;
+      } else {
+        inventoryRecords.push(newRec);
+      }
+    });
+  }
+
+  // Renumber serial numbers
+  inventoryRecords.forEach((r, idx) => { r.srNo = idx + 1; });
+
+  // Optional: Sync to Price Catalog
+  if (shouldSyncCatalog && typeof syncProductsToPriceCatalog === 'function') {
+    try {
+      syncProductsToPriceCatalog(inventoryRecords);
+    } catch(e) {}
+  }
+
+  persistCoreData();
+
+  const inStockCount = inventoryRecords.filter(r => r.status === 'In Stock').length;
+  const soldCount = inventoryRecords.filter(r => r.status === 'Sold').length;
+
+  if (typeof addNotification === 'function') {
+    addNotification(
+      'inventory',
+      'Inventory Bulk Import Complete',
+      `${finalizedRecords.length} saree records imported into Inventory (${inStockCount} In Stock, ${soldCount} Sold, ${photoSavedCount} photos saved).`,
+      'Inventory'
+    );
+  }
+
+  closeModal();
+  toast(`✓ Successfully imported ${finalizedRecords.length} sarees into Inventory (${photoSavedCount} photos attached)!`);
+  pendingInventoryImport = null;
+  inventoryBulkExcelData = null;
+  render();
+}
+
+function downloadInventoryTemplate() {
+  if (!window.XLSX) {
+    toast('Excel generator loading. Please try again in a moment.');
+    return;
+  }
+
+  const aoa = [
+    [],
+    ['', 'TRIVENA SAREE INVENTORY MANAGEMENT — IMPORT TEMPLATE'],
+    ['', 'Fill in your saree records below. Required: Code (TRIS), Product Type, Purchase Price, Margin %, Tag Price.'],
+    [],
+    ['', 'Expenses Breakdown:', 'Tag Price: 1', 'Delivery Bag: 9', 'Shipping: 50', 'Total Expenses: 60'],
+    [],
+    [
+      '',
+      'Sr. No',
+      'SKU',
+      'Code',
+      'Product',
+      'Product Type',
+      'Color',
+      'Pattern',
+      'Vendor',
+      'Vendor Location',
+      'Purchase Price',
+      'Expenses',
+      'Landing Cost',
+      'Margin %',
+      'Margin Amount',
+      'Extra Expenses',
+      'Calculate Price',
+      'Tag Price',
+      'Discount',
+      'Delivery Charges',
+      'Actual Selling Price'
+    ],
+    ['', 1, 'TRSATIPE01', 'TRIS01', 'Saree', 'Morani Sequence', 'Peach', 'Tissue', 'Bharat Synthetics', 'Pune', 745, 60, 805, 95, 764.75, 160, 1729.75, 1499, 0, 0, ''],
+    ['', 2, 'TRSATIPI02', 'TRIS02', 'Saree', 'Morani Sequence', 'Pista', 'Tissue', 'Bharat Synthetics', 'Pune', 745, 60, 805, 95, 764.75, 160, 1729.75, 1499, 0, 0, 1499],
+    ['', 3, 'TRSAMAMR06', 'TRIS06', 'Saree', 'Gunjan Silk', 'Brown', 'Maheshwari', 'Bharat Synthetics', 'Pune', 685, 60, 745, 95, 707.75, 160, 1612.75, 1599, 0, 0, ''],
+    ['', 4, 'TRSADSPK12', 'TRIS12', 'Saree', 'Manvi Dolla R/P', 'Pink', 'Dolla Silk', 'Bharat Synthetics', 'Pune', 845, 60, 905, 95, 859.75, 160, 1924.75, 1799, 0, 0, ''],
+    ['', 5, 'TRSAJAWI17', 'TRIS17', 'Saree', 'HMV -6352 (HMV)', 'Wine', 'Jamdani', 'Kamal Textile', 'Pune', 690, 60, 750, 95, 712.50, 160, 1622.50, 1599, 0, 0, 1450]
+  ];
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [
+    { wch: 3 },
+    { wch: 8 },  // Sr. No
+    { wch: 15 }, // SKU
+    { wch: 12 }, // Code
+    { wch: 10 }, // Product
+    { wch: 22 }, // Product Type
+    { wch: 14 }, // Color
+    { wch: 16 }, // Pattern
+    { wch: 20 }, // Vendor
+    { wch: 16 }, // Location
+    { wch: 15 }, // Purchase
+    { wch: 12 }, // Expenses
+    { wch: 14 }, // Landing Cost
+    { wch: 12 }, // Margin %
+    { wch: 15 }, // Margin Amount
+    { wch: 14 }, // Extra Expenses
+    { wch: 16 }, // Calc Price
+    { wch: 14 }, // Tag Price
+    { wch: 10 }, // Discount
+    { wch: 15 }, // Delivery Charges
+    { wch: 18 }  // Actual Selling Price
+  ];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Inventory Template');
+  XLSX.writeFile(wb, 'Trivena_Inventory_Template.xlsx');
+  toast('✓ Downloaded template: Trivena_Inventory_Template.xlsx');
+}
+
 function inventoryPage() {
   const all = inventoryRecords.map(r => recalcInventoryRecord(r));
   const filtered = getFilteredInventory();
@@ -18275,11 +19239,49 @@ function inventoryPage() {
     'SALES &amp; FINANCE',
     'Inventory Management',
     'Primary store inventory, landing cost analysis, margin calculation, and real-time stock control.',
-    '<div style="display:flex;gap:6px;align-items:center;">' +
+    '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+      '<button class="btn light" id="btnToggleInvImport" onclick="toggleInventoryImportPanel()" style="display:inline-flex;align-items:center;gap:5px;font-weight:600;"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> 📥 Upload Excel</button>' +
       '<button class="btn light" onclick="exportInventoryCSV()" title="Export complete 23-column inventory to CSV"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export CSV</button>' +
       '<button class="btn gold" onclick="openAddInventoryModal()"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> + Add Product</button>' +
     '</div>'
   ) +
+
+  // ── INVENTORY EXCEL & PHOTO UPLOAD PANEL (MATCHING PURCHASE DETAILS) ──
+  '<div class="panel import-panel" id="invImportPanel" style="margin-bottom:14px;border:1px solid #ebd7b3;border-radius:10px;background:#ffffff;box-shadow:0 1px 4px rgba(45,28,18,0.04);">' +
+    '<div class="panelhead" style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ebdcc5;flex-wrap:wrap;gap:10px;">' +
+      '<div>' +
+        '<h3 style="margin:0 0 4px;font-size:16px;color:#560110;font-family:Georgia,serif;">Import Inventory Excel with Product Details</h3>' +
+        '<div class="muted" style="font-size:12px;color:#7a6d5f;">Upload your inventory worksheet containing Code, SKU, Product Type, Vendor, Purchase, Expenses, Margin %, and Tag/Selling Prices.</div>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<button type="button" class="btn light" onclick="loadSharedInventoryWorksheet()" style="font-size:12px;padding:6px 14px;border:1px dashed #560110;color:#560110;font-weight:700;background:#fdf9f4;" title="Instantly load the 151 shared inventory sarees">⚡ Load Shared Worksheet (151 Sarees)</button>' +
+      '</div>' +
+    '</div>' +
+    '<div id="invImportPanelContent" style="padding:16px 18px;">' +
+      '<div class="bulk-upload-split">' +
+        '<div class="bulk-upload-card">' +
+          '<div style="font-size:30px;margin-bottom:6px">📊</div>' +
+          '<div><strong>1. Choose Excel File</strong></div>' +
+          '<div class="muted" style="font-size:11px;margin:4px 0 10px">Supports .xlsx, .xls, .csv containing Code (TRIS), SKU, Purchase, Margin, Tag Price, etc.</div>' +
+          '<label class="btn gold" for="invExcelFileInput" style="cursor:pointer;font-size:12px;padding:6px 16px;background:var(--primary-color, #560110) !important;color:#fff !important;">Browse Excel</label>' +
+          '<input type="file" id="invExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleInventoryExcelSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Inventory Excel">' +
+          '<div id="invBulkExcelStatus" class="bulk-upload-status" style="display:none;margin-top:8px;"></div>' +
+        '</div>' +
+        '<div class="bulk-upload-card">' +
+          '<div style="font-size:30px;margin-bottom:6px">🖼️</div>' +
+          '<div><strong>2. Select Saree Photos (Optional)</strong></div>' +
+          '<div class="muted" style="font-size:11px;margin:4px 0 10px">Select multiple saree photos (JPG, PNG, WEBP). Auto-matched to Code (TRIS) filename.</div>' +
+          '<label class="btn light" for="invBulkImagesFileInput" style="cursor:pointer;font-size:12px;padding:6px 16px;">Browse Photos</label>' +
+          '<input type="file" id="invBulkImagesFileInput" accept="image/jpeg,image/png,image/webp" multiple onchange="handleInventoryImagesSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Inventory Saree Photos">' +
+          '<div id="invBulkImagesStatus" class="bulk-upload-status" style="display:none;margin-top:8px;"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="import-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #ebdcc5;flex-wrap:wrap;gap:8px;">' +
+        '<button type="button" class="btn light" onclick="downloadInventoryTemplate()">Download Template (with Inventory Columns)</button>' +
+        '<button type="button" class="btn gold" id="btnPreviewInventoryImport" onclick="generateInventoryImportPreview()" style="background:var(--primary-color, #560110) !important;color:#fff !important;font-weight:700;">Preview &amp; Import Inventory &rarr;</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
   
   // ── ADVANCE FILTER & BULK TOOLBAR PANEL (SPACE-OPTIMIZED) ──
   '<div class="panel" style="padding:10px 14px;margin-bottom:12px;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;box-shadow:0 1px 3px rgba(42,32,24,0.03);">' +

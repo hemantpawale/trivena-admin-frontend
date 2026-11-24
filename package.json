@@ -18,6 +18,8 @@
     "vite": "^8.3.6"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1176.0",
+    "@aws-sdk/lib-dynamodb": "^3.1176.0",
     "@supabase/supabase-js": "^2.119.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.73.0",

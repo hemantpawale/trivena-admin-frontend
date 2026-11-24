@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-11-24T08:27:12.021Z",
+  "tableName": "trivena_master",
+  "region": "ap-south-1",
+  "entityCounts": {
+    "PROFILE": 1,
+    "MASTER_DEFAULTS": 1,
+    "MASTER_PATTERN": 4,
+    "MASTER_COLOR": 5,
+    "MASTER_TYPE": 4,
+    "MASTER_VENDOR": 3,
+    "PRODUCT": 7,
+    "SELLING_RECORD": 3,
+    "EXPENSE_RECORD": 0,
+    "INVOICE": 0
+  },
+  "passedChecks": 5,
+  "failedChecks": 0,
+  "discrepancies": [],
+  "status": "VERIFIED_SUCCESS"
+}

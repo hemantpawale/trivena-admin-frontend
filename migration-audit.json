@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-11-24T08:27:11.415Z",
+  "targetTable": "trivena_master",
+  "targetRegion": "ap-south-1",
+  "counts": {
+    "profiles": {
+      "source": 1,
+      "migrated": 1
+    },
+    "masterDefaults": {
+      "source": 1,
+      "migrated": 1
+    },
+    "patterns": {
+      "source": 4,
+      "migrated": 4
+    },
+    "colors": {
+      "source": 5,
+      "migrated": 5
+    },
+    "productTypes": {
+      "source": 4,
+      "migrated": 4
+    },
+    "vendors": {
+      "source": 3,
+      "migrated": 3
+    },
+    "products": {
+      "source": 7,
+      "migrated": 7
+    },
+    "sellingRecords": {
+      "source": 3,
+      "migrated": 3
+    },
+    "expenseRecords": {
+      "source": 0,
+      "migrated": 0
+    },
+    "invoices": {
+      "source": 0,
+      "migrated": 0
+    }
+  },
+  "discrepancies": [],
+  "status": "SUCCESS",
+  "mode": "DRY_RUN_VALIDATION",
+  "totalItems": 28,
+  "completedAt": "2026-11-24T08:27:11.551Z"
+}
