@@ -16,12 +16,14 @@ import {
 } from '../types';
 import { InitialTenantData } from './dynamoService';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 class DynamoClientService {
   private backendAvailable: boolean | null = null;
 
   async checkStatus(): Promise<{ configured: boolean; tableName?: string; endpoint?: string }> {
     try {
-      const res = await fetch('/api/dynamo/status', {
+      const res = await fetch(`${API_BASE}/api/dynamo/status`, {
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) {
@@ -43,7 +45,8 @@ class DynamoClientService {
 
   private async request<T = any>(endpoint: string, method: string = 'GET', body?: any): Promise<{ data?: T; error?: string }> {
     try {
-      const res = await fetch(endpoint, {
+      const fullUrl = endpoint.startsWith('http') ? endpoint : `${API_BASE}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
+      const res = await fetch(fullUrl, {
         method,
         headers: {
           'Content-Type': 'application/json',
