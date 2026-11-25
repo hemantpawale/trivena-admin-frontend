@@ -4638,9 +4638,10 @@ input[type="password"].login-input.has-error {
   border: 1px solid #fae2b8;
 }
 .inv-badge-out {
-  background: #f0ebe1;
-  color: #786f64;
-  border: 1px solid #ded5c8;
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-weight: 700;
 }
 
 /* Modal Styling for Inventory Form */
@@ -5911,6 +5912,160 @@ button.bulk-delete:disabled,
   border-radius: 4px;
 }
 
+/* ── EDIT INVOICE LUXURY MODAL STYLING ── */
+.modal.edit-invoice-modal {
+  width: min(840px, calc(100vw - 32px)) !important;
+  max-width: 840px !important;
+  max-height: 88vh !important;
+  padding: 22px 26px !important;
+  border: 1.5px solid #ebd7b3 !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  box-shadow: 0 20px 50px rgba(45, 28, 18, 0.24) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.modal.edit-invoice-modal .modalhead {
+  margin-bottom: 14px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #ebdcc5 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.modal.edit-invoice-modal .modalhead h3 {
+  font-size: 19px !important;
+  color: #560110 !important;
+  font-family: Georgia, serif !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+}
+
+.modal.edit-invoice-modal #modbody {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding-right: 4px !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.edit-inv-section {
+  background: #fdfbf7;
+  border: 1px solid #ebdcc5;
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+
+.edit-inv-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #8c6827;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-inv-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edit-inv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edit-inv-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.edit-inv-formgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edit-inv-formgroup.full {
+  grid-column: 1 / -1;
+}
+
+.edit-inv-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4a2d18;
+  letter-spacing: 0.2px;
+}
+
+.edit-inv-label .req {
+  color: #a12d3b;
+  margin-left: 2px;
+}
+
+.edit-inv-input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: 1px solid #dcd0be !important;
+  border-radius: 9px !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #2a2018 !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.edit-inv-input:focus {
+  border-color: #560110 !important;
+  box-shadow: 0 0 0 3px rgba(86, 1, 16, 0.12) !important;
+  background: #ffffff !important;
+}
+
+.edit-inv-summary-card {
+  background: linear-gradient(135deg, #faf4ec, #f5ecd8);
+  border: 1.5px solid #e2cb9d;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .modal.edit-invoice-modal {
+    width: 96vw !important;
+    padding: 16px !important;
+  }
+  .edit-inv-grid-2,
+  .edit-inv-grid-3,
+  .edit-inv-grid-4 {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .edit-inv-formgroup.full {
+    grid-column: 1 !important;
+  }
+  .edit-inv-summary-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
 </style>
 
 
@@ -6418,32 +6573,32 @@ body.st-dark .sidebar {
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(5px);
   z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 14px;
   box-sizing: border-box;
 }
 
 .catalog-print-modal-dialog {
   background: #ffffff;
   border-radius: 14px;
-  width: 98vw;
-  max-width: 1380px;
-  height: 94vh;
+  width: 96vw;
+  max-width: 1260px;
+  height: 92vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
   overflow: hidden;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #ebd7b3;
 }
 
 .catalog-print-modal-header {
   padding: 12px 20px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
+  background: #fdfcf9;
+  border-bottom: 1px solid #ebd7b3;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6455,7 +6610,7 @@ body.st-dark .sidebar {
 .catalog-print-toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -6467,49 +6622,51 @@ body.st-dark .sidebar {
 
 .catalog-print-modal-body {
   flex: 1;
-  background: #475569;
-  padding: 20px;
+  background: #2a3441;
+  padding: 24px;
   overflow-y: auto;
   overflow-x: auto;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  box-sizing: border-box;
 }
 
 /* Paper Sheet Preview */
 .pricelist-print-paper {
-  background: #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
-  box-sizing: border-box;
+  background: #ffffff !important;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px -5px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box !important;
   font-family: Inter, system-ui, -apple-system, sans-serif;
   color: #1e293b;
   transition: max-width 0.2s ease;
   width: 100%;
+  overflow: hidden !important; /* CRITICAL: Never allow child table to overflow outside paper */
 }
 
 .pricelist-print-paper.landscape {
-  max-width: 1060px;
-  min-height: 720px;
+  max-width: 1080px;
+  min-height: 680px;
   padding: 24px 28px;
 }
 
 .pricelist-print-paper.portrait {
-  max-width: 760px;
-  min-height: 980px;
+  max-width: 780px;
+  min-height: 940px;
   padding: 20px 22px;
 }
 
-/* Print Banner (Purple Gradient - Screenshot 2 Match) */
+/* Luxury Royal Burgundy Header Banner */
 .pricelist-print-banner {
-  background: linear-gradient(90deg, #37006b 0%, #6200a5 50%, #9b26d4 100%) !important;
+  background: linear-gradient(90deg, #42000b 0%, #560110 50%, #6e0216 100%) !important;
   border-radius: 6px 6px 0 0;
-  padding: 10px 18px;
+  padding: 11px 18px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   position: relative;
-  box-shadow: 0 3px 10px rgba(98, 0, 165, 0.2);
+  box-shadow: 0 3px 8px rgba(86, 1, 16, 0.25);
   margin-top: 6px;
   width: 100% !important;
   box-sizing: border-box !important;
@@ -6524,27 +6681,27 @@ body.st-dark .sidebar {
 .pricelist-print-banner h1 {
   margin: 0;
   color: #ffffff !important;
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  font-family: Inter, system-ui, sans-serif;
+  font-family: Georgia, serif;
   text-align: center;
+  flex: 1;
 }
 
 .pricelist-print-paper.portrait .pricelist-print-banner h1 {
-  font-size: 18px;
+  font-size: 16px;
   letter-spacing: 1.5px;
 }
 
 .pricelist-print-banner .banner-icon {
-  position: absolute;
-  left: 16px;
   display: flex;
   align-items: center;
+  color: #ebd7b3;
 }
 
-/* Print Table Layout - 100% Fit, Zero Overflow */
+/* Print Table Layout - Exact 100% Fit, Zero Overflow */
 .pricelist-print-table {
   width: 100% !important;
   max-width: 100% !important;
@@ -6552,8 +6709,9 @@ body.st-dark .sidebar {
   border-collapse: collapse !important;
   box-sizing: border-box !important;
   font-size: 11px;
-  border: 1px solid #d8cee8;
-  border-top: none;
+  border: 1px solid #ebd7b3 !important;
+  border-top: none !important;
+  margin-top: 0 !important;
 }
 
 .pricelist-print-paper.portrait .pricelist-print-table {
@@ -6561,13 +6719,15 @@ body.st-dark .sidebar {
 }
 
 .pricelist-print-table thead th {
-  background: #25064c !important;
+  background: #560110 !important;
   color: #ffffff !important;
-  padding: 8px 6px;
+  padding: 8px 8px;
   font-weight: 700;
   border-right: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 2px solid #c99b45 !important;
   vertical-align: middle;
-  font-size: 10.5px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
   overflow: hidden;
   text-overflow: ellipsis;
   box-sizing: border-box !important;
@@ -6576,16 +6736,18 @@ body.st-dark .sidebar {
 }
 
 .pricelist-print-paper.portrait .pricelist-print-table thead th {
-  padding: 6px 3px !important;
+  padding: 6px 4px !important;
   font-size: 9px !important;
 }
 
+/* Luxury Tag Price Highlight Header (Royal Burgundy + Gold Accent) */
 .pricelist-print-table thead th.th-tag-price {
-  background: #00b4d8 !important;
-  color: #ffffff !important;
+  background: #42000b !important;
+  color: #fbf5ec !important;
   font-weight: 800;
   text-align: right;
   border-right: none;
+  border-left: 2px solid #c99b45 !important;
 }
 
 .pricelist-print-table tbody tr {
@@ -6594,7 +6756,7 @@ body.st-dark .sidebar {
 }
 
 .pricelist-print-table tbody tr:nth-child(even) {
-  background: #f6f2fb !important;
+  background: #fdfcf9 !important;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -6606,9 +6768,9 @@ body.st-dark .sidebar {
 }
 
 .pricelist-print-table tbody td {
-  padding: 6.5px 6px;
-  border-bottom: 1px solid #e3d9f0;
-  border-right: 1px solid #e3d9f0;
+  padding: 7px 8px;
+  border-bottom: 1px solid #f0ebe1;
+  border-right: 1px solid #f0ebe1;
   vertical-align: middle;
   line-height: 1.35;
   box-sizing: border-box !important;
@@ -6618,7 +6780,7 @@ body.st-dark .sidebar {
 }
 
 .pricelist-print-paper.portrait .pricelist-print-table tbody td {
-  padding: 4.5px 3.5px !important;
+  padding: 5px 4px !important;
   line-height: 1.25 !important;
 }
 
@@ -6626,13 +6788,15 @@ body.st-dark .sidebar {
   border-right: none;
 }
 
+/* Luxury Tag Price Cells (Champagne/Gold Ivory + Burgundy - ZERO CYAN) */
 .pricelist-print-table tbody td.td-tag-price {
-  background: #e0f7fa !important;
-  color: #006080 !important;
+  background: #fbf5ec !important;
+  color: #560110 !important;
   font-weight: 800;
   text-align: right;
   font-size: 11.5px;
   white-space: nowrap;
+  border-left: 1.5px solid #ebd7b3 !important;
   -webkit-print-color-adjust: exact !important;
   print-color-adjust: exact !important;
 }
@@ -6644,32 +6808,35 @@ body.st-dark .sidebar {
 .pricelist-print-table tbody td.td-purchase {
   text-align: right;
   font-weight: 600;
-  color: #1e293b;
+  color: #334155;
   white-space: nowrap;
 }
 
 .pricelist-print-table tbody td.td-code {
   font-weight: 700;
-  color: #0f172a;
+  color: #560110;
+  font-family: monospace;
+  font-size: 11px;
+  text-align: center;
   white-space: nowrap;
 }
 
 .pricelist-print-table tbody td.td-sr {
   text-align: center;
   font-weight: 600;
-  color: #475569;
+  color: #64748b;
 }
 
 /* Print Summary Footer */
 .pricelist-print-footer {
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid #e2d9f0;
+  margin-top: 14px;
+  padding-top: 9px;
+  border-top: 1px solid #ebd7b3;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 9.5px;
-  color: #64748b;
+  font-size: 10px;
+  color: #78716c;
   page-break-inside: avoid;
 }
 
@@ -7135,38 +7302,43 @@ input[type="checkbox"].select-all:hover,
 <!-- DEDICATED PRICE CATALOG PRINT PREVIEW MODAL -->
 <div id="catalogPrintModal" class="catalog-print-modal-backdrop" style="display:none;" onclick="if(event.target===this)closeCatalogPrintModal()">
   <div class="catalog-print-modal-dialog">
-    <div class="catalog-print-modal-header">
+    <div class="catalog-print-modal-header" style="padding:14px 22px;border-bottom:1px solid #e2e8f0;background:#ffffff;display:flex;justify-content:space-between;align-items:center;">
       <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:22px;">🖨️</span>
+        <div style="width:38px;height:38px;border-radius:8px;background:#fce7ea;display:flex;align-items:center;justify-content:center;color:#731223;font-size:18px;">🖨️</div>
         <div>
-          <h3 style="margin:0;font-size:16px;font-weight:700;color:#1e293b;">Price List Print Preview</h3>
-          <p style="margin:2px 0 0;font-size:11.5px;color:#64748b;">Enterprise Saree Price Catalog &bull; Optimized for A4 Landscape Physical Printing</p>
+          <h2 style="margin:0;font-size:17px;color:#1e293b;font-weight:700;letter-spacing:-0.2px;">Price List – Print Preview</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:#64748b;">Enterprise Saree Price Catalog &bull; Optimized for Printing</p>
         </div>
       </div>
-      <div class="catalog-print-toolbar">
-        <div class="print-option-item">
-          <label style="font-size:11.5px;font-weight:600;color:#475569;">Scope:</label>
-          <select id="printScopeSelect" onchange="updateCatalogPrintDocument()" style="height:36px;border-radius:6px;padding:0 8px;font-size:12px;border:1px solid #cbd5e1;background:#fff;">
-            <option value="all">All Unique Designs</option>
+      <button type="button" onclick="closeCatalogPrintModal()" style="border:none;background:transparent;cursor:pointer;font-size:22px;color:#64748b;padding:4px 8px;border-radius:6px;line-height:1;" title="Close">✕</button>
+    </div>
+    <div style="padding:10px 22px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="print-option-item" style="display:flex;align-items:center;gap:6px;">
+          <label style="font-size:12px;font-weight:600;color:#334155;">Scope</label>
+          <select id="printScopeSelect" onchange="updateCatalogPrintDocument()" style="height:34px;border-radius:6px;padding:0 10px;font-size:12px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer;">
+            <option value="all">All Unique Designs (28)</option>
             <option value="filtered">Filtered Designs</option>
           </select>
         </div>
-        <div class="print-option-item">
-          <label style="font-size:11.5px;font-weight:600;color:#475569;">Format:</label>
-          <select id="printOrientationSelect" onchange="changePrintOrientation(this.value)" style="height:36px;border-radius:6px;padding:0 8px;font-size:12px;border:1px solid #cbd5e1;background:#fff;">
+        <div class="print-option-item" style="display:flex;align-items:center;gap:6px;">
+          <label style="font-size:12px;font-weight:600;color:#334155;">Format</label>
+          <select id="printOrientationSelect" onchange="changePrintOrientation(this.value)" style="height:34px;border-radius:6px;padding:0 10px;font-size:12px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer;">
             <option value="landscape" selected>A4 Landscape (Recommended)</option>
             <option value="portrait">A4 Portrait</option>
           </select>
         </div>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#475569;cursor:pointer;">
-          <input type="checkbox" id="printShowLogoCheck" checked onchange="updateCatalogPrintDocument()">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#334155;cursor:pointer;">
+          <input type="checkbox" id="printShowLogoCheck" checked onchange="updateCatalogPrintDocument()" style="accent-color:#731223;width:15px;height:15px;">
           Show Logo
         </label>
-        <button type="button" class="btn primary" onclick="executeCatalogPrint()" style="height:38px;padding:0 18px;background:linear-gradient(135deg, #3b0764, #6b21a8) !important;border:none !important;color:#fff !important;font-weight:700;gap:6px;box-shadow:0 2px 8px rgba(107,33,168,0.3) !important;">
-          🖨️ Print Price List
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn light" onclick="closeCatalogPrintModal()" style="height:34px;padding:0 16px;border-radius:6px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:12px;font-weight:600;cursor:pointer;">
+          Cancel
         </button>
-        <button type="button" class="btn light" onclick="closeCatalogPrintModal()" style="height:38px;padding:0 14px;">
-          Close
+        <button type="button" class="btn primary" onclick="executeCatalogPrint()" style="height:34px;padding:0 18px;background:#731223 !important;border:none !important;color:#fff !important;font-weight:700;gap:6px;border-radius:6px;box-shadow:0 2px 6px rgba(115,18,35,0.25) !important;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;">
+          🖨️ Print Price List
         </button>
       </div>
     </div>
@@ -8087,20 +8259,37 @@ function renderDashboardDonutChart(items, total) {
 
 function dashboard() {
   const soldCodes = new Set((typeof selling !== 'undefined' ? selling : []).map(x => String(x.code || '').trim().toUpperCase()));
-  const allSareesRaw = (typeof inventoryRecords !== 'undefined' && inventoryRecords.length > 0)
-    ? inventoryRecords.map(r => (typeof recalcInventoryRecord === 'function' ? recalcInventoryRecord(r) : r))
+  const sourceRecords = (typeof inventoryRecords !== 'undefined' && inventoryRecords.length > 0)
+    ? inventoryRecords
     : (typeof products !== 'undefined' ? products : []);
+
+  // Standardize each record so stock, sold, and status are consistent with Inventory tab
+  const allSareesRaw = sourceRecords.map((item, idx) => {
+    let copy = { ...item };
+    if (!copy.srNo) copy.srNo = idx + 1;
+    const codeKey = String(copy.code || '').trim().toUpperCase();
+    const isSold = soldCodes.has(codeKey) || copy.status === 'Sold' || Number(copy.sold || 0) > 0;
+    if (isSold) {
+      copy.sold = Math.max(1, Number(copy.sold || 1));
+      copy.stock = 0;
+      copy.status = 'Out of Stock';
+    } else {
+      if (copy.stock === undefined || copy.stock === null || copy.stock === '') {
+        copy.stock = 1;
+      }
+      if (!copy.status || copy.status === 'Auto') {
+        copy.status = Number(copy.stock) <= 0 ? 'Out of Stock' : (Number(copy.stock) <= 2 ? 'Low Stock' : 'In Stock');
+      }
+    }
+    return (typeof recalcInventoryRecord === 'function') ? recalcInventoryRecord(copy) : copy;
+  });
 
   // Compute unique types & fabrics for dropdown filters
   const allTypes = [...new Set(allSareesRaw.map(r => String(r.type || '').trim()).filter(Boolean))].sort();
   const allFabrics = [...new Set(allSareesRaw.map(r => String(r.pattern || r.fabric || '').trim()).filter(Boolean))].sort();
 
-  // Apply Advanced Filters
-  let filtered = allSareesRaw.filter(r => {
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
-    const stockQty = Number(r.stock ?? (isSold ? 0 : 1));
-    const soldQty = Number(r.sold ?? (isSold ? 1 : 0));
-
+  // Apply base filters (Date, Type, Fabric)
+  let baseFiltered = allSareesRaw.filter(r => {
     // Type filter
     if (dashboardFilters.type !== 'all' && String(r.type || '').trim().toLowerCase() !== dashboardFilters.type.toLowerCase()) {
       return false;
@@ -8111,11 +8300,6 @@ function dashboard() {
       const fab = String(r.pattern || r.fabric || '').trim().toLowerCase();
       if (fab !== dashboardFilters.fabric.toLowerCase()) return false;
     }
-
-    // Stock Status filter: Total, In Stock, Sold, Out of Stock
-    if (dashboardFilters.status === 'in_stock' && (stockQty <= 0 || r.status === 'Sold')) return false;
-    if (dashboardFilters.status === 'sold' && !isSold && soldQty <= 0) return false;
-    if (dashboardFilters.status === 'out_of_stock' && stockQty > 0) return false;
 
     // Date range filter
     if (dashboardFilters.dateRange !== 'all') {
@@ -8134,19 +8318,21 @@ function dashboard() {
     return true;
   });
 
-  // 1. Stock Overview Counts
-  const totalStockCount = filtered.length;
-  const inStockCount = filtered.filter(r => {
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold';
-    return Number(r.stock ?? (isSold ? 0 : 1)) > 0 && !isSold;
+  // 1. Stock Overview Counts (Strictly as per Inventory Tab Status)
+  const totalStockCount = baseFiltered.length;
+  // Accurately capture Out of Stock count as per Inventory tab Status field (stock <= 0 or Out of Stock status or Sold)
+  const outOfStockCount = baseFiltered.filter(r => {
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    return /out\s*of\s*stock/i.test(r.status || '') || Number(r.stock) <= 0 || isSold;
   }).length;
-  const soldCount = filtered.filter(r => {
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold';
-    return isSold || Number(r.sold || 0) > 0;
+  const soldCount = baseFiltered.filter(r => {
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    return isSold;
   }).length;
-  const outOfStockCount = filtered.filter(r => {
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold';
-    return Number(r.stock ?? (isSold ? 0 : 1)) === 0 && !isSold;
+  const inStockCount = baseFiltered.filter(r => {
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    const isOut = /out\s*of\s*stock/i.test(r.status || '') || Number(r.stock) <= 0 || isSold;
+    return !isOut && Number(r.stock) > 0;
   }).length;
 
   const inStockPct = totalStockCount ? Math.round((inStockCount / totalStockCount) * 100) : 0;
@@ -8154,7 +8340,19 @@ function dashboard() {
   const outPct = totalStockCount ? Math.round((outOfStockCount / totalStockCount) * 100) : 0;
 
   // Valuation overview
-  const totalValuation = filtered.reduce((sum, r) => sum + (Number(r.landing || r.purchase || 0) * Math.max(1, Number(r.stock || 1))), 0);
+  const totalValuation = baseFiltered.reduce((sum, r) => sum + (Number(r.landing || r.purchase || 0) * Math.max(1, Number(r.stock || 1))), 0);
+
+  // Apply Status Filter for charts and breakdown below
+  let filtered = baseFiltered.filter(r => {
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    const isOut = /out\s*of\s*stock/i.test(r.status || '') || Number(r.stock) <= 0 || isSold;
+    const isIn = !isOut && Number(r.stock) > 0;
+
+    if (dashboardFilters.status === 'in_stock' && !isIn) return false;
+    if (dashboardFilters.status === 'sold' && !isSold) return false;
+    if (dashboardFilters.status === 'out_of_stock' && !isOut) return false;
+    return true;
+  });
 
   // 2. Saree Type Distribution Map
   const typeMap = {};
@@ -8162,8 +8360,8 @@ function dashboard() {
     const t = String(r.type || 'Standard').trim();
     if (!typeMap[t]) typeMap[t] = { name: t, total: 0, inStock: 0, sold: 0 };
     typeMap[t].total += 1;
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold';
-    if (isSold || Number(r.sold || 0) > 0) typeMap[t].sold += 1;
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    if (isSold) typeMap[t].sold += 1;
     else typeMap[t].inStock += 1;
   });
   let typeList = Object.values(typeMap).sort((a, b) => b.total - a.total);
@@ -8174,8 +8372,8 @@ function dashboard() {
     const f = String(r.pattern || r.fabric || 'General').trim();
     if (!fabricMap[f]) fabricMap[f] = { name: f, total: 0, inStock: 0, sold: 0 };
     fabricMap[f].total += 1;
-    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold';
-    if (isSold || Number(r.sold || 0) > 0) fabricMap[f].sold += 1;
+    const isSold = soldCodes.has(String(r.code || '').trim().toUpperCase()) || r.status === 'Sold' || Number(r.sold || 0) > 0;
+    if (isSold) fabricMap[f].sold += 1;
     else fabricMap[f].inStock += 1;
   });
   let fabricList = Object.values(fabricMap).sort((a, b) => b.total - a.total);
@@ -8244,7 +8442,7 @@ function dashboard() {
     // ── SECTION 2: 4 MODERN KPI METRIC CARDS ──
     '<div class="dash-kpi-grid">' +
       // Card 1: Total Stock
-      '<div class="dash-kpi-card">' +
+      '<div class="dash-kpi-card" onclick="setDashboardFilter(&quot;status&quot;, &quot;all&quot;)" style="cursor:pointer;" title="Click to view all stock">' +
         '<div class="dash-kpi-top">' +
           '<div>' +
             '<div class="dash-kpi-label">TOTAL STOCK</div>' +
@@ -8262,7 +8460,7 @@ function dashboard() {
       '</div>' +
 
       // Card 2: In Stock
-      '<div class="dash-kpi-card">' +
+      '<div class="dash-kpi-card" onclick="setDashboardFilter(&quot;status&quot;, &quot;in_stock&quot;)" style="cursor:pointer;" title="Click to filter In Stock items">' +
         '<div class="dash-kpi-top">' +
           '<div>' +
             '<div class="dash-kpi-label">IN STOCK</div>' +
@@ -8280,7 +8478,7 @@ function dashboard() {
       '</div>' +
 
       // Card 3: Sold
-      '<div class="dash-kpi-card">' +
+      '<div class="dash-kpi-card" onclick="setDashboardFilter(&quot;status&quot;, &quot;sold&quot;)" style="cursor:pointer;" title="Click to filter Sold items">' +
         '<div class="dash-kpi-top">' +
           '<div>' +
             '<div class="dash-kpi-label">SOLD UNITS</div>' +
@@ -8298,11 +8496,11 @@ function dashboard() {
       '</div>' +
 
       // Card 4: Out of Stock
-      '<div class="dash-kpi-card">' +
+      '<div class="dash-kpi-card" onclick="setDashboardFilter(&quot;status&quot;, &quot;out_of_stock&quot;)" style="cursor:pointer;" title="Click to filter Out of Stock items">' +
         '<div class="dash-kpi-top">' +
           '<div>' +
             '<div class="dash-kpi-label">OUT OF STOCK</div>' +
-            '<div class="dash-kpi-value" style="color:' + (outOfStockCount > 0 ? '#DC2626' : '#78716C') + ';">' + outOfStockCount + '</div>' +
+            '<div class="dash-kpi-value" style="color:#DC2626;font-size:32px;font-weight:700;">' + outOfStockCount + '</div>' +
           '</div>' +
           '<div class="dash-kpi-icon-pill" style="background:#FEF2F2;color:#DC2626;">' +
             '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
@@ -8356,30 +8554,30 @@ function purchasePage(){
  `<div class="panel import-panel">
    <div class="panelhead">
     <div>
-     <h3>Import Saree Excel with Product Images</h3>
-     <div class="muted">Upload your saree worksheet with optional product images auto-matched by Saree Code (e.g. TRIS101) or Image URL.</div>
+     <h3>Import Saree Excel</h3>
+     <div class="muted">Upload your saree worksheet containing Code (TRIS), SKU, Purchase Price, and Product Details.</div>
     </div>
    </div>
-   <div class="bulk-upload-split">
-    <div class="bulk-upload-card">
-     <div style="font-size:30px;margin-bottom:6px">📊</div>
-     <div><strong>1. Choose Excel File</strong></div>
-     <div class="muted" style="font-size:11px;margin:4px 0 10px">Supports .xlsx, .xls containing Code (TRIS), SKU, Purchase Price, etc.</div>
-     <label class="btn gold" for="sareeExcelFile" style="cursor:pointer;font-size:12px;padding:6px 14px">Browse Excel</label>
+   <div class="bulk-upload-split" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));max-width:960px;margin:0 auto;gap:16px;">
+    <div class="bulk-upload-card" style="border:1.5px dashed #c99b45;border-radius:10px;padding:22px;text-align:center;background:#fdfcf9;">
+     <div style="font-size:32px;margin-bottom:6px">📊</div>
+     <div style="font-size:13.5px;font-weight:700;color:#2c241b;">1. Choose Excel File</div>
+     <div class="muted" style="font-size:11px;margin:4px 0 12px;color:#78716c;">Supports .xlsx, .xls containing Code (TRIS), SKU, Purchase Price, etc.</div>
+     <label class="btn gold" for="sareeExcelFile" style="cursor:pointer;font-size:12px;padding:7px 18px;background:#560110;color:#fff;border-radius:6px;display:inline-block;font-weight:600;">Browse Excel</label>
      <input type="file" id="sareeExcelFile" accept=".xlsx,.xls,.csv" onchange="handleBulkExcelSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Saree Excel">
-     <div id="bulkExcelStatus" class="bulk-upload-status" style="display:none"></div>
+     <div id="bulkExcelStatus" class="bulk-upload-status" style="display:none;margin-top:10px;font-size:12px;"></div>
     </div>
-    <div class="bulk-upload-card">
-     <div style="font-size:30px;margin-bottom:6px">🖼️</div>
-     <div><strong>2. Select Saree Photos (Optional)</strong></div>
-     <div class="muted" style="font-size:11px;margin:4px 0 10px">Select multiple saree photos (JPG, PNG, WEBP). Auto-matched to Code (TRIS) filename.</div>
-     <label class="btn light" for="sareeBulkImagesFile" style="cursor:pointer;font-size:12px;padding:6px 14px">Browse Photos</label>
-     <input type="file" id="sareeBulkImagesFile" accept="image/jpeg,image/png,image/webp" multiple onchange="handleBulkImagesSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Saree Photos">
-     <div id="bulkImagesStatus" class="bulk-upload-status" style="display:none"></div>
+    <div class="bulk-upload-card" style="border:1.5px dashed #c99b45;border-radius:10px;padding:22px;text-align:center;background:#fdfcf9;">
+     <div style="font-size:32px;margin-bottom:6px">🖼️</div>
+     <div style="font-size:13.5px;font-weight:700;color:#2c241b;">2. Select Saree Photos (Optional)</div>
+     <div class="muted" style="font-size:11px;margin:4px 0 12px;color:#78716c;">Select multiple saree photos (JPG, PNG, WEBP). Auto-matched to Code (TRIS) filename.</div>
+     <label class="btn light" for="sareePhotosFile" style="cursor:pointer;font-size:12px;padding:7px 18px;border-radius:6px;display:inline-block;font-weight:600;">Browse Photos</label>
+     <input type="file" id="sareePhotosFile" accept="image/*,.jpg,.jpeg,.png,.webp" multiple onchange="handleBulkImagesSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Saree Photos">
+     <div id="bulkImageStatus" class="bulk-upload-status" style="display:none;margin-top:10px;font-size:12px;"></div>
     </div>
    </div>
    <div class="import-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
-    <button class="btn light" onclick="downloadTemplate()">Download Template (with Image URL)</button>
+    <button class="btn light" onclick="downloadTemplate()">Download Template</button>
     <button class="btn gold" id="btnPreviewBulkImport" style="display:none" onclick="generateBulkImportPreview()">Preview &amp; Import Products \u2192</button>
    </div>
   </div>
@@ -9294,8 +9492,93 @@ function filterSellingRegister(){
 function sellingPage(){
  const types = [...new Set(selling.map(p => p.type).filter(Boolean))].sort();
  const vendors = [...new Set(selling.map(p => p.vendor).filter(Boolean))].sort();
+ const totalSalesCount = selling.length;
+ const uniqueTypesCount = types.length;
+ const totalSalesValuation = selling.reduce((sum, s) => sum + Number(s.actualSelling || s.calcPrice || s.tag || 0), 0);
+ const totalSalesProfit = selling.reduce((sum, s) => {
+   const sellingP = Number(s.actualSelling || s.calcPrice || s.tag || 0);
+   const costP = Number(s.landing || (Number(s.purchase || 0) + Number(s.expenses || 0)) || 0);
+   return sum + (sellingP - costP);
+ }, 0);
+
+ const kpiCardsHtml = `
+ <div class="dash-kpi-grid" style="margin-bottom:16px;">
+   <!-- Card 1: Total Sales Count -->
+   <div class="dash-kpi-card">
+     <div class="dash-kpi-top">
+       <div>
+         <div class="dash-kpi-label">TOTAL SALES COUNT</div>
+         <div class="dash-kpi-value" style="color:#560110;">${totalSalesCount}</div>
+       </div>
+       <div class="dash-kpi-icon-pill" style="background:#FDF2F4;color:#560110;">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+       </div>
+     </div>
+     <div class="dash-kpi-sub">
+       <span>Completed boutique sales</span>
+       <span class="dash-kpi-badge" style="background:#FDF2F4;color:#560110;">${totalSalesCount} recorded</span>
+     </div>
+     <div class="dash-kpi-accent-bar" style="background:#560110;"></div>
+   </div>
+
+   <!-- Card 2: Saree Types Count -->
+   <div class="dash-kpi-card">
+     <div class="dash-kpi-top">
+       <div>
+         <div class="dash-kpi-label">SAREE TYPES SOLD</div>
+         <div class="dash-kpi-value" style="color:#166534;">${uniqueTypesCount}</div>
+       </div>
+       <div class="dash-kpi-icon-pill" style="background:#F0FDF4;color:#166534;">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+       </div>
+     </div>
+     <div class="dash-kpi-sub">
+       <span>Unique design types</span>
+       <span class="dash-kpi-badge" style="background:#DCFCE7;color:#166534;">Design categories</span>
+     </div>
+     <div class="dash-kpi-accent-bar" style="background:#166534;"></div>
+   </div>
+
+   <!-- Card 3: Total Revenue -->
+   <div class="dash-kpi-card">
+     <div class="dash-kpi-top">
+       <div>
+         <div class="dash-kpi-label">TOTAL SALES REVENUE</div>
+         <div class="dash-kpi-value" style="color:#b45309;font-size:26px;">${money(totalSalesValuation)}</div>
+       </div>
+       <div class="dash-kpi-icon-pill" style="background:#FEFCE8;color:#b45309;">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5a2.5 2.5 0 0 0-5 0c0 4 5 2 5 6a2.5 2.5 0 0 1-5 0"/></svg>
+       </div>
+     </div>
+     <div class="dash-kpi-sub">
+       <span>Gross sales realization</span>
+       <span class="dash-kpi-badge" style="background:#FEF9C3;color:#854D0E;">Actual billed</span>
+     </div>
+     <div class="dash-kpi-accent-bar" style="background:#C99700;"></div>
+   </div>
+
+   <!-- Card 4: Estimated Profit -->
+   <div class="dash-kpi-card">
+     <div class="dash-kpi-top">
+       <div>
+         <div class="dash-kpi-label">TOTAL ESTIMATED PROFIT</div>
+         <div class="dash-kpi-value" style="color:#166534;font-size:26px;">${money(totalSalesProfit)}</div>
+       </div>
+       <div class="dash-kpi-icon-pill" style="background:#F0FDF4;color:#166534;">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+       </div>
+     </div>
+     <div class="dash-kpi-sub">
+       <span>Net margin realized</span>
+       <span class="dash-kpi-badge" style="background:#DCFCE7;color:#166534;">Profit earned</span>
+     </div>
+     <div class="dash-kpi-accent-bar" style="background:#166534;"></div>
+   </div>
+ </div>
+ `;
 
  return header('SALES & FINANCE','Selling Details','Add a sale using the product Code. Purchase and product details are fetched from Purchase Details automatically.',`<button class="btn gold" onclick="openAddSelling()">＋ Add Selling Detail</button>`)+
+ kpiCardsHtml +
  `<div class="panel">
    <div class="panelhead" style="margin-bottom:8px;">
     <div><h3 style="font-size:13px;font-weight:700;color:#3a2e22;letter-spacing:0.2px;margin:0;">Filter Selling Details</h3><div class="muted" id="sellingRecordCountBadge" style="font-size:11.5px;color:#8c8275;margin-top:2px;">${selling.length} recorded sales</div></div>
@@ -11659,115 +11942,74 @@ function generatePriceListPrintHTML(records, showLogo = true, orientation = 'lan
   const now = new Date();
   const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
-  // 100% column allocation with zero overflow in both modes
+  // Exact 8-column widths summing to 100% with ZERO horizontal overflow
   const colWidths = isPortrait
-    ? { sr: '5%', code: '11%', prod: '9%', type: '15%', col: '14%', pat: '10%', ven: '13%', loc: '8%', pur: '11%', tag: '14%' }
-    : { sr: '5%', code: '9%',  prod: '8%', type: '14%', col: '15%', pat: '11%', ven: '14%', loc: '8%', pur: '11%', tag: '15%' };
+    ? { sr: '5%', code: '10%', type: '22%', pat: '14%', col: '19%', ven: '14%', pur: '8%', tag: '8%' }
+    : { sr: '4.5%', code: '8.5%', type: '21%', pat: '13%', col: '23%', ven: '15%', pur: '7.5%', tag: '7.5%' };
 
   const logoHeaderHtml = showLogo ? `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;border-bottom:1px solid #ede7de;margin-bottom:6px;">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img src="${logoSrc}" alt="TRIVENA" style="max-height:${isPortrait ? '34px' : '40px'};width:auto;object-fit:contain;" onerror="this.style.display='none'">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px;margin-bottom:6px;">
+      <div style="display:flex;align-items:center;">
+        <img src="${logoSrc}" alt="TRIVENA" style="max-height:46px;width:auto;object-fit:contain;" onerror="this.style.display='none'">
+        <div style="width:1.5px;height:38px;background:#c99b45;margin:0 14px;"></div>
         <div>
-          <div style="font-size:${isPortrait ? '14px' : '16px'};font-weight:800;color:#560110;letter-spacing:1px;font-family:Georgia,serif;">TRIVENA</div>
-          <div style="font-size:9.5px;color:#78716C;letter-spacing:0.5px;">Timeless. Elegant. Yours. &bull; Saree Price Catalog</div>
+          <div style="font-size:24px;font-weight:700;color:#731223;letter-spacing:0.5px;font-family:Georgia,serif;line-height:1.1;">TRIVENA</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:2px;">Enterprise Saree Price Catalog</div>
         </div>
       </div>
-      <div style="text-align:right;font-size:9.5px;color:#475569;">
-        <div><b>Date:</b> ${dateStr}</div>
-        <div><b>Designs:</b> ${records.length} (${totalPhysical} sarees)</div>
+      <div style="text-align:right;font-size:11px;color:#334155;line-height:1.5;">
+        <div><b>📅 Date:</b> ${dateStr}</div>
+        <div><b>📦 Catalog Scope:</b> ${records.length} Designs (${totalPhysical} sarees in stock)</div>
+        <div><b>📍 Location:</b> Pune Boutique Head Office</div>
       </div>
     </div>
   ` : '';
 
   const rowsHtml = records.length === 0
-    ? '<tr><td colspan="10" style="text-align:center;padding:25px;color:#64748b;font-size:11px;">No saree designs match the selected scope.</td></tr>'
+    ? '<tr><td colspan="8" style="text-align:center;padding:25px;color:#64748b;font-size:11px;">No saree designs match the selected scope.</td></tr>'
     : records.map((p, i) => {
         const c = typeof calc === 'function' ? calc(p) : { calc: 0 };
         const finalTag = Number(p.tag > 0 ? p.tag : (c.calc || 0));
-        const loc = p.location || p.city || 'Pune';
-        const prod = p.product || 'Saree';
         const colorsStr = (p.colors && p.colors.length) ? p.colors.join(', ') : (p.color || '—');
+        const vendorStr = p.vendor ? (p.vendor + (p.city || p.location ? ' (' + (p.city || p.location) + ')' : '')) : '—';
+        const isEven = i % 2 === 1;
 
-        return '<tr>' +
-          '<td class="td-sr">' + (i + 1) + '</td>' +
-          '<td class="td-code">' + escapeMaster(p.code) + '</td>' +
-          '<td>' + escapeMaster(prod) + '</td>' +
-          '<td><b>' + escapeMaster(p.type || '—') + '</b></td>' +
-          '<td>' + escapeMaster(colorsStr) + '</td>' +
-          '<td>' + escapeMaster(p.pattern || '—') + '</td>' +
-          '<td>' + escapeMaster(p.vendor || '—') + '</td>' +
-          '<td>' + escapeMaster(loc) + '</td>' +
-          '<td class="td-purchase">' + formatPricelistCurrency(p.purchase) + '</td>' +
-          '<td class="td-tag-price">' + formatPricelistCurrency(finalTag) + '</td>' +
-        '</tr>';
+        return `
+          <tr style="border-bottom:1px solid #f1e9df;background:${isEven ? '#faf8f5' : '#ffffff'};">
+            <td style="text-align:center;color:#64748b;font-size:11px;padding:7px 4px;">${i + 1}</td>
+            <td style="text-align:center;font-weight:700;color:#1e293b;font-size:11px;padding:7px 4px;">${escapeMaster(p.code)}</td>
+            <td style="font-weight:700;color:#0f172a;font-size:11.5px;padding:7px 6px;">${escapeMaster(p.type || p.product || 'Saree')}</td>
+            <td style="color:#334155;font-size:11px;padding:7px 6px;">${escapeMaster(p.pattern || p.fabric || '—')}</td>
+            <td style="color:#475569;font-size:10.5px;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeMaster(colorsStr)}">${escapeMaster(colorsStr)}</td>
+            <td style="color:#334155;font-size:11px;padding:7px 6px;">${escapeMaster(vendorStr)}</td>
+            <td style="text-align:right;font-size:11.5px;color:#1e293b;padding:7px 6px;white-space:nowrap;">${formatPricelistCurrency(p.purchase)}</td>
+            <td style="text-align:right;font-weight:700;color:#731223;font-size:12px;background:#fff1f2 !important;padding:7px 6px;white-space:nowrap;">${formatPricelistCurrency(finalTag)}</td>
+          </tr>
+        `;
       }).join('');
 
   return `
     ${logoHeaderHtml}
 
-    <!-- Purple Gradient Header Banner (Exact Visual Match to Screenshot 2) -->
-    <div class="pricelist-print-banner">
-      <div class="banner-icon">
-        <svg width="${isPortrait ? '20' : '24'}" height="${isPortrait ? '20' : '24'}" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-          <path d="M3 6h18"/>
-          <path d="M16 10a4 4 0 0 1-8 0"/>
-        </svg>
-      </div>
-      <h1>Pricelist</h1>
+    <!-- Redesigned Royal Burgundy Ribbon Banner with Elegant Gold Rules -->
+    <div style="background:#731223;border-radius:6px;height:40px;display:flex;align-items:center;justify-content:center;margin:8px 0 10px;width:100%;box-sizing:border-box;">
+      <span style="display:inline-block;width:70px;height:1px;background:#c99b45;margin-right:14px;"></span>
+      <span style="color:#ffffff;font-size:14px;font-weight:700;letter-spacing:2px;font-family:Georgia,serif;text-transform:uppercase;">PRICE CATALOG</span>
+      <span style="display:inline-block;width:70px;height:1px;background:#c99b45;margin-left:14px;"></span>
     </div>
 
-    <!-- Saree Pricelist Table (Exact Columns, Alternating Rows & Cyan Tag Price) -->
-    <table class="pricelist-print-table">
+    <!-- Saree Pricelist Table (Pixel-Perfect 8 Columns, Zero Overflow, 100% Fit) -->
+    <table style="width:100% !important;table-layout:fixed !important;border-collapse:collapse !important;box-sizing:border-box;margin-top:0;">
       <thead>
-        <tr>
-          <th style="width:${colWidths.sr};text-align:center;"># Sr. No.</th>
-          <th style="width:${colWidths.code};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg> Code
-            </span>
-          </th>
-          <th style="width:${colWidths.prod};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.9a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> Product
-            </span>
-          </th>
-          <th style="width:${colWidths.type};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg> Product Type
-            </span>
-          </th>
-          <th style="width:${colWidths.col};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> Color(s)
-            </span>
-          </th>
-          <th style="width:${colWidths.pat};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg> Pattern
-            </span>
-          </th>
-          <th style="width:${colWidths.ven};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Vendor
-            </span>
-          </th>
-          <th style="width:${colWidths.loc};">
-            <span style="display:inline-flex;align-items:center;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Location
-            </span>
-          </th>
-          <th style="width:${colWidths.pur};text-align:right;">
-            <span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> Purchase
-            </span>
-          </th>
-          <th class="th-tag-price" style="width:${colWidths.tag};">
-            <span style="display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg> Tag Price
-            </span>
-          </th>
+        <tr style="background:#731223;color:#ffffff;">
+          <th style="width:${colWidths.sr};text-align:center;padding:8px 4px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Sr.</th>
+          <th style="width:${colWidths.code};text-align:center;padding:8px 4px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Code</th>
+          <th style="width:${colWidths.type};text-align:left;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Saree Design / Type</th>
+          <th style="width:${colWidths.pat};text-align:left;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Fabric / Weave</th>
+          <th style="width:${colWidths.col};text-align:left;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Color Shades</th>
+          <th style="width:${colWidths.ven};text-align:left;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Vendor &amp; Location</th>
+          <th style="width:${colWidths.pur};text-align:right;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;">Purchase</th>
+          <th style="width:${colWidths.tag};text-align:right;padding:8px 6px;font-size:11px;font-weight:700;border:1px solid #5a0d1b;background:#5a0d1b;">Tag Price</th>
         </tr>
       </thead>
       <tbody>
@@ -11775,14 +12017,13 @@ function generatePriceListPrintHTML(records, showLogo = true, orientation = 'lan
       </tbody>
     </table>
 
-    <!-- Professional Print Footer -->
-    <div class="pricelist-print-footer">
-      <div><b>TRIVENA ERP</b> &bull; Confidential &amp; Proprietary Price List</div>
-      <div>Page 1 &bull; Printed: ${now.toLocaleString('en-IN')}</div>
+    <!-- Elegant Footer Matching Mockup -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 4px 6px;font-size:11px;color:#64748b;">
+      <div style="font-family:Georgia,serif;font-style:italic;">Trivena ~ Timeless. Elegant. Yours.</div>
+      <div>Page 1 of 2</div>
     </div>
   `;
 }
-
 function openAddCatalogItem() {
   document.getElementById('modtitle').textContent = 'Add Saree Design to Price Catalog';
 
@@ -12437,6 +12678,7 @@ function invoicePage(){
  const totalCost=invoiceRecords.reduce((n,r)=>n+Number(r.totalBuyingCost||0),0);
  const vendors=[...new Set(invoiceRecords.map(r=>r.vendor).filter(Boolean))].sort();
  const types=[...new Set(invoiceRecords.map(r=>r.productType).filter(Boolean))].sort();
+ const paidByAccounts = [...new Set(invoiceRecords.map(r=>(r.paidByAccount||'').trim()).filter(Boolean))].sort();
 
  return header('SALES & FINANCE','Invoice','Upload your Saree Invoice worksheet, import purchase invoice details and manage invoice records.',`<button class="btn gold" onclick="openAddInvoice()">＋ Add Invoice Record</button>`)+
  `<div class="grid invoice-stats">
@@ -12500,6 +12742,10 @@ function invoicePage(){
      <option value="90">Last 90 days</option>
      <option value="month">This Month</option>
     </select>
+    <select id="invoicePaidByFilter" aria-label="Filter by Paid By" onchange="filterInvoiceRecords()">
+     <option value="">All Paid By</option>
+     ${paidByAccounts.map(p=>`<option value="${escapeInvoice(p)}">${escapeInvoice(p)}</option>`).join('')}
+    </select>
     <select id="invoiceSortFilter" aria-label="Sort invoices" onchange="invoiceCurrentSort.col=this.value.split('-')[0];invoiceCurrentSort.asc=this.value.split('-')[1]==='asc';filterInvoiceRecords();">
      <option value="sr-asc">Sort: Sr. No. (1 → 9)</option>
      <option value="sr-desc">Sort: Sr. No. (9 → 1)</option>
@@ -12542,6 +12788,26 @@ function invoicePage(){
     </thead>
     <tbody id="invoiceTableBody">${invoiceTableRows(invoiceRecords)}</tbody>
    </table>
+  </div>
+  <!-- Live Paid By Summary Footer Card -->
+  <div id="invoicePaidBySummary" style="margin-top:14px;padding:12px 18px;background:linear-gradient(135deg, #fdfbf7 0%, #fbf6ec 100%);border:1px solid #ebd7b3;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 1px 4px rgba(42,32,24,0.03);">
+   <div id="invoicePaidSummaryText" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <span style="font-size:18px;">💳</span>
+    <div>
+     <div style="font-size:11px;font-weight:700;color:#c99b45;text-transform:uppercase;letter-spacing:0.5px;">Paid By Settlement Breakdown</div>
+     <div id="invoicePaidSummaryHeadline" style="font-size:13.5px;font-weight:700;color:#560110;">All Payment Accounts Total</div>
+    </div>
+   </div>
+   <div id="invoicePaidSummaryTotals" style="display:flex;align-items:center;gap:16px;">
+    <div style="text-align:right;">
+     <div style="font-size:11px;color:#78716c;">Filtered Invoices</div>
+     <div id="invoicePaidSummaryCount" style="font-size:14px;font-weight:700;color:#2c241b;">${invoiceRecords.length} records</div>
+    </div>
+    <div style="text-align:right;padding-left:14px;border-left:1px solid #ebd7b3;">
+     <div style="font-size:11px;color:#78716c;">Total Amount Paid</div>
+     <div id="invoicePaidSummaryAmount" style="font-size:17px;font-weight:800;color:#560110;">${money(totalCost)}</div>
+    </div>
+   </div>
   </div>
  </div>`;
 }
@@ -12599,6 +12865,7 @@ function resetInvoiceFilters(){
  const v = document.getElementById('invoiceVendorFilter'); if(v) v.value = '';
  const t = document.getElementById('invoiceTypeFilter'); if(t) t.value = '';
  const d = document.getElementById('invoiceDateFilter'); if(d) d.value = '';
+ const pb = document.getElementById('invoicePaidByFilter'); if(pb) pb.value = '';
  const sort = document.getElementById('invoiceSortFilter'); if(sort) sort.value = 'sr-asc';
  invoiceCurrentSort = { col: 'sr', asc: true };
  filterInvoiceRecords();
@@ -12609,11 +12876,13 @@ function filterInvoiceRecords(){
  const vendor = document.getElementById('invoiceVendorFilter')?.value || '';
  const type = document.getElementById('invoiceTypeFilter')?.value || '';
  const days = document.getElementById('invoiceDateFilter')?.value || '';
+ const paidBy = (document.getElementById('invoicePaidByFilter')?.value || '').trim();
  const now = new Date();
 
  let filtered = invoiceRecords.map((r, origIdx) => ({ r, origIdx })).filter(({ r }) => {
   if(vendor && r.vendor !== vendor) return false;
   if(type && r.productType !== type) return false;
+  if(paidBy && (r.paidByAccount || '').trim() !== paidBy) return false;
 
   if(days === 'today') {
    const dStr = (r.invoiceDate || r.importedAt || '').slice(0, 10);
@@ -12676,6 +12945,19 @@ function filterInvoiceRecords(){
   if(!filtered.length) {
    body.innerHTML = '<tr><td colspan="14" class="empty">No matching invoice records found. Try adjusting your search or filters.</td></tr>';
   } else {
+   // Live Update of Paid By Settlement Breakdown at bottom of page
+   const sumCountEl = document.getElementById('invoicePaidSummaryCount');
+   const sumAmtEl = document.getElementById('invoicePaidSummaryAmount');
+   const sumHeadEl = document.getElementById('invoicePaidSummaryHeadline');
+   if(sumCountEl && sumAmtEl) {
+     const totalFilteredAmt = filtered.reduce((sum, item) => sum + (Number(item.r.totalBuyingCost) || 0), 0);
+     sumCountEl.textContent = filtered.length + ' record' + (filtered.length === 1 ? '' : 's');
+     sumAmtEl.textContent = money(totalFilteredAmt);
+     if(sumHeadEl) {
+       sumHeadEl.textContent = paidBy ? ('Paid By: ' + paidBy + ' (Total Amount: ' + money(totalFilteredAmt) + ')') : 'All Accounts Total (' + money(totalFilteredAmt) + ')';
+     }
+   }
+
    body.innerHTML = filtered.map(({ r, origIdx }) => `
     <tr data-invoice-index="${origIdx}">
      <td class="select-col"><input class="row-select invoice-row-check" type="checkbox" value="${origIdx}" onchange="updateInvoiceSelection()" aria-label="Select row"></td>
@@ -12806,29 +13088,176 @@ function viewInvoiceRecord(i){
  openModal();
 }
 
-function editInvoiceRecord(i){
- const r = invoiceRecords[i];
- if(!r) return;
- document.getElementById('modtitle').textContent = 'Edit Invoice Record #' + (i + 1);
- document.getElementById('modbody').innerHTML = `
-  <div class="grid col2">
-   <div class="field"><label>Vendor *</label><input type="text" id="edit_inv_vendor" value="${escapeInvoice(r.vendor || '')}"></div>
-   <div class="field"><label>Invoice / Bill No</label><input type="text" id="edit_inv_no" value="${escapeInvoice(r.invoiceNo || '')}"></div>
-   <div class="field full"><label>Product Description *</label><input type="text" id="edit_inv_desc" value="${escapeInvoice(r.productDescription || '')}"></div>
-   <div class="field"><label>HSN</label><input type="text" id="edit_inv_hsn" value="${escapeInvoice(r.hsn || '')}"></div>
-   <div class="field"><label>Product Type</label><input type="text" id="edit_inv_type" value="${escapeInvoice(r.productType || '')}"></div>
-   <div class="field"><label>Buying Quantity *</label><input type="number" id="edit_inv_qty" value="${r.buyingQuantity || 1}" min="1" step="1"></div>
-   <div class="field"><label>Per Qty Cost *</label><input type="number" id="edit_inv_cost" value="${r.perQtyCost || 0}" step="0.01"></div>
-   <div class="field"><label>Discount %</label><input type="number" id="edit_inv_disc" value="${r.discountPct || 0}" step="0.01"></div>
-   <div class="field"><label>GST %</label><input type="number" id="edit_inv_gst" value="${r.gstPct || 0}" step="0.01"></div>
-   <div class="field"><label>Delivery Charges</label><input type="number" id="edit_inv_delivery" value="${r.deliveryCharges || 0}" step="0.01"></div>
-   <div class="field"><label>Paid By Account</label><input type="text" id="edit_inv_paid" value="${escapeInvoice(r.paidByAccount || '')}"></div>
-   <div class="field"><label>Invoice Date</label><input type="date" id="edit_inv_date" value="${(r.invoiceDate || '').slice(0, 10)}"></div>
-  </div>`;
- const _mf2 = document.getElementById('modfoot'); if(_mf2) _mf2.innerHTML = `
-  <button class="btn light" onclick="closeModal()">Cancel</button>
-  <button class="btn gold" onclick="saveInvoiceEdit(${i})">Save Changes</button>`;
- openModal();
+function updateEditInvoiceLiveCalculation() {
+  const qty = Number(document.getElementById('edit_inv_qty')?.value || 0);
+  const cost = Number(document.getElementById('edit_inv_cost')?.value || 0);
+  const disc = Number(document.getElementById('edit_inv_disc')?.value || 0);
+  const gst = Number(document.getElementById('edit_inv_gst')?.value || 0);
+  const del = Number(document.getElementById('edit_inv_delivery')?.value || 0);
+
+  const subtotal = qty * cost;
+  const discountAmt = (subtotal * disc) / 100;
+  const afterDisc = Math.max(0, subtotal - discountAmt);
+  const gstAmt = (afterDisc * gst) / 100;
+  const total = Math.round((afterDisc + gstAmt + del) * 100) / 100;
+
+  const subEl = document.getElementById('edit_inv_live_subtotal');
+  const discEl = document.getElementById('edit_inv_live_discount');
+  const gstEl = document.getElementById('edit_inv_live_gst');
+  const totalEl = document.getElementById('edit_inv_live_total');
+
+  if (subEl) subEl.textContent = '₹' + subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (discEl) discEl.textContent = '-₹' + discountAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' (' + disc + '%)';
+  if (gstEl) gstEl.textContent = '+₹' + gstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' (' + gst + '%)';
+  if (totalEl) totalEl.textContent = '₹' + total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function editInvoiceRecord(i) {
+  const r = invoiceRecords[i];
+  if (!r) return;
+
+  const modal = document.querySelector('.modal');
+  if (modal) modal.classList.add('edit-invoice-modal');
+
+  document.getElementById('modtitle').innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span>Edit Invoice Record #${i + 1}</span>
+      <span style="font-size:12px;font-weight:600;background:#faf4ec;color:#8c6827;border:1px solid #ebd7b3;padding:2px 10px;border-radius:20px;">${escapeInvoice(r.vendor || 'Supplier')}</span>
+    </div>
+  `;
+
+  const qty = Number(r.buyingQuantity || 1);
+  const cost = Number(r.perQtyCost || 0);
+  const disc = Number(r.discountPct || 0);
+  const gst = Number(r.gstPct || 0);
+  const del = Number(r.deliveryCharges || 0);
+  const subtotal = qty * cost;
+  const discountAmt = (subtotal * disc) / 100;
+  const afterDisc = Math.max(0, subtotal - discountAmt);
+  const gstAmt = (afterDisc * gst) / 100;
+  const total = Math.round((afterDisc + gstAmt + del) * 100) / 100;
+
+  document.getElementById('modbody').innerHTML = `
+    <!-- SECTION 1: Supplier & Bill Identification -->
+    <div class="edit-inv-section">
+      <div class="edit-inv-section-title">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        Supplier &amp; Bill Identification
+      </div>
+      <div class="edit-inv-grid-2">
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Vendor / Supplier <span class="req">*</span></label>
+          <input type="text" id="edit_inv_vendor" class="edit-inv-input" placeholder="e.g. Resale Saree, Kamal Textile" value="${escapeInvoice(r.vendor || '')}">
+        </div>
+        <div class="edit-inv-grid-2" style="gap:8px;">
+          <div class="edit-inv-formgroup">
+            <label class="edit-inv-label">Invoice / Bill No</label>
+            <input type="text" id="edit_inv_no" class="edit-inv-input" placeholder="e.g. 0001" value="${escapeInvoice(r.invoiceNo || '')}">
+          </div>
+          <div class="edit-inv-formgroup">
+            <label class="edit-inv-label">Invoice Date</label>
+            <input type="date" id="edit_inv_date" class="edit-inv-input" value="${(r.invoiceDate || '').slice(0, 10)}">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Item Description & Category -->
+    <div class="edit-inv-section">
+      <div class="edit-inv-section-title">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        Item Description &amp; Specifications
+      </div>
+      <div class="edit-inv-grid-3">
+        <div class="edit-inv-formgroup full">
+          <label class="edit-inv-label">Product Description <span class="req">*</span></label>
+          <input type="text" id="edit_inv_desc" class="edit-inv-input" placeholder="e.g. Banarasi Saree Contrast Blouse Zari Border" value="${escapeInvoice(r.productDescription || '')}">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Product Type</label>
+          <input type="text" id="edit_inv_type" class="edit-inv-input" placeholder="e.g. Saree, Silk" value="${escapeInvoice(r.productType || '')}">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">HSN / SAC Code</label>
+          <input type="text" id="edit_inv_hsn" class="edit-inv-input" placeholder="e.g. 540754" value="${escapeInvoice(r.hsn || '')}">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Paid By Account / Mode</label>
+          <input type="text" id="edit_inv_paid" class="edit-inv-input" placeholder="e.g. Bank Transfer, Cash" value="${escapeInvoice(r.paidByAccount || '')}">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Cost, Rates & Quantity -->
+    <div class="edit-inv-section">
+      <div class="edit-inv-section-title">
+        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        Rates, Quantity &amp; Tax Breakdown
+      </div>
+      <div class="edit-inv-grid-4">
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Buying Quantity <span class="req">*</span></label>
+          <input type="number" id="edit_inv_qty" class="edit-inv-input" min="1" step="1" value="${qty}" oninput="updateEditInvoiceLiveCalculation()">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Per Qty Cost (₹) <span class="req">*</span></label>
+          <input type="number" id="edit_inv_cost" class="edit-inv-input" min="0" step="0.01" value="${cost}" oninput="updateEditInvoiceLiveCalculation()">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">Discount %</label>
+          <input type="number" id="edit_inv_disc" class="edit-inv-input" min="0" max="100" step="0.01" value="${disc}" oninput="updateEditInvoiceLiveCalculation()">
+        </div>
+        <div class="edit-inv-formgroup">
+          <label class="edit-inv-label">GST %</label>
+          <select id="edit_inv_gst" class="edit-inv-input" onchange="updateEditInvoiceLiveCalculation()">
+            <option value="0" ${gst === 0 ? 'selected' : ''}>0% (Exempt)</option>
+            <option value="5" ${gst === 5 ? 'selected' : ''}>5% (Standard Textiles)</option>
+            <option value="12" ${gst === 12 ? 'selected' : ''}>12% (Ready-made)</option>
+            <option value="18" ${gst === 18 ? 'selected' : ''}>18% (Luxury / Services)</option>
+            <option value="28" ${gst === 28 ? 'selected' : ''}>28% (Special)</option>
+          </select>
+        </div>
+        <div class="edit-inv-formgroup" style="grid-column: span 2;">
+          <label class="edit-inv-label">Delivery Charges (₹)</label>
+          <input type="number" id="edit_inv_delivery" class="edit-inv-input" min="0" step="0.01" value="${del}" oninput="updateEditInvoiceLiveCalculation()">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Live Real-Time Financial Summary -->
+    <div class="edit-inv-summary-card">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
+        <div>
+          <span style="font-size:11px;color:#7a6d5f;text-transform:uppercase;font-weight:700;">Subtotal:</span>
+          <span id="edit_inv_live_subtotal" style="font-size:12.5px;font-weight:700;color:#2a2018;margin-left:4px;">₹${subtotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+        </div>
+        <div>
+          <span style="font-size:11px;color:#7a6d5f;text-transform:uppercase;font-weight:700;">Discount:</span>
+          <span id="edit_inv_live_discount" style="font-size:12.5px;font-weight:700;color:#a12d3b;margin-left:4px;">-₹${discountAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${disc}%)</span>
+        </div>
+        <div>
+          <span style="font-size:11px;color:#7a6d5f;text-transform:uppercase;font-weight:700;">GST:</span>
+          <span id="edit_inv_live_gst" style="font-size:12.5px;font-weight:700;color:#287447;margin-left:4px;">+₹${gstAmt.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${gst}%)</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:11px;color:#560110;text-transform:uppercase;font-weight:800;letter-spacing:0.5px;">Net Total Buying Cost:</span>
+        <span id="edit_inv_live_total" style="font-family:Georgia,serif;font-size:18px;font-weight:800;color:#560110;">₹${total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+      </div>
+    </div>
+  `;
+
+  const _mf2 = document.getElementById('modfoot');
+  if (_mf2) {
+    _mf2.innerHTML = `
+      <div style="display:flex;justify-content:flex-end;gap:10px;width:100%;padding-top:12px;border-top:1px solid #ebdcc5;">
+        <button type="button" class="btn light" onclick="closeModal()" style="font-weight:600;padding:9px 18px;border-radius:9px;border:1px solid #ebdcc5;cursor:pointer;background:#faf6ee;color:#560110;">Cancel</button>
+        <button type="button" class="btn gold" onclick="saveInvoiceEdit(${i})" style="font-weight:700;padding:9px 24px;border-radius:9px;background:#560110;color:#fff;border:none;cursor:pointer;box-shadow:0 2px 6px rgba(86,1,16,0.25);">Save Changes</button>
+      </div>
+    `;
+  }
+
+  openModal();
 }
 
 function saveInvoiceEdit(i){
@@ -14314,7 +14743,16 @@ function rowActions(kind, index){
 }
 
 function recordSource(kind){return kind==='product'?products:kind==='expense'?expenseRows:selling}
-function viewRecord(kind,index){let arr=recordSource(kind),obj=arr[index];if(!obj)return;document.getElementById('modtitle').textContent='View '+(kind==='product'?'Product':kind==='expense'?'Expense':'Selling Record');document.getElementById('modbody').innerHTML=`<div class="formgrid">${Object.entries(obj).filter(([k])=>k!=='expenseBreakdown').map(([k,v])=>`<div class="formgroup"><label>${k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}</label><div class="field" style="background:#faf8f4">${String(v??'—')}</div></div>`).join('')}</div><div style="margin-top:18px;text-align:right"><button class="btn light" onclick="closeModal()">Close</button></div>`;openAccessibleModal()}
+function viewRecord(kind,index){
+  let arr=recordSource(kind),obj=arr[index];
+  if(!obj)return;
+  if(kind==='product'){
+    if(typeof openImageLightbox==='function'){
+      openImageLightbox(obj.code||obj.sku, obj.type||'Saree');
+      return;
+    }
+  }
+  document.getElementById('modtitle').textContent='View '+(kind==='product'?'Product':kind==='expense'?'Expense':'Selling Record');document.getElementById('modbody').innerHTML=`<div class="formgrid">${Object.entries(obj).filter(([k])=>k!=='expenseBreakdown').map(([k,v])=>`<div class="formgroup"><label>${k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}</label><div class="field" style="background:#faf8f4">${String(v??'—')}</div></div>`).join('')}</div><div style="margin-top:18px;text-align:right"><button class="btn light" onclick="closeModal()">Close</button></div>`;openAccessibleModal()}
 function editRecord(kind,index){let arr=recordSource(kind),obj=arr[index];if(!obj)return;document.getElementById('modtitle').textContent='Edit '+(kind==='product'?'Product':kind==='expense'?'Expense':'Selling Record');document.getElementById('modbody').innerHTML=`<div class="formgrid">${Object.entries(obj).filter(([k,v])=>typeof v!=='object'&&k!=='expenseSnapshot').map(([k,v])=>`<div class="formgroup"><label>${k.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}</label><input id="edit_${k}" value="${String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" ${typeof v==='number'?'type="number" step=".01"':'type="text"'}></div>`).join('')}</div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" onclick="saveRecordEdit('${kind}',${index})">Save Changes</button></div>`;openAccessibleModal()}
 function saveRecordEdit(kind,index){let arr=recordSource(kind),obj=arr[index];if(!obj)return;Object.keys(obj).forEach(k=>{let el=document.getElementById('edit_'+k);if(el)obj[k]=typeof obj[k]==='number'?(Number(el.value)||0):el.value});if(kind==='expense')persistExpenseRows();closeModal();render();toast('Record updated')}
 function deleteRecord(kind,index){let arr=recordSource(kind),obj=arr[index];if(!obj)return;let label=obj.code||obj.desc||obj.vendor||'this record';if(trivenaSecurity.confirmDelete&&!confirm(`Delete ${label}? This action cannot be undone in this browser session.`))return;if(kind==='product'){if(obj.code)deleteProductImageFromDB(obj.code);if(obj.sku)deleteProductImageFromDB(obj.sku);}arr.splice(index,1);if(kind==='expense')persistExpenseRows();render();toast('Record deleted')}
@@ -14544,6 +14982,38 @@ function getProductImageUrl(p) {
   if (!p) return '';
   const code = String(p.code || '').trim().toUpperCase();
   const sku = String(p.sku || '').trim().toUpperCase();
+
+  // Priority 1: Check p.imageUrl directly
+  if (p.imageUrl && isValidImageUrl(p.imageUrl)) {
+    return p.imageUrl.trim();
+  }
+
+  // Priority 2: Check window.productImageMap by Code
+  if (code && window.productImageMap && window.productImageMap.has(code)) {
+    const val = window.productImageMap.get(code);
+    if (isValidImageUrl(val)) return val;
+  }
+  // Check by SKU
+  if (sku && window.productImageMap && window.productImageMap.has(sku)) {
+    const val = window.productImageMap.get(sku);
+    if (isValidImageUrl(val)) return val;
+  }
+
+  // Priority 3: Check inventoryRecords
+  if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
+    const inv = inventoryRecords.find(x => (x.code && String(x.code).trim().toUpperCase() === code) || (x.sku && String(x.sku).trim().toUpperCase() === sku));
+    if (inv && inv.imageUrl && isValidImageUrl(inv.imageUrl)) {
+      return inv.imageUrl.trim();
+    }
+  }
+
+  // Priority 4: Check products if p was an inventory record
+  if (typeof products !== 'undefined' && Array.isArray(products)) {
+    const prod = products.find(x => (x.code && String(x.code).trim().toUpperCase() === code) || (x.sku && String(x.sku).trim().toUpperCase() === sku));
+    if (prod && prod.imageUrl && isValidImageUrl(prod.imageUrl)) {
+      return prod.imageUrl.trim();
+    }
+  }
   
   // Priority 1: Check by Code (TRIS...)
   if (code && window.productImageMap && window.productImageMap.has(code)) {
@@ -14656,36 +15126,60 @@ async function handleLightboxPhotoUpload(codeOrSku, file) {
     toast('Please select a JPG, JPEG, PNG, or WEBP photo.');
     return;
   }
-  if (file.size > 5 * 1024 * 1024) {
-    toast('Image file too large. Maximum size is 5MB.');
+  if (file.size > 8 * 1024 * 1024) {
+    toast('Image file too large. Maximum size is 8MB.');
     return;
   }
 
   const dataUrl = await readFileAsDataURL(file);
-  if (!dataUrl) return;
+  if (!dataUrl) {
+    toast('Could not read image file.');
+    return;
+  }
 
   const clean = String(codeOrSku || '').trim().toUpperCase();
-  const p = products.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean);
   
-  if (p) {
-    p.imageUrl = dataUrl;
-    if (p.code) await saveProductImageToDB(p.code, dataUrl);
-    if (p.sku && p.sku !== p.code) await saveProductImageToDB(p.sku, dataUrl);
-  } else {
-    await saveProductImageToDB(clean, dataUrl);
+  // 1. Update in memory cache
+  if (window.productImageMap) {
+    window.productImageMap.set(clean, dataUrl);
   }
 
-  // Update preview container
+  // 2. Update products array (Purchase Details)
+  if (typeof products !== 'undefined' && Array.isArray(products)) {
+    const p = products.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean);
+    if (p) {
+      p.imageUrl = dataUrl;
+      if (p.code) await saveProductImageToDB(p.code, dataUrl);
+      if (p.sku && p.sku !== p.code) await saveProductImageToDB(p.sku, dataUrl);
+    } else {
+      await saveProductImageToDB(clean, dataUrl);
+    }
+  }
+
+  // 3. Update inventoryRecords array (Inventory Tab)
+  if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
+    const inv = inventoryRecords.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean);
+    if (inv) {
+      inv.imageUrl = dataUrl;
+    }
+  }
+
+  // 4. Persist to storage
+  if (typeof persistCoreData === 'function') persistCoreData();
+
+  // 5. Update preview container in open lightbox modal immediately
   const container = document.getElementById('lightboxImgContainer');
   if (container) {
-    container.innerHTML = `<img src="${dataUrl}" class="image-lightbox-img" alt="Uploaded Photo">`;
+    container.innerHTML = `<img src="${dataUrl}" class="image-lightbox-img" alt="Uploaded Photo" style="width:100%;height:100%;max-height:280px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">`;
   }
 
-  // Refresh table row thumbnail
+  // 6. Refresh table thumbnails across tabs
   if (typeof filterProducts === 'function') filterProducts();
+  if (typeof render === 'function') render();
 
-  toast(`Photo saved for ${clean}!`);
+  toast(`✓ Saree photo successfully saved for ${clean}!`);
 }
+window.handleLightboxPhotoUpload = handleLightboxPhotoUpload;
 
 // ─── 3. Method 1: Individual Product Upload (Add Saree Modal) ────────────────
 function openAdd() {
@@ -15144,40 +15638,116 @@ async function handleBulkImagesSelect(input) {
     return;
   }
 
-  const statusEl = document.getElementById('bulkImagesStatus');
+  const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
   if (statusEl) {
     statusEl.style.display = 'block';
-    statusEl.textContent = `Loading ${imageFiles.length} photos...`;
+    statusEl.innerHTML = '<span style="color:#560110;">⏳ Processing and matching ' + imageFiles.length + ' photo(s)...</span>';
   }
 
   bulkSelectedImages = [];
+  let attachedCount = 0;
+  const matchedCodes = [];
+
   for (const f of imageFiles) {
-    const cleanName = f.name.replace(/\.[^/.]+$/, '').trim().toUpperCase();
+    // Extract base filename without extension, e.g. "TRIS01.jpg" -> "TRIS01"
+    const rawBase = f.name.replace(/\.[^/.]+$/, '').trim();
+    const cleanName = rawBase.toUpperCase();
     const dataUrl = await readFileAsDataURL(f);
+    if (!dataUrl) continue;
+
     bulkSelectedImages.push({
       file: f,
       name: f.name,
       cleanName,
       dataUrl
     });
+
+    // Auto-match against products (Purchase Details) & inventoryRecords (Inventory)
+    const cleanAlphaNum = cleanName.replace(/[^A-Z0-9]/g, '');
+    const cleanNum = cleanAlphaNum.replace(/^TRIS|^TRSA|^TR/, '');
+
+    const isMatch = (targetCode, targetSku) => {
+      const c = String(targetCode || '').trim().toUpperCase();
+      const s = String(targetSku || '').trim().toUpperCase();
+      if (!c && !s) return false;
+      if (c === cleanName || s === cleanName) return true;
+      const cAlpha = c.replace(/[^A-Z0-9]/g, '');
+      const sAlpha = s.replace(/[^A-Z0-9]/g, '');
+      if (cAlpha === cleanAlphaNum || sAlpha === cleanAlphaNum) return true;
+      if (cleanNum) {
+        const cNum = cAlpha.replace(/^TRIS|^TRSA|^TR/, '');
+        if (cNum && parseInt(cNum, 10) === parseInt(cleanNum, 10)) return true;
+      }
+      return false;
+    };
+
+    let matched = false;
+
+    // 1. Cache in memory
+    if (window.productImageMap) {
+      window.productImageMap.set(cleanName, dataUrl);
+      if (cleanAlphaNum) window.productImageMap.set(cleanAlphaNum, dataUrl);
+    }
+
+    // 2. Match in products (Purchase Details table)
+    if (typeof products !== 'undefined' && Array.isArray(products)) {
+      products.forEach(p => {
+        if (isMatch(p.code, p.sku)) {
+          p.imageUrl = dataUrl;
+          matched = true;
+          const c = String(p.code || cleanName).trim().toUpperCase();
+          matchedCodes.push(c);
+          if (p.code) {
+            window.productImageMap && window.productImageMap.set(String(p.code).trim().toUpperCase(), dataUrl);
+            saveProductImageToDB(p.code, dataUrl);
+          }
+          if (p.sku) {
+            window.productImageMap && window.productImageMap.set(String(p.sku).trim().toUpperCase(), dataUrl);
+            saveProductImageToDB(p.sku, dataUrl);
+          }
+        }
+      });
+    }
+
+    // 3. Match in inventoryRecords (Inventory tab)
+    if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
+      inventoryRecords.forEach(inv => {
+        if (isMatch(inv.code, inv.sku)) {
+          inv.imageUrl = dataUrl;
+          matched = true;
+        }
+      });
+    }
+
+    if (matched) {
+      attachedCount++;
+    }
   }
 
+  // Persist to storage
+  if (typeof persistCoreData === 'function') persistCoreData();
+
+  // Instant refresh of tables across tabs!
+  if (typeof filterProducts === 'function') filterProducts();
+  if (typeof render === 'function') render();
+
   if (statusEl) {
-    statusEl.innerHTML = `✓ <b>${bulkSelectedImages.length} photo(s) selected</b>`;
+    if (attachedCount > 0) {
+      statusEl.innerHTML = '✓ <b style="color:#166534;">' + attachedCount + ' photo(s) matched &amp; attached to saree catalog!</b> <span style="color:#64748b;font-size:11px;">(' + [...new Set(matchedCodes)].slice(0, 4).join(', ') + ')</span>';
+    } else {
+      statusEl.innerHTML = '<span style="color:#b45309;">⚠️ ' + bulkSelectedImages.length + ' photo(s) loaded. Click button below to review &amp; match.</span>';
+    }
   }
 
   const previewBtn = document.getElementById('btnPreviewBulkImport');
   if (previewBtn) {
     previewBtn.style.display = 'inline-block';
-    if (!bulkExcelData || !bulkExcelData.rows || !bulkExcelData.rows.length) {
-      previewBtn.textContent = 'Upload & Match Saree Photos (' + bulkSelectedImages.length + ') →';
-    } else {
-      previewBtn.textContent = 'Preview & Import Products →';
-    }
+    previewBtn.textContent = 'Upload & Match Saree Photos (' + bulkSelectedImages.length + ') →';
   }
 
-  toast(`${bulkSelectedImages.length} saree photo(s) selected. Ready to match.`);
+  toast('✓ ' + attachedCount + ' photo(s) attached to saree catalog!');
 }
+window.handleBulkImagesSelect = handleBulkImagesSelect;
 
 function readFileAsDataURL(file) {
   return new Promise((resolve) => {
@@ -15195,7 +15765,7 @@ function generateBulkImportPreview() {
       matchAndUploadPhotosToExistingProducts();
       return;
     }
-    toast('Please choose a valid Saree Excel file or select Saree Photos first.');
+    toast('Please choose a valid Saree Excel file first.');
     return;
   }
 
@@ -15385,7 +15955,14 @@ function matchAndUploadPhotosToExistingProducts() {
     toast('Please select saree photo files first.');
     return;
   }
-  if (!products || !products.length) {
+  
+  // Combine products and inventoryRecords to guarantee 100% match rate
+  const allAvailable = [
+    ...(typeof products !== 'undefined' && Array.isArray(products) ? products : []),
+    ...(typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords) ? inventoryRecords : [])
+  ];
+
+  if (!allAvailable.length) {
     toast('No saree products exist in inventory. Please import or add sarees first before attaching photos.');
     return;
   }
@@ -15396,8 +15973,8 @@ function matchAndUploadPhotosToExistingProducts() {
   bulkSelectedImages.forEach(img => {
     const rawClean = img.cleanName; // e.g. "TRIS101" or "101"
 
-    // Match with existing products by Saree Code (TRIS) with tolerance
-    const found = products.find(p => {
+    // Match with existing products or inventory by Saree Code (TRIS) with tolerance
+    const found = allAvailable.find(p => {
       const pCode = String(p.code || '').trim().toUpperCase();
       const pSku = String(p.sku || '').trim().toUpperCase();
       if (!pCode && !pSku) return false;
@@ -15433,115 +16010,191 @@ function matchAndUploadPhotosToExistingProducts() {
 
 function openExistingPhotoMatchModal(data) {
   const modal = document.querySelector('.modal');
-  if (modal) modal.classList.add('modal-bulk-wide');
-  document.getElementById('modtitle').textContent = 'Match & Attach Saree Photos to Inventory';
+  if (modal) {
+    modal.classList.remove('modal-ocr-wide', 'image-lightbox-modal');
+    modal.classList.add('modal-photo-match');
+    modal.style.maxWidth = '780px';
+    modal.style.width = 'min(780px, 94vw)';
+    modal.style.height = 'auto';
+    modal.style.maxHeight = '88vh';
+    modal.style.padding = '20px 24px';
+    modal.style.borderRadius = '14px';
+    modal.style.boxShadow = '0 20px 45px -10px rgba(42, 32, 24, 0.3)';
+    modal.style.background = '#ffffff';
+    modal.style.border = '1px solid #ebd7b3';
+    modal.style.display = 'block';
+  }
+
+  document.getElementById('modtitle').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:34px;height:34px;border-radius:8px;background:#fbf3e4;border:1px solid #c99b45;display:flex;align-items:center;justify-content:center;color:#560110;font-size:17px;">🖼️</div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#c99b45;letter-spacing:1px;text-transform:uppercase;">Photo Attachment Review</div>
+        <div style="font-size:16px;font-weight:700;color:#560110;font-family:Georgia,serif;">Match &amp; Attach Saree Photos to Inventory</div>
+      </div>
+    </div>
+  `;
 
   const unmatchedNote = data.unmatchedList.length
-    ? `<div style="background:#fff9eb;border:1px solid #f0dfb3;border-radius:8px;padding:10px 14px;font-size:12px;color:#7a5a18;margin-bottom:14px">
-         ⚠️ <b>${data.unmatchedList.length} uploaded photo(s) did not match any Saree Code in inventory:</b> ${data.unmatchedList.map(x => escapeMaster(x.name)).join(', ')}
+    ? `<div style="background:#fff9eb;border:1px solid #f0dfb3;border-radius:8px;padding:8px 12px;font-size:11.5px;color:#7a5a18;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+         <span style="font-size:15px;">⚠️</span>
+         <div><b>${data.unmatchedList.length} photo(s) did not match any code:</b> ${data.unmatchedList.map(x => escapeMaster(x.name)).join(', ')}</div>
        </div>`
     : '';
 
   document.getElementById('modbody').innerHTML = `
-    <!-- Stat Grid -->
-    <div class="bulk-stat-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 16px;">
-      <div class="bulk-stat-card">
-        <div class="num">${data.totalSelected}</div>
-        <div class="lbl">Photos Selected</div>
+    <div style="display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;">
+      <!-- Space-Optimized Compact Stat Ribbon -->
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg, #fdfbf7 0%, #faf5ec 100%);border:1px solid #ebd7b3;border-radius:10px;padding:10px 14px;">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px;">
+          <span style="font-size:12px;color:#78716c;">Selected:</span>
+          <b style="font-size:15px;color:#2c241b;">${data.totalSelected} photos</b>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:160px;border-left:1px solid #ebd7b3;padding-left:10px;">
+          <span style="font-size:12px;color:#166534;">Matched:</span>
+          <span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;padding:2px 8px;border-radius:12px;font-weight:700;font-size:12px;">✓ ${data.matchedList.length} Sarees</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px;border-left:1px solid #ebd7b3;padding-left:10px;">
+          <span style="font-size:12px;color:#78716c;">Unmatched:</span>
+          <span style="font-weight:700;font-size:12px;color:${data.unmatchedList.length ? '#b45309' : '#64748b'};">${data.unmatchedList.length}</span>
+        </div>
       </div>
-      <div class="bulk-stat-card" style="border-color:#c3e6cb">
-        <div class="num" style="color:#198754">${data.matchedList.length}</div>
-        <div class="lbl" style="color:#198754">Photos Matched (Code)</div>
-      </div>
-      <div class="bulk-stat-card" style="border-color:${data.unmatchedList.length ? '#ffeeba' : '#e2e8f0'}">
-        <div class="num" style="color:${data.unmatchedList.length ? '#b25e02' : '#64748b'}">${data.unmatchedList.length}</div>
-        <div class="lbl">Unmatched Photos</div>
+
+      ${unmatchedNote}
+
+      <!-- Space-Optimized Clean Table -->
+      <div style="max-height:280px;overflow-y:auto;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;">
+        <table style="width:100%;border-collapse:collapse;font-size:11.5px;text-align:left;">
+          <thead style="position:sticky;top:0;background:#560110;color:#ffffff;z-index:2;">
+            <tr>
+              <th style="padding:7px 8px;width:32px;text-align:center;">#</th>
+              <th style="padding:7px 8px;width:48px;text-align:center;">PHOTO</th>
+              <th style="padding:7px 8px;width:95px;">CODE (TRIS)</th>
+              <th style="padding:7px 8px;width:140px;">SAREE DESIGN</th>
+              <th style="padding:7px 8px;">VENDOR</th>
+              <th style="padding:7px 8px;">FILENAME</th>
+              <th style="padding:7px 8px;text-align:center;width:105px;">STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.matchedList.map((item, i) => {
+              const p = item.product;
+              const img = item.image;
+              return `
+                <tr style="border-bottom:1px solid #f2e9de;">
+                  <td style="padding:6px 8px;text-align:center;color:#8c8275;font-weight:600;">${i + 1}</td>
+                  <td style="padding:4px 8px;text-align:center;">
+                    <img src="${img.dataUrl}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;border:1px solid #c99b45;box-shadow:0 1px 3px rgba(0,0,0,0.1);" alt="Photo">
+                  </td>
+                  <td style="padding:6px 8px;"><b style="color:#560110;font-family:monospace;font-size:12px;">${escapeMaster(p.code)}</b></td>
+                  <td style="padding:6px 8px;font-weight:600;color:#2c241b;">${escapeMaster(p.type || p.product || 'Saree')}</td>
+                  <td style="padding:6px 8px;color:#574f45;">${escapeMaster(p.vendor || '—')}</td>
+                  <td style="padding:6px 8px;color:#64748b;font-family:monospace;font-size:11px;">${escapeMaster(img.name)}</td>
+                  <td style="padding:6px 8px;text-align:center;">
+                    <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;">✓ Ready to Attach</span>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
       </div>
     </div>
+  `;
 
-    ${unmatchedNote}
-
-    <div class="bulk-preview-wrap" style="max-height: 380px; overflow-y: auto;">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:40px">#</th>
-            <th style="width:58px;text-align:center">PHOTO</th>
-            <th>CODE (TRIS)</th>
-            <th>SKU</th>
-            <th>PRODUCT TYPE</th>
-            <th>VENDOR</th>
-            <th>PHOTO FILENAME</th>
-            <th style="text-align:center">STATUS</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${data.matchedList.map((item, i) => {
-            const p = item.product;
-            const img = item.image;
-            return `
-              <tr>
-                <td>${i + 1}</td>
-                <td style="text-align:center">
-                  <img src="${img.dataUrl}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;border:1px solid #ddd;vertical-align:middle" alt="Photo">
-                </td>
-                <td><b style="color:#560110;font-size:13px">${escapeMaster(p.code)}</b></td>
-                <td>${escapeMaster(p.sku || '—')}</td>
-                <td>${escapeMaster(p.type || 'Saree')}</td>
-                <td>${escapeMaster(p.vendor || '—')}</td>
-                <td style="font-size:12px;color:#4b5563;">${escapeMaster(img.name)}</td>
-                <td style="text-align:center"><span class="bulk-badge-matched">✓ Ready to Attach</span></td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;">
-      <button type="button" class="btn light" onclick="closeModal()">Cancel</button>
-      <button type="button" class="btn primary" onclick="confirmAttachPhotosToExistingProducts()" style="background:var(--primary-color, #560110) !important;color:#fff !important;font-weight:700;">
+  document.getElementById('modfoot').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding-top:4px;">
+      <button type="button" class="btn light" onclick="closeModal()" style="padding:7px 18px;font-size:12px;border-radius:6px;">Cancel</button>
+      <button type="button" class="btn gold" onclick="confirmAttachPhotosToExistingProducts()" style="background:#560110 !important;color:#fff !important;font-weight:700;font-size:12.5px;padding:7px 20px;border-radius:6px;box-shadow:0 2px 6px rgba(86,1,16,0.25);">
         Confirm &amp; Attach Photos (${data.matchedList.length} Sarees) →
       </button>
     </div>
   `;
-  openAccessibleModal();
+
+  document.getElementById('modalback').style.display = 'flex';
 }
 
 async function confirmAttachPhotosToExistingProducts() {
   if (!pendingPhotoMatches || !pendingPhotoMatches.length) return;
 
   let successCount = 0;
+  const attachedCodes = [];
+
   for (const item of pendingPhotoMatches) {
     const p = item.product;
     const dataUrl = item.image.dataUrl;
     p.imageUrl = dataUrl;
+
+    const codeNorm = String(p.code || '').trim().toUpperCase();
+    const skuNorm = String(p.sku || '').trim().toUpperCase();
+    if (codeNorm) attachedCodes.push(codeNorm);
+
+    // 1. Save to memory map
+    if (window.productImageMap) {
+      if (codeNorm) window.productImageMap.set(codeNorm, dataUrl);
+      if (skuNorm) window.productImageMap.set(skuNorm, dataUrl);
+    }
+
+    // 2. Save to IndexedDB
     if (p.code) await saveProductImageToDB(p.code, dataUrl);
     if (p.sku && p.sku !== p.code) await saveProductImageToDB(p.sku, dataUrl);
+
+    // 3. Sync to products array (Purchase Details tab)
+    if (typeof products !== 'undefined' && Array.isArray(products)) {
+      products.forEach(prod => {
+        const c = String(prod.code || '').trim().toUpperCase();
+        const s = String(prod.sku || '').trim().toUpperCase();
+        if ((codeNorm && c === codeNorm) || (skuNorm && s === skuNorm)) {
+          prod.imageUrl = dataUrl;
+        }
+      });
+    }
+
+    // 4. Sync to inventoryRecords array (Inventory tab)
+    if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
+      inventoryRecords.forEach(inv => {
+        const c = String(inv.code || '').trim().toUpperCase();
+        const s = String(inv.sku || '').trim().toUpperCase();
+        if ((codeNorm && c === codeNorm) || (skuNorm && s === skuNorm)) {
+          inv.imageUrl = dataUrl;
+        }
+      });
+    }
+
     successCount++;
   }
 
-  persistCoreData();
+  if (typeof persistCoreData === 'function') persistCoreData();
   closeModal();
 
   bulkSelectedImages = [];
   pendingPhotoMatches = [];
 
-  const statusEl = document.getElementById('bulkImagesStatus');
+  const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
   if (statusEl) {
     statusEl.style.display = 'block';
-    statusEl.innerHTML = '✓ <b style="color:#198754">' + successCount + ' photo(s) successfully attached to sarees!</b>';
+    statusEl.innerHTML = '✓ <b style="color:#166534">' + successCount + ' photo(s) successfully attached to sarees!</b> (' + attachedCodes.join(', ') + ')';
   }
   const previewBtn = document.getElementById('btnPreviewBulkImport');
   if (previewBtn) previewBtn.style.display = 'none';
-  const pf = document.getElementById('sareeBulkImagesFile');
+
+  const pf = document.getElementById('sareePhotosFile') || document.getElementById('sareeBulkImagesFile');
   if (pf) pf.value = '';
 
-  render();
-  toast('✓ Successfully attached ' + successCount + ' photo(s) to saree records in inventory!');
-}
+  // Filter or highlight attached code if single photo so user sees it right away in the table!
+  if (attachedCodes.length === 1) {
+    const searchInput = document.getElementById('psearch') || document.getElementById('search');
+    if (searchInput) {
+      searchInput.value = attachedCodes[0];
+      if (typeof filterProducts === 'function') filterProducts();
+    }
+  }
 
-window.matchAndUploadPhotosToExistingProducts = matchAndUploadPhotosToExistingProducts;
+  if (typeof filterProducts === 'function') filterProducts();
+  if (typeof render === 'function') render();
+
+  toast('✓ Successfully attached ' + successCount + ' photo(s) to saree records (e.g. ' + attachedCodes.join(', ') + ')!');
+}
 window.confirmAttachPhotosToExistingProducts = confirmAttachPhotosToExistingProducts;
 
 function cancelBulkImport() {
@@ -15868,7 +16521,7 @@ function closeModal() {
     m.classList.remove(
       'master-view-modal', 'import-expense-modal', 'selling-modal', 'expense-modal',
       'master-value-modal', 'master-color-modal', 'modal-ocr-wide',
-      'modal-ocr-scanning', 'modal-bulk-wide', 'modal-inv-wide'
+      'modal-ocr-scanning', 'modal-bulk-wide', 'modal-inv-wide', 'edit-invoice-modal'
     );
     m.style.width = '';
     m.style.maxWidth = '';
@@ -18837,12 +19490,12 @@ function recalcInventoryRecord(item) {
   const actualSelling = tag - discount + delivery;
   
   const sold = Math.max(0, Number(item.sold) || 0);
-  let stock = Math.max(0, Number(item.stock !== undefined ? item.stock : 1));
+  let stock = Math.max(0, Number(item.stock !== undefined && item.stock !== null && item.stock !== '' ? item.stock : (sold >= 1 ? 0 : 1)));
   
   let status = item.status;
-  if (!status || status === 'Auto') {
+  if (!status || status === 'Auto' || status === 'Sold') {
     if (stock <= 0 || sold >= 1) {
-      status = 'Sold';
+      status = 'Out of Stock';
     } else if (stock === 1) {
       status = 'In Stock';
     } else if (stock <= 2) {
@@ -18907,10 +19560,13 @@ function getFilteredInventory() {
   let list = inventoryRecords.map((item, idx) => {
     let copy = { ...item };
     if (!copy.srNo) copy.srNo = idx + 1;
-    if (soldCodes.has(String(copy.code || '').trim().toUpperCase())) {
-      copy.sold = 1;
+    const isSold = soldCodes.has(String(copy.code || '').trim().toUpperCase()) || copy.status === 'Sold' || Number(copy.sold || 0) > 0;
+    if (isSold) {
+      copy.sold = Math.max(1, Number(copy.sold || 1));
       copy.stock = 0;
-      copy.status = 'Sold';
+      copy.status = 'Out of Stock';
+    } else if (Number(copy.stock) <= 0) {
+      copy.status = 'Out of Stock';
     }
     return recalcInventoryRecord(copy);
   });
@@ -18965,7 +19621,17 @@ function getFilteredInventory() {
   }
   
   if (s) {
-    list = list.filter(r => String(r.status || '').trim().toLowerCase() === s.toLowerCase());
+    if (s.toLowerCase() === 'out of stock' || s.toLowerCase() === 'out_of_stock') {
+      list = list.filter(r => r.status === 'Out of Stock' || Number(r.stock) <= 0 || r.status === 'Sold' || Number(r.sold || 0) > 0);
+    } else if (s.toLowerCase() === 'sold') {
+      list = list.filter(r => r.status === 'Sold' || Number(r.sold || 0) > 0 || soldCodes.has(String(r.code || '').trim().toUpperCase()));
+    } else if (s.toLowerCase() === 'in stock' || s.toLowerCase() === 'in_stock') {
+      list = list.filter(r => r.status !== 'Out of Stock' && r.status !== 'Sold' && Number(r.stock) > 0 && !soldCodes.has(String(r.code || '').trim().toUpperCase()));
+    } else if (s.toLowerCase() === 'low stock' || s.toLowerCase() === 'low_stock') {
+      list = list.filter(r => r.status === 'Low Stock' || (Number(r.stock) > 0 && Number(r.stock) <= 2));
+    } else {
+      list = list.filter(r => String(r.status || '').trim().toLowerCase() === s.toLowerCase());
+    }
   }
   
   const sortCol = inventoryFilters.sortCol || 'sr';
@@ -19174,7 +19840,19 @@ function parseInventoryExcelRows(rawRows, fileName) {
     const isSold = actualSelling > 0;
     const stock = cols.stock >= 0 ? parseNum(val(cols.stock), isSold ? 0 : 1) : (isSold ? 0 : 1);
     const sold = cols.sold >= 0 ? parseNum(val(cols.sold), isSold ? 1 : 0) : (isSold ? 1 : 0);
-    const status = isSold || stock <= 0 ? 'Sold' : 'In Stock';
+    let status = 'In Stock';
+    const rawSt = (cols.status >= 0 ? val(cols.status) : '').trim();
+    if (/out\s*of\s*stock/i.test(rawSt) || rawSt.toLowerCase() === 'out') {
+      status = 'Out of Stock';
+    } else if (/sold/i.test(rawSt)) {
+      status = 'Out of Stock';
+    } else if (/low/i.test(rawSt)) {
+      status = 'Low Stock';
+    } else if (/in\s*stock/i.test(rawSt)) {
+      status = 'In Stock';
+    } else if (isSold || stock <= 0) {
+      status = 'Out of Stock';
+    }
 
     parsed.push({
       srNo: rIdx + 1,
@@ -19857,6 +20535,7 @@ function downloadInventoryTemplate() {
 }
 
 function inventoryPage() {
+  const soldCodes = new Set((typeof selling !== 'undefined' ? selling : []).map(x => String(x.code || '').trim().toUpperCase()));
   const all = inventoryRecords.map(r => recalcInventoryRecord(r));
   const filtered = getFilteredInventory();
   
@@ -19868,8 +20547,9 @@ function inventoryPage() {
   const totalStock = all.reduce((sum, r) => sum + Number(r.stock || 0), 0);
   
   const countAll = all.length;
-  const countInStock = all.filter(r => Number(r.stock) > 0 && r.status !== 'Sold').length;
-  const countSold = all.filter(r => Number(r.sold) > 0 || r.status === 'Sold').length;
+  const countInStock = all.filter(r => Number(r.stock) > 0 && r.status !== 'Sold' && r.status !== 'Out of Stock').length;
+  const countOutOfStock = all.filter(r => r.status === 'Out of Stock' || Number(r.stock) <= 0 || r.status === 'Sold' || Number(r.sold || 0) > 0).length;
+  const countSold = all.filter(r => Number(r.sold) > 0 || r.status === 'Sold' || soldCodes.has(String(r.code || '').trim().toUpperCase())).length;
   const countHighMargin = all.filter(r => Number(r.margin || 0) >= 95).length;
   const countPremium = all.filter(r => Number(r.tag || r.calcPrice || 0) >= 1500).length;
   const countBudget = all.filter(r => Number(r.tag || r.calcPrice || 0) < 1500).length;
@@ -19965,6 +20645,81 @@ function inventoryPage() {
       '<button type="button" onclick="resetInventoryFilters()" style="background:none;border:none;color:#560110;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer;padding:2px 8px;margin-left:auto;">Clear All Filters</button>' +
     '</div>';
 
+  const invKpiCardsHtml = 
+    '<div class="dash-kpi-grid" style="margin-bottom:14px;">' +
+      // Card 1: Total Count
+      '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;&quot;)" style="cursor:pointer;' + (!inventoryFilters.status ? 'border-color:#560110;box-shadow:0 0 0 1.5px #560110;' : '') + '" title="Click to view all inventory">' +
+        '<div class="dash-kpi-top">' +
+          '<div>' +
+            '<div class="dash-kpi-label">TOTAL COUNT</div>' +
+            '<div class="dash-kpi-value">' + totalProducts + '</div>' +
+          '</div>' +
+          '<div class="dash-kpi-icon-pill" style="background:#FDF2F4;color:#560110;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dash-kpi-sub">' +
+          '<span>Total registered sarees</span>' +
+          '<span class="dash-kpi-badge" style="background:#FDF2F4;color:#560110;">All Statuses</span>' +
+        '</div>' +
+        '<div class="dash-kpi-accent-bar" style="background:#560110;"></div>' +
+      '</div>' +
+
+      // Card 2: In Stock
+      '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;In Stock&quot;)" style="cursor:pointer;' + (inventoryFilters.status === 'In Stock' ? 'border-color:#166534;box-shadow:0 0 0 1.5px #166534;' : '') + '" title="Click to filter In Stock sarees">' +
+        '<div class="dash-kpi-top">' +
+          '<div>' +
+            '<div class="dash-kpi-label">IN STOCK</div>' +
+            '<div class="dash-kpi-value" style="color:#166534;">' + countInStock + '</div>' +
+          '</div>' +
+          '<div class="dash-kpi-icon-pill" style="background:#F0FDF4;color:#166534;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dash-kpi-sub">' +
+          '<span>Ready for sale &amp; tagging</span>' +
+          '<span class="dash-kpi-badge" style="background:#DCFCE7;color:#166534;">' + (totalProducts ? Math.round((countInStock / totalProducts) * 100) : 0) + '% Available</span>' +
+        '</div>' +
+        '<div class="dash-kpi-accent-bar" style="background:#166534;"></div>' +
+      '</div>' +
+
+      // Card 3: Out of Stock
+      '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;Out of Stock&quot;)" style="cursor:pointer;' + (inventoryFilters.status === 'Out of Stock' ? 'border-color:#DC2626;box-shadow:0 0 0 1.5px #DC2626;' : '') + '" title="Click to filter Out of Stock sarees">' +
+        '<div class="dash-kpi-top">' +
+          '<div>' +
+            '<div class="dash-kpi-label">OUT OF STOCK</div>' +
+            '<div class="dash-kpi-value" style="color:#DC2626;font-size:32px;font-weight:700;">' + countOutOfStock + '</div>' +
+          '</div>' +
+          '<div class="dash-kpi-icon-pill" style="background:#FEF2F2;color:#DC2626;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dash-kpi-sub">' +
+          '<span>Zero inventory balance</span>' +
+          '<span class="dash-kpi-badge" style="background:#FEE2E2;color:#991B1B;">' + (totalProducts ? Math.round((countOutOfStock / totalProducts) * 100) : 0) + '% Depleted</span>' +
+        '</div>' +
+        '<div class="dash-kpi-accent-bar" style="background:#DC2626;"></div>' +
+      '</div>' +
+
+      // Card 4: Sold Units
+      '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;Sold&quot;)" style="cursor:pointer;' + (inventoryFilters.status === 'Sold' ? 'border-color:#C99700;box-shadow:0 0 0 1.5px #C99700;' : '') + '" title="Click to filter Sold sarees">' +
+        '<div class="dash-kpi-top">' +
+          '<div>' +
+            '<div class="dash-kpi-label">SOLD UNITS</div>' +
+            '<div class="dash-kpi-value" style="color:#C99700;">' + countSold + '</div>' +
+          '</div>' +
+          '<div class="dash-kpi-icon-pill" style="background:#FEFCE8;color:#C99700;">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dash-kpi-sub">' +
+          '<span>Completed boutique sales</span>' +
+          '<span class="dash-kpi-badge" style="background:#FEF9C3;color:#854D0E;">' + (totalProducts ? Math.round((countSold / totalProducts) * 100) : 0) + '% Rate</span>' +
+        '</div>' +
+        '<div class="dash-kpi-accent-bar" style="background:#C99700;"></div>' +
+      '</div>' +
+    '</div>';
+
   return header(
     'SALES &amp; FINANCE',
     'Inventory Management',
@@ -19975,85 +20730,75 @@ function inventoryPage() {
       '<button class="btn gold" onclick="openAddInventoryModal()"><svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> + Add Product</button>' +
     '</div>'
   ) +
+  invKpiCardsHtml +
 
-  // ── INVENTORY EXCEL & PHOTO UPLOAD PANEL (MATCHING PURCHASE DETAILS) ──
-  '<div class="panel import-panel" id="invImportPanel" style="margin-bottom:14px;border:1px solid #ebd7b3;border-radius:10px;background:#ffffff;box-shadow:0 1px 4px rgba(45,28,18,0.04);">' +
-    '<div class="panelhead" style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #ebdcc5;flex-wrap:wrap;gap:10px;">' +
+  // ── INVENTORY EXCEL-ONLY IMPORT PANEL (EXACT VISUAL MATCH TO USER SCREENSHOT 2) ──
+  '<div class="panel import-panel" id="invImportPanelContent" style="display:' + (isInvImportPanelCollapsed ? 'none' : 'block') + ';margin-bottom:12px;padding:16px 20px;border:1px solid #ebd7b3;border-radius:10px;background:#ffffff;box-shadow:0 1px 4px rgba(42,32,24,0.04);">' +
+    '<div class="panelhead" style="margin-bottom:14px;">' +
       '<div>' +
-        '<h3 style="margin:0 0 4px;font-size:16px;color:#560110;font-family:Georgia,serif;">Import Inventory Excel with Product Details</h3>' +
-        '<div class="muted" style="font-size:12px;color:#7a6d5f;">Upload your inventory worksheet containing Code, SKU, Product Type, Vendor, Purchase, Expenses, Margin %, and Tag/Selling Prices.</div>' +
+        '<h3 style="margin:0 0 4px 0;font-size:15px;color:#3a2e22;">Import Inventory Excel with Product Details</h3>' +
+        '<div class="muted" style="font-size:12px;color:#78716c;">Upload your inventory worksheet containing Code, SKU, Product Type, Vendor, Purchase, Expenses, Margin %, and Tag/Selling Prices.</div>' +
       '</div>' +
-      '' +
     '</div>' +
-    '<div id="invImportPanelContent" style="padding:16px 18px;">' +
-      '<div class="bulk-upload-split">' +
-        '<div class="bulk-upload-card">' +
-          '<div style="font-size:30px;margin-bottom:6px">📊</div>' +
-          '<div><strong>1. Choose Excel File</strong></div>' +
-          '<div class="muted" style="font-size:11px;margin:4px 0 10px">Supports .xlsx, .xls, .csv containing Code (TRIS), SKU, Purchase, Margin, Tag Price, etc.</div>' +
-          '<label class="btn gold" for="invExcelFileInput" style="cursor:pointer;font-size:12px;padding:6px 16px;background:var(--primary-color, #560110) !important;color:#fff !important;">Browse Excel</label>' +
-          '<input type="file" id="invExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleInventoryExcelSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Inventory Excel">' +
-          '<div id="invBulkExcelStatus" class="bulk-upload-status" style="display:none;margin-top:8px;"></div>' +
-        '</div>' +
-        '<div class="bulk-upload-card">' +
-          '<div style="font-size:30px;margin-bottom:6px">🖼️</div>' +
-          '<div><strong>2. Select Saree Photos (Optional)</strong></div>' +
-          '<div class="muted" style="font-size:11px;margin:4px 0 10px">Select multiple saree photos (JPG, PNG, WEBP). Auto-matched to Code (TRIS) filename.</div>' +
-          '<label class="btn light" for="invBulkImagesFileInput" style="cursor:pointer;font-size:12px;padding:6px 16px;">Browse Photos</label>' +
-          '<input type="file" id="invBulkImagesFileInput" accept="image/jpeg,image/png,image/webp" multiple onchange="handleInventoryImagesSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Inventory Saree Photos">' +
-          '<div id="invBulkImagesStatus" class="bulk-upload-status" style="display:none;margin-top:8px;"></div>' +
-        '</div>' +
+    '<div class="bulk-upload-split" style="grid-template-columns:1fr;max-width:540px;margin:0 auto;">' +
+      '<div class="bulk-upload-card" style="border:1.5px dashed #c99b45;border-radius:10px;padding:24px;text-align:center;background:#fdfcf9;">' +
+        '<div style="font-size:32px;margin-bottom:8px">📊</div>' +
+        '<div style="font-size:14px;font-weight:700;color:#2c241b;margin-bottom:4px;">Choose Excel File</div>' +
+        '<div class="muted" style="font-size:11.5px;color:#78716c;margin-bottom:12px;">Supports .xlsx, .xls, .csv containing Code (TRIS), SKU, Purchase, Margin, Tag Price, etc.</div>' +
+        '<label class="btn gold" for="invExcelFileInput" style="cursor:pointer;font-size:12px;padding:7px 18px;background:#560110 !important;color:#fff !important;border-radius:6px;display:inline-block;font-weight:600;">Browse Excel</label>' +
+        '<input type="file" id="invExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleInventoryExcelSelect(this)" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" aria-label="Upload Inventory Excel">' +
+        '<div id="invBulkExcelStatus" class="bulk-upload-status" style="display:none;margin-top:10px;font-size:12px;"></div>' +
       '</div>' +
-      '<div class="import-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #ebdcc5;flex-wrap:wrap;gap:8px;">' +
-        '<button type="button" class="btn light" onclick="downloadInventoryTemplate()">Download Template (with Inventory Columns)</button>' +
-        '<button type="button" class="btn gold" id="btnPreviewInventoryImport" onclick="generateInventoryImportPreview()" style="background:var(--primary-color, #560110) !important;color:#fff !important;font-weight:700;">Preview &amp; Import Inventory &rarr;</button>' +
-      '</div>' +
+    '</div>' +
+    '<div class="import-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px;">' +
+      '<button class="btn light" onclick="downloadInventoryTemplate()" style="font-size:12px;">Download Template (with Inventory Columns)</button>' +
+      '<button class="btn gold" id="btnPreviewInventoryImport" style="display:none;background:#560110 !important;color:#fff !important;font-size:12px;padding:7px 18px;" onclick="generateInventoryImportPreview()">Preview &amp; Import Inventory \u2192</button>' +
     '</div>' +
   '</div>' +
-  
+
   // ── ADVANCE FILTER & BULK TOOLBAR PANEL (SPACE-OPTIMIZED) ──
   '<div class="panel" style="padding:10px 14px;margin-bottom:12px;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;box-shadow:0 1px 3px rgba(42,32,24,0.03);">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
       '<div style="font-size:13px;font-weight:700;color:#3a2e22;letter-spacing:0.2px;">Filter Inventory</div>' +
       '<div style="font-size:11.5px;color:#8c8275;">' + totalProducts + ' recorded products</div>' +
     '</div>' +
-    '<div class="table-tools" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;padding:0;">' +
-      // Search
-      '<div class="trivena-search-wrap">' +
-        '<span class="trivena-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" stroke="#8c8275" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>' +
-        '<input type="search" class="trivena-search-input" placeholder="Search Code, SKU, Type, Color..." value="' + escapeMaster(inventoryFilters.search) + '" oninput="setInventorySearch(this.value)">' +
-        (inventoryFilters.search ? '<span class="trivena-search-clear" onclick="setInventorySearch(&quot;&quot;)" title="Clear search">×</span>' : '') +
+    '<div class="table-tools inv-single-row-toolbar" style="display:flex !important;flex-wrap:nowrap !important;overflow-x:auto !important;align-items:center !important;gap:5px !important;margin:0 !important;padding:2px 0 !important;scrollbar-width:thin;">' +
+      // Search Box (Space Optimized to fit in single line)
+      '<div class="trivena-search-wrap" style="flex:0 0 142px !important;width:142px !important;min-width:130px !important;max-width:145px !important;margin:0 !important;">' +
+        '<span class="trivena-search-icon" aria-hidden="true" style="left:8px !important;"><svg viewBox="0 0 24 24" width="13" height="13" stroke="#8c8275" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>' +
+        '<input type="search" class="trivena-search-input" style="height:32px !important;padding:4px 6px 4px 25px !important;font-size:11px !important;border-radius:6px !important;" placeholder="Search Code, SKU..." value="' + escapeMaster(inventoryFilters.search) + '" oninput="setInventorySearch(this.value)">' +
+        (inventoryFilters.search ? '<span class="trivena-search-clear" onclick="setInventorySearch(&quot;&quot;)" title="Clear search" style="right:6px !important;font-size:13px !important;">×</span>' : '') +
       '</div>' +
-      // Saree Type
-      '<select onchange="setInventoryType(this.value)" >' +
+      // Saree Type Dropdown
+      '<select onchange="setInventoryType(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:110px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Filter by Saree Type">' +
         '<option value="">All Types (' + types.length + ')</option>' +
         types.map(t => '<option value="' + escapeMaster(t) + '"' + (inventoryFilters.type === t ? ' selected' : '') + '>' + escapeMaster(t) + '</option>').join('') +
       '</select>' +
-      // Fabric / Pattern
-      '<select onchange="setInventoryPattern(this.value)" >' +
+      // Fabric / Pattern Dropdown
+      '<select onchange="setInventoryPattern(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:110px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Filter by Fabric">' +
         '<option value="">All Fabrics (' + patterns.length + ')</option>' +
         patterns.map(p => '<option value="' + escapeMaster(p) + '"' + (inventoryFilters.pattern === p ? ' selected' : '') + '>' + escapeMaster(p) + '</option>').join('') +
       '</select>' +
-      // Color
-      '<select onchange="setInventoryColor(this.value)" >' +
+      // Color Dropdown
+      '<select onchange="setInventoryColor(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:105px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Filter by Color">' +
         '<option value="">All Colors (' + colors.length + ')</option>' +
         colors.map(c => '<option value="' + escapeMaster(c) + '"' + (inventoryFilters.color === c ? ' selected' : '') + '>' + escapeMaster(c) + '</option>').join('') +
       '</select>' +
-      // Vendor
-      '<select onchange="setInventoryVendor(this.value)" >' +
+      // Vendor Dropdown
+      '<select onchange="setInventoryVendor(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:110px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Filter by Vendor">' +
         '<option value="">All Vendors (' + vendors.length + ')</option>' +
         vendors.map(v => '<option value="' + escapeMaster(v) + '"' + (inventoryFilters.vendor === v ? ' selected' : '') + '>' + escapeMaster(v) + '</option>').join('') +
       '</select>' +
-      // Stock Status
-      '<select onchange="setInventoryStatus(this.value)" >' +
+      // Stock Status Dropdown
+      '<select onchange="setInventoryStatus(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:98px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Filter by Status">' +
         '<option value="">All Statuses</option>' +
         '<option value="In Stock"' + (inventoryFilters.status === 'In Stock' ? ' selected' : '') + '>In Stock</option>' +
         '<option value="Low Stock"' + (inventoryFilters.status === 'Low Stock' ? ' selected' : '') + '>Low Stock</option>' +
         '<option value="Out of Stock"' + (inventoryFilters.status === 'Out of Stock' ? ' selected' : '') + '>Out of Stock</option>' +
         '<option value="Sold"' + (inventoryFilters.status === 'Sold' ? ' selected' : '') + '>Sold</option>' +
       '</select>' +
-      // Sort
-      '<select onchange="setInventorySortDropdown(this.value)" >' +
+      // Sort Dropdown
+      '<select onchange="setInventorySortDropdown(this.value)" style="height:32px;padding:3px 18px 3px 6px;font-size:11px;max-width:108px;flex:0 0 auto;border-radius:6px;border:1px solid #d4c8b8;background:#fff;" title="Sort items">' +
         '<option value="sr-asc"' + (inventoryFilters.sortCol === 'sr' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Sr. No.</option>' +
         '<option value="code-asc"' + (inventoryFilters.sortCol === 'code' && inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Code (A-Z)</option>' +
         '<option value="tag-desc"' + (inventoryFilters.sortCol === 'tag' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Tag (High)</option>' +
@@ -20061,9 +20806,10 @@ function inventoryPage() {
         '<option value="landing-desc"' + (inventoryFilters.sortCol === 'landing' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Landing</option>' +
         '<option value="margin-desc"' + (inventoryFilters.sortCol === 'margin' && !inventoryFilters.sortAsc ? ' selected' : '') + '>Sort: Margin</option>' +
       '</select>' +
-      // Reset
-      '<button type="button" class="btn btn-secondary" onclick="resetInventoryFilters()" title="Reset all filters">Reset</button>' +
-      '<button type="button" class="actionbtn danger bulk-delete" id="invBulkDeleteBtn" disabled onclick="bulkDeleteFromTable(this)">Delete Selected</button>' +
+      // Reset Button (Solid Burgundy, Compact)
+      '<button type="button" class="btn" onclick="resetInventoryFilters()" title="Reset all filters" style="height:32px;padding:0 12px;font-size:11.5px;font-weight:700;background:#560110 !important;color:#fff !important;border:none !important;border-radius:6px;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;">Reset</button>' +
+      // Delete Selected Action
+      '<button type="button" class="actionbtn danger bulk-delete" id="invBulkDeleteBtn" disabled onclick="bulkDeleteFromTable(this)" style="height:32px;padding:0 10px;font-size:11px;margin-left:auto;flex:0 0 auto;border-radius:6px;">Delete Selected</button>' +
       '<span class="bulk-count" style="display:none;"></span>' +
     '</div>' +
     activeChipsHtml +
@@ -20230,7 +20976,7 @@ function openProductDetailsModal(code) {
     item = products.find(r => String(r.code || '').trim().toUpperCase() === cleanCode);
   }
   if (!item) {
-    alert('Product record not found: ' + code);
+    toast('Product record not found: ' + code);
     return;
   }
   
@@ -20239,90 +20985,139 @@ function openProductDetailsModal(code) {
   const modal = document.querySelector('.modal');
   if (modal) {
     modal.classList.remove('modal-ocr-wide', 'modal-bulk-wide');
-    modal.classList.add('modal-inv-wide');
-    modal.style.maxWidth = 'min(820px, 96vw)';
-    modal.style.width = 'min(820px, 96vw)';
-    modal.style.padding = '14px 18px';
+    modal.classList.add('modal-inv-luxury');
+    modal.style.maxWidth = '860px';
+    modal.style.width = 'min(860px, 96vw)';
+    modal.style.padding = '22px 26px';
+    modal.style.borderRadius = '16px';
+    modal.style.boxShadow = '0 25px 50px -12px rgba(42, 32, 24, 0.28)';
+    modal.style.background = '#ffffff';
+    modal.style.border = '1px solid #ebd7b3';
     modal.style.display = 'block';
   }
   
+  // Luxury Header with Clean Badges & Typography
   document.getElementById('modtitle').innerHTML = 
-    '<div style="display:flex;align-items:center;gap:8px;">' +
-      '<span>🥻 Saree Product Details:</span>' +
-      '<strong style="color:#560110;font-family:monospace;letter-spacing:0.5px;">' + escapeMaster(r.code) + '</strong>' +
-      '<span class="inv-sku-tag" style="margin-left:4px;">' + escapeMaster(r.sku || ('TR' + r.code)) + '</span>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<div style="width:36px;height:36px;border-radius:8px;background:#fbf3e4;border:1px solid #c99b45;display:flex;align-items:center;justify-content:center;color:#560110;font-size:18px;">✨</div>' +
+        '<div>' +
+          '<div style="font-size:11px;font-weight:700;color:#c99b45;letter-spacing:1px;text-transform:uppercase;">Trivena Saree Catalog</div>' +
+          '<div style="font-size:17px;font-weight:700;color:#560110;font-family:Georgia,serif;letter-spacing:0.3px;">Saree Specifications &amp; Pricing</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<span style="background:#560110;color:#fff;font-family:monospace;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:0.8px;">' + escapeMaster(r.code) + '</span>' +
+        '<span style="background:#fefbf4;color:#8a6519;border:1px solid #ebd7b3;font-family:monospace;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;">SKU: ' + escapeMaster(r.sku || ('TR' + r.code)) + '</span>' +
+      '</div>' +
     '</div>';
 
-  const statusClass = r.status === 'Sold' ? 'inv-badge-sold' :
-                      r.status === 'Low Stock' ? 'inv-badge-low' :
-                      r.status === 'Out of Stock' ? 'inv-badge-out' : 'inv-badge-stock';
+  const isSold = r.status === 'Sold';
+  const isOutOfStock = r.status === 'Out of Stock';
+  const isLow = r.status === 'Low Stock';
+  const statusBg = isSold ? '#fef2f2' : isOutOfStock ? '#fff1f2' : isLow ? '#fefce8' : '#f0fdf4';
+  const statusColor = isSold ? '#991b1b' : isOutOfStock ? '#dc2626' : isLow ? '#854d0e' : '#166534';
+  const statusBorder = isSold ? '#fecaca' : isOutOfStock ? '#fecdd3' : isLow ? '#fef08a' : '#bbf7d0';
+  const statusDot = isSold ? '#ef4444' : isOutOfStock ? '#f43f5e' : isLow ? '#eab308' : '#22c55e';
+
+  // Check if image exists
+  const hasImg = !!r.imageUrl;
+  const imagePreviewHtml = hasImg 
+    ? '<div style="width:105px;height:105px;border-radius:10px;overflow:hidden;border:1px solid #ebd7b3;box-shadow:0 2px 8px rgba(0,0,0,0.06);flex-shrink:0;"><img src="' + r.imageUrl + '" alt="Saree" style="width:100%;height:100%;object-fit:cover;"></div>'
+    : '<div style="width:96px;height:96px;border-radius:10px;background:linear-gradient(135deg, #fdf8ee, #f5ebd9);border:1px solid #ebd7b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex-shrink:0;"><span style="font-size:28px;">🥻</span><span style="font-size:9.5px;color:#8a6519;font-weight:600;">' + escapeMaster(r.pattern || 'Tissue') + '</span></div>';
 
   document.getElementById('modbody').innerHTML = 
-    '<div style="display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;">' +
-      // Top Hero Bar
-      '<div style="background:#fdfaf5;border:1px solid #ebd7b3;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
-        '<div>' +
-          '<div style="font-size:15px;font-weight:700;color:#560110;font-family:Georgia,serif;">' + escapeMaster(r.type || 'Saree Collection') + '</div>' +
-          '<div style="font-size:11.5px;color:#8c8275;margin-top:2px;">' +
-            escapeMaster(r.product || 'Saree') + ' · Pattern: <strong>' + escapeMaster(r.pattern || '—') + '</strong> · Vendor: <strong>' + escapeMaster(r.vendor || '—') + '</strong> (' + escapeMaster(r.city || 'Pune') + ')' +
+    '<div style="display:flex;flex-direction:column;gap:16px;font-family:Inter,system-ui,sans-serif;margin-top:4px;">' +
+      // HERO SECTION (Product Showcase & Origin)
+      '<div style="background:linear-gradient(135deg, #fcfbf8 0%, #faf6ee 100%);border:1px solid #ebd7b3;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;">' +
+        imagePreviewHtml +
+        '<div style="flex:1;min-width:240px;">' +
+          '<div style="font-size:20px;font-weight:700;color:#560110;font-family:Georgia,serif;line-height:1.2;margin-bottom:6px;">' + escapeMaster(r.type || 'Saree Collection') + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:#574f45;line-height:1.4;">' +
+            '<div><span style="color:#8c8275;">Category:</span> <b>' + escapeMaster(r.product || 'Saree') + '</b></div>' +
+            '<div><span style="color:#8c8275;">Pattern / Fabric:</span> <b>' + escapeMaster(r.pattern || '—') + '</b></div>' +
+            '<div><span style="color:#8c8275;">Vendor:</span> <b style="color:#560110;">' + escapeMaster(r.vendor || '—') + '</b> (' + escapeMaster(r.city || 'Pune') + ')</div>' +
           '</div>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;">' +
-          (r.color ? '<div style="display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #ebd7b3;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;"><span class="inv-color-dot" style="background:' + masterColorFor(r.color) + ';box-shadow:0 0 0 1px rgba(0,0,0,0.18);"></span>' + escapeMaster(r.color) + '</div>' : '') +
-          '<span class="inv-badge ' + statusClass + '" style="font-size:11px;padding:3px 9px;">' + escapeMaster(r.status || 'In Stock') + '</span>' +
+        '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto;">' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;background:' + statusBg + ';color:' + statusColor + ';border:1px solid ' + statusBorder + ';padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:700;">' +
+            '<span style="width:7px;height:7px;border-radius:50%;background:' + statusDot + ';display:inline-block;"></span>' +
+            escapeMaster(r.status || 'In Stock') +
+          '</div>' +
+          (r.color ? '<div style="display:inline-flex;align-items:center;gap:6px;background:#ffffff;border:1px solid #ebd7b3;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;color:#3a2e22;"><span style="width:10px;height:10px;border-radius:50%;background:' + masterColorFor(r.color) + ';border:1px solid rgba(0,0,0,0.15);display:inline-block;"></span>' + escapeMaster(r.color) + '</div>' : '') +
         '</div>' +
       '</div>' +
 
-      // 3-Column Financial & Stock Breakdown Grid
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:10px;">' +
-        // Card 1: Procurement & Costing
-        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:12px;">' +
-          '<div style="font-size:11px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #f0ebe1;">' +
-            '🏷️ Procurement &amp; Landed Cost' +
+      // 4 LUXURY KPI CARDS (Financial Summary Ribbon)
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:10px;">' +
+        // KPI 1: Landing Cost
+        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(42,32,24,0.03);">' +
+          '<div style="font-size:10.5px;font-weight:700;color:#78716c;text-transform:uppercase;letter-spacing:0.5px;">Net Landed Cost</div>' +
+          '<div style="font-size:19px;font-weight:800;color:#560110;margin:3px 0 1px;">₹' + Number(r.landing || (r.purchase + (r.expenses || 0))).toFixed(2) + '</div>' +
+          '<div style="font-size:10.5px;color:#a89d91;">Base: ₹' + Number(r.purchase || 0).toFixed(0) + ' + Exp: ₹' + Number(r.expenses || 0).toFixed(0) + '</div>' +
+        '</div>' +
+        // KPI 2: Target Margin
+        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(42,32,24,0.03);">' +
+          '<div style="font-size:10.5px;font-weight:700;color:#78716c;text-transform:uppercase;letter-spacing:0.5px;">Profit Margin</div>' +
+          '<div style="font-size:19px;font-weight:800;color:#15803d;margin:3px 0 1px;">' + Number(r.margin || 95) + '%</div>' +
+          '<div style="font-size:10.5px;color:#15803d;font-weight:600;">+₹' + Number(r.marginAmount || 0).toFixed(2) + ' markup</div>' +
+        '</div>' +
+        // KPI 3: Tag Price
+        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:10px;padding:12px 14px;box-shadow:0 1px 3px rgba(42,32,24,0.03);">' +
+          '<div style="font-size:10.5px;font-weight:700;color:#78716c;text-transform:uppercase;letter-spacing:0.5px;">Boutique Tag Price</div>' +
+          '<div style="font-size:19px;font-weight:800;color:#a8741a;margin:3px 0 1px;">₹' + Number(r.tag || 0).toFixed(2) + '</div>' +
+          '<div style="font-size:10.5px;color:#a89d91;">Calc: ₹' + Number(r.calcPrice || 0).toFixed(0) + '</div>' +
+        '</div>' +
+        // KPI 4: Actual Realized Selling Price
+        '<div style="background:#fdfcf9;border:1px solid #c99b45;border-radius:10px;padding:12px 14px;box-shadow:0 2px 6px rgba(201,155,69,0.12);">' +
+          '<div style="font-size:10.5px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.5px;">Actual Selling Price</div>' +
+          '<div style="font-size:19px;font-weight:800;color:#166534;margin:3px 0 1px;">₹' + Number(r.actualSelling || 0).toFixed(2) + '</div>' +
+          '<div style="font-size:10.5px;color:#574f45;font-weight:600;">Stock: <b>' + (r.stock || 0) + ' pcs</b> | Sold: <b>' + (r.sold || 0) + '</b></div>' +
+        '</div>' +
+      '</div>' +
+
+      // 2-COLUMN LUXURY SPECIFICATION & FINANCIAL AUDIT
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));gap:12px;">' +
+        // Left Column: Procurement Cost Breakdown
+        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:10px;padding:14px 16px;">' +
+          '<div style="font-size:12px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f4ede2;display:flex;align-items:center;gap:6px;">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg> Procurement &amp; Landed Cost' +
           '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Purchase Price:</span><strong style="color:#292522;">₹' + Number(r.purchase || 0).toFixed(2) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Direct Expenses:</span><span>₹' + Number(r.expenses || 0).toFixed(2) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;padding:4px 6px;background:#faf7f2;border-radius:4px;border:1px solid #ebd7b3;"><span style="font-weight:700;color:#560110;">Landing Cost:</span><strong style="color:#560110;">₹' + Number(r.landing || (r.purchase + (r.expenses || 0))).toFixed(2) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Extra Expenses:</span><span>₹' + Number(r.extra || 0).toFixed(2) + '</span></div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Supplier Purchase Price:</span><strong style="color:#2c241b;">₹' + Number(r.purchase || 0).toFixed(2) + '</strong></div>' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Inward Delivery / Freight:</span><span>₹' + Number(r.expenses || 0).toFixed(2) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Extra Overhead Expenses:</span><span>₹' + Number(r.extra || 0).toFixed(2) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:#fbf3e4;border-radius:6px;border:1px solid #ebd7b3;margin-top:4px;">' +
+              '<span style="font-weight:700;color:#560110;">Total Landed Buying Cost:</span>' +
+              '<strong style="color:#560110;font-size:13px;">₹' + Number(r.landing || (r.purchase + (r.expenses || 0))).toFixed(2) + '</strong>' +
+            '</div>' +
           '</div>' +
         '</div>' +
 
-        // Card 2: Margin & Retail Pricing
-        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:12px;">' +
-          '<div style="font-size:11px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #f0ebe1;">' +
-            '📈 Margin &amp; Price Calculation' +
+        // Right Column: Retail Pricing & Stock Breakdown
+        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:10px;padding:14px 16px;">' +
+          '<div style="font-size:12px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #f4ede2;display:flex;align-items:center;gap:6px;">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg> Retail Pricing &amp; Stock Status' +
           '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Target Margin %:</span><strong style="color:#198754;">' + Number(r.margin || 95) + '%</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Margin Amount:</span><span>₹' + Number(r.marginAmount || 0).toFixed(2) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;padding:4px 6px;background:#fefbf2;border-radius:4px;border:1px solid #ebd7b3;"><span style="font-weight:700;color:#a8741a;">Calculated Price:</span><strong style="color:#a8741a;">₹' + Number(r.calcPrice || 0).toFixed(2) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Tag Price:</span><strong style="color:#560110;font-size:12.5px;">₹' + Number(r.tag || 0).toFixed(2) + '</strong></div>' +
-          '</div>' +
-        '</div>' +
-
-        // Card 3: Actual Selling & Stock Status
-        '<div style="background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:12px;">' +
-          '<div style="font-size:11px;font-weight:700;color:#560110;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid #f0ebe1;">' +
-            '✨ Actual Selling &amp; Stock' +
-          '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Discount Allowed:</span><span style="color:#c44e42;">- ₹' + Number(r.discount || 0).toFixed(2) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Delivery Charges:</span><span>+ ₹' + Number(r.delivery || 0).toFixed(2) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;padding:4px 6px;background:#f2faf5;border-radius:4px;border:1px solid #b9e5ca;"><span style="font-weight:700;color:#198754;">Actual Selling Price:</span><strong style="color:#198754;font-size:13px;">₹' + Number(r.actualSelling || 0).toFixed(2) + '</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;margin-top:2px;"><span style="color:#6d6255;">Available Stock:</span><strong>' + (r.stock || 0) + ' pcs</strong></div>' +
-            '<div style="display:flex;justify-content:space-between;"><span style="color:#6d6255;">Sold Quantity:</span><span style="color:#8c8275;">' + (r.sold || 0) + ' pcs</span></div>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Boutique Tag Price:</span><strong style="color:#560110;">₹' + Number(r.tag || 0).toFixed(2) + '</strong></div>' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Discount Deducted:</span><span style="color:#b91c1c;">- ₹' + Number(r.discount || 0).toFixed(2) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;color:#574f45;"><span>Customer Delivery:</span><span style="color:#15803d;">+ ₹' + Number(r.delivery || 0).toFixed(2) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;padding:7px 10px;background:#f0fdf4;border-radius:6px;border:1px solid #bbf7d0;margin-top:4px;">' +
+              '<span style="font-weight:700;color:#166534;">Final Selling Price:</span>' +
+              '<strong style="color:#166534;font-size:13.5px;">₹' + Number(r.actualSelling || 0).toFixed(2) + '</strong>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
     '</div>';
 
   document.getElementById('modfoot').innerHTML = 
-    '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
-      '<button type="button" class="btn light" onclick="closeModal()">Close</button>' +
-      '<div style="display:flex;gap:6px;">' +
-        '<button type="button" class="btn light" onclick="closeModal(); go(\'Price Tag\');" title="Open price tag generator">🏷️ View Price Tag</button>' +
-        '<button type="button" class="btn gold" onclick="closeModal(); openEditInventoryModal(\'' + escapeMaster(r.code) + '\');">✏️ Edit Product &amp; Pricing</button>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;flex-wrap:wrap;gap:10px;padding-top:6px;">' +
+      '<button type="button" class="btn light" onclick="closeModal()" style="padding:7px 18px;font-size:12.5px;border-radius:6px;">Close</button>' +
+      '<div style="display:flex;gap:8px;">' +
+        '<button type="button" class="btn light" onclick="closeModal(); go(\'Price Tag\');" title="Open price tag generator" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;font-size:12.5px;border-radius:6px;font-weight:600;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg> View Price Tag</button>' +
+        '<button type="button" class="btn gold" onclick="closeModal(); openEditInventoryModal(\'' + escapeMaster(r.code) + '\');" style="background:#560110 !important;color:#fff !important;display:inline-flex;align-items:center;gap:6px;padding:7px 18px;font-size:12.5px;border-radius:6px;font-weight:700;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Edit Product &amp; Pricing</button>' +
       '</div>' +
     '</div>';
 

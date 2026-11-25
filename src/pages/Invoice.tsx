@@ -1136,6 +1136,7 @@ export const InvoicePage: React.FC = () => {
           setSelectedInvoice(null);
         }}
         title="Edit Invoice Record"
+        maxWidth="2xl"
       >
         <form onSubmit={handleSaveEdit} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1153,6 +1154,18 @@ export const InvoicePage: React.FC = () => {
             </div>
 
             <div>
+              <label className="block text-xs font-bold text-[#776b5d] mb-1">
+                Invoice / Bill No
+              </label>
+              <input
+                type="text"
+                value={formData.invoice_number}
+                onChange={(e) => setFormData({ ...formData, invoice_number: e.target.value })}
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-[#776b5d] mb-1">
                 Product Description *
               </label>
