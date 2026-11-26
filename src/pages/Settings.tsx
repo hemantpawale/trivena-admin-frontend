@@ -19,6 +19,7 @@ import {
 import { useData } from '../contexts/DataContext';
 import { useToast } from '../contexts/ToastContext';
 import { formatMoney } from '../lib/formatters';
+import { applyBrandingTheme, DEFAULT_BRANDING, loadBranding } from '../lib/theme';
 import { ExpenseItem } from '../types';
 
 type SettingsTab = 'profile' | 'branding' | 'users' | 'security' | 'data';
@@ -71,18 +72,11 @@ export const Settings: React.FC = () => {
   };
 
   // 2. Branding & Theme State
-  const [branding, setBranding] = useState(() => {
-    try {
-      const saved = localStorage.getItem('trivena_branding');
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return {
-      primary: '#560110',
-      accent: '#c99b45',
-      appearance: 'light',
-      logo: '/trivena-logo.jpg',
-    };
-  });
+  const [branding, setBranding] = useState(() => loadBranding());
+
+  useEffect(() => {
+    applyBrandingTheme(branding);
+  }, [branding.primary, branding.accent]);
 
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -102,21 +96,17 @@ export const Settings: React.FC = () => {
   const handleSaveBranding = () => {
     try {
       localStorage.setItem('trivena_branding', JSON.stringify(branding));
-      success('Branding & theme settings saved.');
+      applyBrandingTheme(branding);
+      success('Branding & theme settings saved and applied globally.');
     } catch (err: any) {
       error(`Failed to save branding: ${err.message}`);
     }
   };
 
   const handleResetBranding = () => {
-    const defaults = {
-      primary: '#560110',
-      accent: '#c99b45',
-      appearance: 'light',
-      logo: '/trivena-logo.jpg',
-    };
-    setBranding(defaults);
-    localStorage.setItem('trivena_branding', JSON.stringify(defaults));
+    setBranding(DEFAULT_BRANDING);
+    localStorage.setItem('trivena_branding', JSON.stringify(DEFAULT_BRANDING));
+    applyBrandingTheme(DEFAULT_BRANDING);
     success('Branding reset to default Trivena palette.');
   };
 
@@ -346,7 +336,7 @@ export const Settings: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#560110]">
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--trivena-burgundy)]">
           Settings
         </h1>
         <p className="text-xs sm:text-sm text-[#776b5d] mt-1">
@@ -364,8 +354,8 @@ export const Settings: React.FC = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#c99b45] text-white shadow-xs'
-                  : 'bg-transparent text-[#560110] hover:bg-[#faf6ee]'
+                  ? 'bg-[var(--trivena-gold)] text-white shadow-xs'
+                  : 'bg-transparent text-[var(--trivena-burgundy)] hover:bg-[#faf6ee]'
               }`}
             >
               {tab.label}
@@ -377,7 +367,7 @@ export const Settings: React.FC = () => {
       {/* Tab 1: Business Profile */}
       {activeTab === 'profile' && (
         <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
-          <h2 className="text-xl font-serif font-bold text-[#560110] mb-6">
+          <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)] mb-6">
             Business profile
           </h2>
 
@@ -391,7 +381,7 @@ export const Settings: React.FC = () => {
                   type="text"
                   value={profile.businessName}
                   onChange={(e) => setProfile({ ...profile, businessName: e.target.value })}
-                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45] focus:bg-white transition"
+                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)] focus:bg-white transition"
                   placeholder="e.g. House of Trivena"
                 />
               </div>
@@ -404,7 +394,7 @@ export const Settings: React.FC = () => {
                   type="text"
                   value={profile.phone}
                   onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45] focus:bg-white transition"
+                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)] focus:bg-white transition"
                   placeholder="+91 8806263490"
                 />
               </div>
@@ -417,7 +407,7 @@ export const Settings: React.FC = () => {
                   type="email"
                   value={profile.email}
                   onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45] focus:bg-white transition"
+                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)] focus:bg-white transition"
                   placeholder="houseoftrivena@gmail.com"
                 />
               </div>
@@ -430,7 +420,7 @@ export const Settings: React.FC = () => {
                   type="text"
                   value={profile.instagram}
                   onChange={(e) => setProfile({ ...profile, instagram: e.target.value })}
-                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45] focus:bg-white transition"
+                  className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)] focus:bg-white transition"
                   placeholder="house_of_trivena"
                 />
               </div>
@@ -439,7 +429,7 @@ export const Settings: React.FC = () => {
             <div>
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
+                className="px-6 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
               >
                 Save profile
               </button>
@@ -452,7 +442,7 @@ export const Settings: React.FC = () => {
       {activeTab === 'branding' && (
         <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
           <div className="mb-6">
-            <h2 className="text-xl font-serif font-bold text-[#560110]">
+            <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
               Branding & theme
             </h2>
             <p className="text-xs text-[#776b5d] mt-1">
@@ -513,7 +503,7 @@ export const Settings: React.FC = () => {
               <select
                 value={branding.appearance}
                 onChange={(e) => setBranding({ ...branding, appearance: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-4 py-3 text-sm font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               >
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
@@ -549,14 +539,14 @@ export const Settings: React.FC = () => {
             <button
               type="button"
               onClick={handleSaveBranding}
-              className="px-6 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
+              className="px-6 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-sm transition shadow-xs cursor-pointer"
             >
               Save branding
             </button>
             <button
               type="button"
               onClick={handleResetBranding}
-              className="px-5 py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[#560110] font-bold rounded-xl text-sm transition cursor-pointer"
+              className="px-5 py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] font-bold rounded-xl text-sm transition cursor-pointer"
             >
               Reset defaults
             </button>
@@ -569,7 +559,7 @@ export const Settings: React.FC = () => {
         <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
           <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3] mb-6">
             <div>
-              <h2 className="text-xl font-serif font-bold text-[#560110]">
+              <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
                 Users & roles
               </h2>
               <p className="text-xs text-[#776b5d] mt-1">
@@ -579,7 +569,7 @@ export const Settings: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAddUser(!showAddUser)}
-              className="px-4 py-2 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add user</span>
@@ -602,7 +592,7 @@ export const Settings: React.FC = () => {
                   value={newUserName}
                   onChange={(e) => setNewUserName(e.target.value)}
                   placeholder="e.g. Priya Sharma"
-                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
                 />
               </div>
 
@@ -616,7 +606,7 @@ export const Settings: React.FC = () => {
                   value={newUserEmail}
                   onChange={(e) => setNewUserEmail(e.target.value)}
                   placeholder="priya@trivena.com"
-                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
                 />
               </div>
 
@@ -627,7 +617,7 @@ export const Settings: React.FC = () => {
                 <select
                   value={newUserRole}
                   onChange={(e) => setNewUserRole(e.target.value as any)}
-                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-2 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                  className="w-full bg-white border border-[#e5ddd1] rounded-lg px-2 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
                 >
                   <option value="Admin">Admin</option>
                   <option value="Manager">Manager</option>
@@ -639,7 +629,7 @@ export const Settings: React.FC = () => {
               <div className="sm:col-span-2 flex items-center gap-2">
                 <button
                   type="submit"
-                  className="w-full py-2 bg-[#560110] text-white text-xs font-bold rounded-lg hover:bg-[#3f000c] transition cursor-pointer"
+                  className="w-full py-2 bg-[var(--trivena-burgundy)] text-white text-xs font-bold rounded-lg hover:bg-[var(--trivena-burgundy-dark)] transition cursor-pointer"
                 >
                   Add
                 </button>
@@ -675,7 +665,7 @@ export const Settings: React.FC = () => {
                     <td className="py-3.5 px-4 text-[#776b5d]">{user.email}</td>
                     <td className="py-3.5 px-4">
                       {user.role === 'Owner' ? (
-                        <span className="font-bold text-[#560110]">Owner</span>
+                        <span className="font-bold text-[var(--trivena-burgundy)]">Owner</span>
                       ) : (
                         <select
                           value={user.role}
@@ -726,7 +716,7 @@ export const Settings: React.FC = () => {
           {/* Change Admin Password Card */}
           <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div className="mb-6">
-              <h2 className="text-xl font-serif font-bold text-[#560110]">
+              <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
                 Security &amp; Password
               </h2>
               <p className="text-xs text-[#776b5d] mt-1">
@@ -760,7 +750,7 @@ export const Settings: React.FC = () => {
                     value={currentPwd}
                     onChange={(e) => setCurrentPwd(e.target.value)}
                     placeholder="Current password"
-                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[var(--trivena-burgundy)] outline-none"
                   />
                   <button
                     type="button"
@@ -782,7 +772,7 @@ export const Settings: React.FC = () => {
                     value={newPwd}
                     onChange={(e) => setNewPwd(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[var(--trivena-burgundy)] outline-none"
                   />
                   <button
                     type="button"
@@ -804,7 +794,7 @@ export const Settings: React.FC = () => {
                     value={confirmPwd}
                     onChange={(e) => setConfirmPwd(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[#560110] outline-none"
+                    className="w-full h-10 px-3 pr-10 bg-white border border-[#dce4ef] rounded-lg text-sm text-[#24292f] focus:border-[var(--trivena-burgundy)] outline-none"
                   />
                   <button
                     type="button"
@@ -820,7 +810,7 @@ export const Settings: React.FC = () => {
             <div className="pt-2 flex items-center gap-3">
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer"
+                className="px-5 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer"
               >
                 Update password
               </button>
@@ -849,7 +839,7 @@ export const Settings: React.FC = () => {
           {/* Backup & Restore Panel */}
           <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div className="mb-6">
-              <h2 className="text-xl font-serif font-bold text-[#560110]">
+              <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
                 Data & backup
               </h2>
               <p className="text-xs text-[#776b5d] mt-1">
@@ -861,7 +851,7 @@ export const Settings: React.FC = () => {
               {/* Export Backup Card */}
               <div className="bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl p-5 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#560110]/10 text-[#560110] flex items-center justify-center font-bold text-lg mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--trivena-burgundy)]/10 text-[var(--trivena-burgundy)] flex items-center justify-center font-bold text-lg mb-3">
                     ↓
                   </div>
                   <h3 className="font-bold text-base text-[#30271f] mb-1">
@@ -874,7 +864,7 @@ export const Settings: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportBackup}
-                  className="w-full py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download backup</span>
@@ -884,7 +874,7 @@ export const Settings: React.FC = () => {
               {/* Restore Backup Card */}
               <div className="bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl p-5 flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#c99b45]/15 text-[#8b622a] flex items-center justify-center font-bold text-lg mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--trivena-gold)]/15 text-[#8b622a] flex items-center justify-center font-bold text-lg mb-3">
                     ↑
                   </div>
                   <h3 className="font-bold text-base text-[#30271f] mb-1">
@@ -894,7 +884,7 @@ export const Settings: React.FC = () => {
                     Restore records from a Trivena JSON backup. Existing browser records will be replaced.
                   </p>
                 </div>
-                <label className="w-full py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[#560110] font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
+                <label className="w-full py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs">
                   <Upload className="w-4 h-4" />
                   <span>Choose & restore</span>
                   <input
@@ -909,7 +899,7 @@ export const Settings: React.FC = () => {
 
             {/* Current Records Summary */}
             <div className="bg-[#faf6ee] border border-[#eadcc3] rounded-xl p-4 flex items-center justify-between flex-wrap gap-3 text-xs mb-6">
-              <span className="font-bold text-[#560110]">Current browser records:</span>
+              <span className="font-bold text-[var(--trivena-burgundy)]">Current browser records:</span>
               <div className="flex items-center gap-4 text-[#776b5d] font-semibold">
                 <span>Inventory: <strong className="text-[#30271f]">{products.length}</strong></span>
                 <span>Sales: <strong className="text-[#30271f]">{sellingRecords.length}</strong></span>
@@ -927,14 +917,14 @@ export const Settings: React.FC = () => {
           <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div className="flex items-center justify-between pb-4 border-b border-[#f0ebe3] mb-6">
               <div>
-                <h2 className="text-xl font-serif font-bold text-[#560110]">
+                <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
                   Purchase expense defaults
                 </h2>
                 <p className="text-xs text-[#776b5d] mt-1">
                   These configurable amounts are added to future purchase imports on a per-saree basis.
                 </p>
               </div>
-              <span className="font-serif font-bold text-lg text-[#560110]">
+              <span className="font-serif font-bold text-lg text-[var(--trivena-burgundy)]">
                 {formatMoney(totalExpensePerSaree)} / saree
               </span>
             </div>
@@ -954,7 +944,7 @@ export const Settings: React.FC = () => {
                       value={exp.name}
                       onChange={(e) => handleExpenseNameChange(idx, e.target.value)}
                       placeholder="e.g. Branding, Packaging"
-                      className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                      className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
                     />
                   </div>
                   <div className="col-span-4 sm:col-span-3">
@@ -968,14 +958,14 @@ export const Settings: React.FC = () => {
                       value={exp.value || ''}
                       onChange={(e) => handleExpenseValueChange(idx, e.target.value)}
                       placeholder="0.00"
-                      className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                      className="w-full bg-white border border-[#e5ddd1] rounded-lg px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
                     />
                   </div>
                   <div className="col-span-1 flex justify-center">
                     <button
                       type="button"
                       onClick={() => handleRemoveExpenseField(idx)}
-                      className="p-2 text-[#8b8176] hover:text-[#560110] hover:bg-[#fff7f6] rounded-lg transition cursor-pointer"
+                      className="p-2 text-[#8b8176] hover:text-[var(--trivena-burgundy)] hover:bg-[#fff7f6] rounded-lg transition cursor-pointer"
                       title="Remove expense"
                     >
                       <X className="w-4 h-4" />
@@ -989,14 +979,14 @@ export const Settings: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAddExpenseField}
-                className="px-4 py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[#560110] font-bold rounded-xl text-xs transition cursor-pointer"
+                className="px-4 py-2.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] font-bold rounded-xl text-xs transition cursor-pointer"
               >
                 ＋ Add expense field
               </button>
               <button
                 type="button"
                 onClick={handleSaveExpenseDefaults}
-                className="px-5 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer"
+                className="px-5 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs transition shadow-xs cursor-pointer"
               >
                 Save expense settings
               </button>

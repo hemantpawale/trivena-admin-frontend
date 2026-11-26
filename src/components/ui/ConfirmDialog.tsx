@@ -39,7 +39,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm font-medium text-[#560110] bg-[#f5f1ea] hover:bg-[#ebdcc4] transition"
+            className="px-4 py-2 rounded-lg text-sm font-medium text-[var(--trivena-burgundy)] bg-[#f5f1ea] hover:bg-[#ebdcc4] transition"
           >
             {cancelLabel}
           </button>
@@ -51,8 +51,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             }}
             className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
               isDestructive
-                ? 'bg-[#560110] text-white hover:bg-[#720a1b]'
-                : 'bg-[#c99b45] text-[#560110] hover:bg-[#b58732]'
+                ? 'bg-[var(--trivena-burgundy)] text-white hover:bg-[#720a1b]'
+                : 'bg-[var(--trivena-gold)] text-[var(--trivena-burgundy)] hover:bg-[#b58732]'
             }`}
           >
             {confirmLabel}

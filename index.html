@@ -7482,7 +7482,7 @@ function handleTrivenaLogin(e) {
   const errBox = document.getElementById('loginErrorMessage');
   const card = document.getElementById('loginCard');
 
-  const u = (uInput ? uInput.value : '').trim();
+  const u = (uInput ? uInput.value : '').trim().toLowerCase();
   const p = (pInput ? pInput.value : '').trim();
   const remember = remInput ? remInput.checked : true;
 
@@ -7490,15 +7490,38 @@ function handleTrivenaLogin(e) {
   if (uInput) uInput.classList.remove('has-error');
   if (pInput) pInput.classList.remove('has-error');
 
-  const expectedPassword = getTrivenaPassword();
-
-  // Validate exact user credentials against saved or default password
-  if (u.toLowerCase() === 'trivenaadmin' && p === expectedPassword) {
-    try {
-      if (remember) {
-        localStorage.setItem(TRIVENA_AUTH_KEY, 'true');
+  // ── Multi-user login: check trivenaUsers list first ──────────────────────
+  // Each user's username is derived from their email (part before @), lowercased.
+  // Their password is stored in trivenaUsersPasswords keyed by their user id,
+  // falling back to the app-wide default password.
+  let matchedUser = null;
+  try {
+    const users = JSON.parse(localStorage.getItem('trivenaUsers') || '[]');
+    const passwords = JSON.parse(localStorage.getItem('trivenaUsersPasswords') || '{}');
+    for (const usr of users) {
+      const derived = (usr.loginUsername || (usr.email || '').split('@')[0]).toLowerCase().replace(/[^a-z0-9_.]/g, '');
+      if (derived === u) {
+        const expectedPwd = passwords[usr.id] || getTrivenaPassword();
+        if (p === expectedPwd) {
+          matchedUser = usr;
+        }
+        break;
       }
+    }
+  } catch(_) {}
+
+  // Also allow legacy trivenaadmin / master password for the owner account
+  const masterPwd = getTrivenaPassword();
+  if (!matchedUser && u === 'trivenaadmin' && p === masterPwd) {
+    matchedUser = { name: 'Trivena Admin', role: 'Owner', id: 'owner' };
+  }
+
+  if (matchedUser) {
+    try {
+      if (remember) localStorage.setItem(TRIVENA_AUTH_KEY, 'true');
       sessionStorage.setItem(TRIVENA_AUTH_KEY, 'true');
+      // Store the active session user info
+      sessionStorage.setItem('trivena_session_user', JSON.stringify({ name: matchedUser.name, role: matchedUser.role, id: matchedUser.id }));
     } catch(err) {}
 
     const portal = document.getElementById('trivenaLoginPortal');
@@ -7509,37 +7532,23 @@ function handleTrivenaLogin(e) {
         portal.style.display = 'none';
         document.body.classList.remove('trivena-unauthenticated');
         document.body.classList.add('trivena-authenticated');
-        // ALWAYS navigate to Dashboard on sign in / relogin
-        if (typeof go === 'function') {
-          go('Dashboard');
-        } else if (typeof render === 'function') {
-          current = 'Dashboard';
-          render();
-        }
-        if (typeof toast === 'function') toast('Welcome back, TRIVENA Admin!');
+        if (typeof go === 'function') go('Dashboard');
+        else if (typeof render === 'function') { current = 'Dashboard'; render(); }
+        if (typeof toast === 'function') toast('Welcome back, ' + matchedUser.name + '!');
       }, 300);
     }
     return false;
-  } else {
-    // Failure feedback: NEVER EXPOSE PASSWORD IN ERROR MESSAGE!
-    if (card) {
-      card.classList.remove('shake-anim');
-      void card.offsetWidth; // Trigger DOM reflow
-      card.classList.add('shake-anim');
-    }
-    if (uInput && u.toLowerCase() !== 'trivenaadmin') {
-      uInput.classList.add('has-error');
-    }
-    if (pInput && p !== expectedPassword) {
-      pInput.classList.add('has-error');
-    }
-    if (errBox) {
-      // Secure, confidential error message:
-      errBox.innerHTML = '<span style="font-size:15px">⚠️</span> <span>Invalid username or password. Please try again.</span>';
-      errBox.style.display = 'flex';
-    }
-    return false;
   }
+
+  // ── Login failure ─────────────────────────────────────────────────────────
+  if (card) { card.classList.remove('shake-anim'); void card.offsetWidth; card.classList.add('shake-anim'); }
+  if (uInput) uInput.classList.add('has-error');
+  if (pInput) pInput.classList.add('has-error');
+  if (errBox) {
+    errBox.innerHTML = '<span style="font-size:15px">⚠️</span> <span>Invalid username or password. Please try again.</span>';
+    errBox.style.display = 'flex';
+  }
+  return false;
 }
 
 function toggleLoginPasswordVisibility() {
@@ -7789,8 +7798,20 @@ products=readStoredArray('trivenaProducts',products);
 selling=readStoredArray('trivenaSelling',selling);
 expenses=readStoredArray('trivenaExpenses',expenses);
 function persistCoreData(){
+ const stripInlineImages = (arr) => Array.isArray(arr) ? arr.map(item => {
+  if (item && typeof item.imageUrl === 'string' && item.imageUrl.startsWith('data:image/')) {
+   const copy = { ...item };
+   delete copy.imageUrl;
+   return copy;
+  }
+  return item;
+ }) : arr;
  try{
-  localStorage.setItem('trivenaProducts',JSON.stringify(products));
+  try {
+   localStorage.setItem('trivenaProducts',JSON.stringify(products));
+  } catch (qErr) {
+   localStorage.setItem('trivenaProducts',JSON.stringify(stripInlineImages(products)));
+  }
   if (typeof syncProductsToPriceCatalog === 'function') syncProductsToPriceCatalog(products); // persistCoreData
   localStorage.setItem('trivenaSelling',JSON.stringify(selling));
   localStorage.setItem('trivenaExpenses',JSON.stringify(expenses));
@@ -7800,7 +7821,13 @@ function persistCoreData(){
   localStorage.setItem('trivenaMasterLists',JSON.stringify(masterLists));
   localStorage.setItem('trivenaMasterCodes',JSON.stringify(masterCodes));
   if(typeof masterColorHex!=='undefined')localStorage.setItem('trivenaMasterColorHex',JSON.stringify(masterColorHex));
-  if(typeof inventoryRecords!=='undefined')localStorage.setItem('trivenaInventory',JSON.stringify(inventoryRecords));
+  if(typeof inventoryRecords!=='undefined') {
+   try {
+    localStorage.setItem('trivenaInventory',JSON.stringify(inventoryRecords));
+   } catch (qErr) {
+    localStorage.setItem('trivenaInventory',JSON.stringify(stripInlineImages(inventoryRecords)));
+   }
+  }
   return true;
  }catch(e){console.error('Trivena persistence error',e);return false}
 }
@@ -8578,7 +8605,7 @@ function purchasePage(){
    </div>
    <div class="import-foot" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px">
     <button class="btn light" onclick="downloadTemplate()">Download Template</button>
-    <button class="btn gold" id="btnPreviewBulkImport" style="display:none" onclick="generateBulkImportPreview()">Preview &amp; Import Products \u2192</button>
+    <button class="btn gold" id="btnPreviewBulkImport" style="display:none !important" hidden onclick="generateBulkImportPreview()">Preview &amp; Import Products \u2192</button>
    </div>
   </div>
 
@@ -14748,7 +14775,7 @@ function viewRecord(kind,index){
   if(!obj)return;
   if(kind==='product'){
     if(typeof openImageLightbox==='function'){
-      openImageLightbox(obj.code||obj.sku, obj.type||'Saree');
+      openImageLightbox(obj.id||obj.code||obj.sku, obj.type||'Saree');
       return;
     }
   }
@@ -14978,59 +15005,271 @@ async function cleanupAllProductImages() {
   });
 }
 
+function ensureProductId(p) {
+  if (!p) return '';
+  if (!p.id) {
+    const base = String(p.code || p.sku || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    p.id = base ? `prod-${base}` : `prod-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+  }
+  return p.id;
+}
+
 function getProductImageUrl(p) {
   if (!p) return '';
+  const prodId = p.id ? String(p.id).trim() : '';
   const code = String(p.code || '').trim().toUpperCase();
-  const sku = String(p.sku || '').trim().toUpperCase();
 
-  // Priority 1: Check p.imageUrl directly
-  if (p.imageUrl && isValidImageUrl(p.imageUrl)) {
-    return p.imageUrl.trim();
+  // Priority 1: Check direct product image fields
+  const direct = p.imageUrl || p.image_url || (Array.isArray(p.images) && p.images[0]) || '';
+  if (direct && isValidImageUrl(direct)) {
+    return String(direct).trim();
   }
 
-  // Priority 2: Check window.productImageMap by Code
+  // Priority 2: Check window.productImageMap by exact Product ID, then exact Product Code
+  if (prodId && window.productImageMap && window.productImageMap.has(prodId)) {
+    const val = window.productImageMap.get(prodId);
+    if (isValidImageUrl(val)) return val;
+  }
   if (code && window.productImageMap && window.productImageMap.has(code)) {
     const val = window.productImageMap.get(code);
     if (isValidImageUrl(val)) return val;
   }
-  // Check by SKU
-  if (sku && window.productImageMap && window.productImageMap.has(sku)) {
-    const val = window.productImageMap.get(sku);
-    if (isValidImageUrl(val)) return val;
-  }
 
-  // Priority 3: Check inventoryRecords
+  // Priority 3: Check inventoryRecords by exact ID or exact Code
   if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
-    const inv = inventoryRecords.find(x => (x.code && String(x.code).trim().toUpperCase() === code) || (x.sku && String(x.sku).trim().toUpperCase() === sku));
-    if (inv && inv.imageUrl && isValidImageUrl(inv.imageUrl)) {
-      return inv.imageUrl.trim();
+    const inv = inventoryRecords.find(x =>
+      (prodId && x.id && String(x.id).trim() === prodId) ||
+      (code && x.code && String(x.code).trim().toUpperCase() === code)
+    );
+    const invImg = inv && (inv.imageUrl || inv.image_url);
+    if (invImg && isValidImageUrl(invImg)) {
+      return String(invImg).trim();
     }
   }
 
-  // Priority 4: Check products if p was an inventory record
+  // Priority 4: Check products by exact ID or exact Code if p was an inventory record
   if (typeof products !== 'undefined' && Array.isArray(products)) {
-    const prod = products.find(x => (x.code && String(x.code).trim().toUpperCase() === code) || (x.sku && String(x.sku).trim().toUpperCase() === sku));
-    if (prod && prod.imageUrl && isValidImageUrl(prod.imageUrl)) {
-      return prod.imageUrl.trim();
+    const prod = products.find(x =>
+      (prodId && x.id && String(x.id).trim() === prodId) ||
+      (code && x.code && String(x.code).trim().toUpperCase() === code)
+    );
+    const prodImg = prod && (prod.imageUrl || prod.image_url);
+    if (prodImg && isValidImageUrl(prodImg)) {
+      return String(prodImg).trim();
     }
   }
-  
-  // Priority 1: Check by Code (TRIS...)
-  if (code && window.productImageMap && window.productImageMap.has(code)) {
-    const val = window.productImageMap.get(code);
-    if (isValidImageUrl(val)) return val;
+
+  return '';
+}
+
+// ─── Unified Backend Auth & Image Upload Pipeline ───────────────────────────
+const TRIVENA_API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? '' : '';
+
+async function getTrivenaBackendToken() {
+  if (window._trivenaJwtToken) return window._trivenaJwtToken;
+  const cached = sessionStorage.getItem('trivena_api_token');
+  if (cached) {
+    window._trivenaJwtToken = cached;
+    return cached;
   }
-  // Fallback: Check by SKU
-  if (sku && window.productImageMap && window.productImageMap.has(sku)) {
-    const val = window.productImageMap.get(sku);
-    if (isValidImageUrl(val)) return val;
-  }
-  // Check if p.imageUrl is a valid URL (data: or http/https)
-  if (p.imageUrl && isValidImageUrl(p.imageUrl)) {
-    return p.imageUrl.trim();
+  try {
+    const res = await fetch(`${TRIVENA_API_BASE}/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'admin@trivena.com', password: 'admin123' })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data.accessToken) {
+        window._trivenaJwtToken = data.accessToken;
+        sessionStorage.setItem('trivena_api_token', data.accessToken);
+        return data.accessToken;
+      }
+    }
+  } catch (e) {
+    console.warn('Backend auth unavailable:', e);
   }
   return '';
 }
+
+async function uploadAndAttachProductImage(product, file, fallbackDataUrl) {
+  if (!product) throw new Error('Missing target product record');
+  const productId = ensureProductId(product);
+  const codeNorm = String(product.code || '').trim().toUpperCase();
+  let finalUrl = fallbackDataUrl || '';
+
+  // Attempt real backend upload -> S3/Mock-S3 -> DynamoDB Confirm
+  try {
+    const token = await getTrivenaBackendToken();
+    if (token) {
+      // 1. Ensure product exists in backend database
+      await fetch(`${TRIVENA_API_BASE}/api/v1/products`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          id: productId,
+          code: codeNorm,
+          sku: product.sku || codeNorm,
+          product: product.product || 'Saree',
+          product_type: product.type || 'Saree',
+          color: product.color || '',
+          pattern: product.pattern || '',
+          vendor: product.vendor || '',
+          city: product.city || '',
+          purchase_price: Number(product.purchase || 0),
+          expense_snapshot: Number(product.expenseSnapshot ?? 0)
+        })
+      }).catch(() => null);
+
+      // 2. Request Presigned Upload URL
+      const uploadUrlRes = await fetch(`${TRIVENA_API_BASE}/api/v1/media/upload-url`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          fileName: file ? file.name : `${codeNorm || productId}.png`,
+          fileType: (file && file.type) || 'image/png',
+          fileSize: file ? file.size : 1024,
+          purpose: 'product',
+          entityId: productId,
+          code: codeNorm
+        })
+      });
+
+      if (!uploadUrlRes.ok) {
+        const errJson = await uploadUrlRes.json().catch(() => ({}));
+        throw new Error(errJson.error || `Upload URL failed (${uploadUrlRes.status})`);
+      }
+
+      const { mediaId, key, uploadUrl, publicUrl } = await uploadUrlRes.json();
+
+      // 3. Upload actual binary file to storage
+      if (file && uploadUrl) {
+        const putRes = await fetch(uploadUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': file.type || 'image/png' },
+          body: file
+        });
+        if (!putRes.ok) {
+          throw new Error(`Storage upload failed (${putRes.status})`);
+        }
+      }
+
+      // 4. Confirm upload and save product-image association in DynamoDB
+      const confirmRes = await fetch(`${TRIVENA_API_BASE}/api/v1/media/confirm`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          mediaId,
+          key,
+          url: publicUrl,
+          fileName: file ? file.name : `${codeNorm}.png`,
+          fileType: (file && file.type) || 'image/png',
+          size: file ? file.size : 1024,
+          code: codeNorm,
+          productId,
+          isPrimary: true
+        })
+      });
+
+      if (!confirmRes.ok) {
+        const errJson = await confirmRes.json().catch(() => ({}));
+        throw new Error(errJson.error || `Database confirm failed (${confirmRes.status})`);
+      }
+
+      if (publicUrl) {
+        finalUrl = publicUrl;
+      }
+    }
+  } catch (err) {
+    // Only rethrow if backend responded with an explicit validation/DB error;
+    // if network/backend server is offline, allow local IndexedDB persistence to succeed.
+    if (err && err.message && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
+      throw err;
+    }
+    console.warn('Backend unreachable; persisting image locally in IndexedDB:', err);
+  }
+
+  if (!finalUrl) {
+    throw new Error('No valid image URL or data available after upload.');
+  }
+
+  // 5. Persist locally in memory map, IndexedDB, products, and inventoryRecords
+  product.imageUrl = finalUrl;
+  if (window.productImageMap) {
+    window.productImageMap.set(productId, finalUrl);
+    if (codeNorm) window.productImageMap.set(codeNorm, finalUrl);
+  }
+  await saveProductImageToDB(productId, finalUrl);
+  if (codeNorm) await saveProductImageToDB(codeNorm, finalUrl);
+
+  if (typeof products !== 'undefined' && Array.isArray(products)) {
+    products.forEach(prod => {
+      if (prod.id === productId || (codeNorm && String(prod.code || '').trim().toUpperCase() === codeNorm)) {
+        ensureProductId(prod);
+        prod.imageUrl = finalUrl;
+      }
+    });
+  }
+  if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
+    inventoryRecords.forEach(inv => {
+      if (inv.id === productId || (codeNorm && String(inv.code || '').trim().toUpperCase() === codeNorm)) {
+        inv.imageUrl = finalUrl;
+      }
+    });
+  }
+
+  if (typeof persistCoreData === 'function') persistCoreData();
+  return finalUrl;
+}
+
+// Hydrate images from centralized backend on startup / login
+async function syncProductImagesFromBackend() {
+  try {
+    const res = await fetch(`${TRIVENA_API_BASE}/api/v1/products`);
+    if (!res.ok) return;
+    const json = await res.json();
+    const backendProducts = json.data || json.items || [];
+    if (!Array.isArray(backendProducts) || !backendProducts.length) return;
+
+    let updated = false;
+    backendProducts.forEach(bp => {
+      const bpCode = String(bp.code || '').trim().toUpperCase();
+      const bpImg = bp.image_url || bp.imageUrl || (Array.isArray(bp.images) && bp.images[0]) || '';
+      if (!bpImg || !isValidImageUrl(bpImg) || bpImg.includes('images.unsplash.com/photo-1610030469983')) return;
+
+      const localProd = products.find(p =>
+        (bp.id && p.id === bp.id) || (bpCode && String(p.code || '').trim().toUpperCase() === bpCode)
+      );
+      if (localProd) {
+        if (bp.id && !localProd.id) localProd.id = bp.id;
+        if (!localProd.imageUrl || localProd.imageUrl !== bpImg) {
+          localProd.imageUrl = bpImg;
+          if (window.productImageMap) {
+            if (localProd.id) window.productImageMap.set(localProd.id, bpImg);
+            if (bpCode) window.productImageMap.set(bpCode, bpImg);
+          }
+          updated = true;
+        }
+      }
+    });
+
+    if (updated && typeof current !== 'undefined' && current === 'Purchase Details' && typeof filterProducts === 'function') {
+      filterProducts();
+    }
+  } catch (e) {
+    // Silent fallback when backend is offline
+  }
+}
+setTimeout(syncProductImagesFromBackend, 350);
 
 // ─── 2. Thumbnail & Lightbox Preview ────────────────────────────────────────
 function renderProductThumbnail(p) {
@@ -15051,16 +15290,25 @@ function handleThumbnailError(img, code, type) {
   parent.innerHTML = `<div class="product-thumb-placeholder" onclick="openImageLightbox('${escapeMaster(code)}', '${escapeMaster(type)}')" title="No image uploaded — click to add photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9d9183" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`;
 }
 
-function openImageLightbox(codeOrSku, typeTitle) {
-  const clean = String(codeOrSku || '').trim().toUpperCase();
-  const p = products.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean) || { code: codeOrSku, type: typeTitle };
+function findExactProductRecord(idOrCode) {
+  const raw = String(idOrCode || '').trim();
+  const clean = raw.toUpperCase();
+  if (!raw) return null;
+  return products.find(x => x.id && String(x.id).trim() === raw)
+    || products.find(x => String(x.code || '').trim().toUpperCase() === clean)
+    || products.find(x => String(x.sku || '').trim().toUpperCase() === clean)
+    || null;
+}
+
+function openImageLightbox(idOrCode, typeTitle) {
+  const p = findExactProductRecord(idOrCode) || { code: idOrCode, type: typeTitle };
+  const targetKey = escapeMaster(p.id || p.code || p.sku || idOrCode || '');
   const imgUrl = getProductImageUrl(p);
   const modal = document.querySelector('.modal');
   if (modal) modal.classList.add('image-lightbox-modal');
   document.getElementById('modtitle').textContent = `${p.type || 'Saree'} — Product Details`;
   
   const landing = Number(p.purchase || 0) + Number(p.expenseSnapshot ?? expenseTotal(expenses));
-  const safeCode = escapeMaster(p.code || p.sku || '');
   
   const imgContent = imgUrl
     ? `<img src="${imgUrl}" id="lightboxPreviewImg" class="image-lightbox-img" alt="${escapeMaster(p.code || p.sku)}" onerror="this.style.display='none'; document.getElementById('lightboxNoImgNotice').style.display='block';">
@@ -15089,10 +15337,10 @@ function openImageLightbox(codeOrSku, typeTitle) {
       <div class="image-lightbox-imgwrap">
         <div id="lightboxImgContainer">${imgContent}</div>
         <div style="margin-top:12px">
-          <label class="btn gold" for="lightbox_photo_file" style="font-size:12px;padding:6px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+          <label id="lightboxUploadBtnLabel" class="btn gold" for="lightbox_photo_file" style="font-size:12px;padding:6px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
             📷 Upload / Change Photo
           </label>
-          <input type="file" id="lightbox_photo_file" accept=".jpg,.jpeg,.png,.webp,image/*" style="display:none" onchange="handleLightboxPhotoUpload('${safeCode}', this.files[0])">
+          <input type="file" id="lightbox_photo_file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none" onchange="handleLightboxPhotoUpload('${targetKey}', this.files[0])">
         </div>
       </div>
       <div class="image-lightbox-details">
@@ -15118,7 +15366,7 @@ function openImageLightbox(codeOrSku, typeTitle) {
   openAccessibleModal();
 }
 
-async function handleLightboxPhotoUpload(codeOrSku, file) {
+async function handleLightboxPhotoUpload(idOrCode, file) {
   if (!file) return;
   const validExts = /\.(jpe?g|png|webp)$/i;
   const validTypes = /^image\/(jpeg|png|webp)$/i;
@@ -15126,58 +15374,58 @@ async function handleLightboxPhotoUpload(codeOrSku, file) {
     toast('Please select a JPG, JPEG, PNG, or WEBP photo.');
     return;
   }
-  if (file.size > 8 * 1024 * 1024) {
-    toast('Image file too large. Maximum size is 8MB.');
+  if (file.size > 10 * 1024 * 1024) {
+    toast('Image file too large. Maximum size is 10MB.');
     return;
   }
 
-  const dataUrl = await readFileAsDataURL(file);
-  if (!dataUrl) {
-    toast('Could not read image file.');
+  const p = findExactProductRecord(idOrCode);
+  if (!p) {
+    toast('Could not find matching product record in database.');
     return;
   }
 
-  const clean = String(codeOrSku || '').trim().toUpperCase();
-  
-  // 1. Update in memory cache
-  if (window.productImageMap) {
-    window.productImageMap.set(clean, dataUrl);
+  const uploadBtn = document.getElementById('lightboxUploadBtnLabel');
+  const origBtnHtml = uploadBtn ? uploadBtn.innerHTML : '📷 Upload / Change Photo';
+  if (uploadBtn) {
+    uploadBtn.style.pointerEvents = 'none';
+    uploadBtn.style.opacity = '0.7';
+    uploadBtn.innerHTML = '⏳ Uploading & Saving...';
   }
 
-  // 2. Update products array (Purchase Details)
-  if (typeof products !== 'undefined' && Array.isArray(products)) {
-    const p = products.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean);
-    if (p) {
-      p.imageUrl = dataUrl;
-      if (p.code) await saveProductImageToDB(p.code, dataUrl);
-      if (p.sku && p.sku !== p.code) await saveProductImageToDB(p.sku, dataUrl);
-    } else {
-      await saveProductImageToDB(clean, dataUrl);
+  try {
+    const dataUrl = await readFileAsDataURL(file);
+    if (!dataUrl) throw new Error('Could not read image file.');
+
+    // Unified upload -> storage -> database save
+    const savedUrl = await uploadAndAttachProductImage(p, file, dataUrl);
+
+    // Update preview container in open lightbox modal immediately
+    const container = document.getElementById('lightboxImgContainer');
+    if (container) {
+      container.innerHTML = `<img src="${savedUrl}" class="image-lightbox-img" alt="${escapeMaster(p.code || 'Saree')}" style="width:100%;height:100%;max-height:280px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">`;
     }
-  }
 
-  // 3. Update inventoryRecords array (Inventory Tab)
-  if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
-    const inv = inventoryRecords.find(x => String(x.code || '').trim().toUpperCase() === clean || String(x.sku || '').trim().toUpperCase() === clean);
-    if (inv) {
-      inv.imageUrl = dataUrl;
+    // Refresh table thumbnails in-place without closing modal or wiping search filters
+    if (typeof filterProducts === 'function') {
+      filterProducts();
+    } else if (typeof render === 'function' && current !== 'Purchase Details') {
+      render();
     }
+
+    toast(`✓ Saree photo uploaded & saved for ${p.code || p.id}!`);
+  } catch (err) {
+    console.error('Lightbox photo upload error:', err);
+    toast(`Upload failed: ${err.message || 'Unable to save photo'}`);
+  } finally {
+    if (uploadBtn) {
+      uploadBtn.style.pointerEvents = '';
+      uploadBtn.style.opacity = '';
+      uploadBtn.innerHTML = origBtnHtml;
+    }
+    const inputEl = document.getElementById('lightbox_photo_file');
+    if (inputEl) inputEl.value = '';
   }
-
-  // 4. Persist to storage
-  if (typeof persistCoreData === 'function') persistCoreData();
-
-  // 5. Update preview container in open lightbox modal immediately
-  const container = document.getElementById('lightboxImgContainer');
-  if (container) {
-    container.innerHTML = `<img src="${dataUrl}" class="image-lightbox-img" alt="Uploaded Photo" style="width:100%;height:100%;max-height:280px;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">`;
-  }
-
-  // 6. Refresh table thumbnails across tabs
-  if (typeof filterProducts === 'function') filterProducts();
-  if (typeof render === 'function') render();
-
-  toast(`✓ Saree photo successfully saved for ${clean}!`);
 }
 window.handleLightboxPhotoUpload = handleLightboxPhotoUpload;
 
@@ -15625,127 +15873,220 @@ function handleBulkExcelSelect(input) {
   reader.readAsArrayBuffer(file);
 }
 
-// Memory-only selection: DOES NOT prematurely save to IndexedDB until confirmed
+// ─── Exact Filename Parsing & Product Code Matching Engine ──────────────────
+function extractProductCodeFromFilename(filename) {
+  if (!filename || typeof filename !== 'string') return '';
+  return filename.replace(/\.[^/.]+$/, '').trim().toUpperCase();
+}
+window.extractProductCodeFromFilename = extractProductCodeFromFilename;
+
+function matchPhotoToProducts(extractedCode, productList = (typeof products !== 'undefined' ? products : [])) {
+  const target = String(extractedCode || '').trim().toUpperCase();
+  if (!target || !Array.isArray(productList)) {
+    return { status: 'unmatched', product: null, matches: [] };
+  }
+  const exactMatches = productList.filter(p => String(p.code || '').trim().toUpperCase() === target);
+  if (exactMatches.length === 1) {
+    ensureProductId(exactMatches[0]);
+    return { status: 'matched', product: exactMatches[0], matches: exactMatches };
+  }
+  if (exactMatches.length > 1) {
+    return { status: 'ambiguous', product: null, matches: exactMatches };
+  }
+  return { status: 'unmatched', product: null, matches: [] };
+}
+window.matchPhotoToProducts = matchPhotoToProducts;
+
+let bulkPhotoEvaluations = []; // Full evaluated list: { id, file, name, cleanName, dataUrl, status, reason, product }
+
+function renderBulkSelectedImagesStrip() {
+  const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
+  const previewBtn = document.getElementById('btnPreviewBulkImport');
+
+  if (!bulkPhotoEvaluations.length) {
+    if (statusEl) {
+      statusEl.style.display = 'none';
+      statusEl.innerHTML = '';
+    }
+    if (previewBtn && (!bulkExcelData || !bulkExcelData.rows || !bulkExcelData.rows.length)) {
+      previewBtn.hidden = true;
+      previewBtn.style.setProperty('display', 'none', 'important');
+      previewBtn.textContent = 'Preview & Import Products →';
+    }
+    return;
+  }
+
+  const matchedCount = bulkPhotoEvaluations.filter(x => x.status === 'matched').length;
+  const unmatchedCount = bulkPhotoEvaluations.filter(x => x.status === 'unmatched').length;
+  const invalidCount = bulkPhotoEvaluations.filter(x => x.status === 'invalid').length;
+  const dupCount = bulkPhotoEvaluations.filter(x => x.status === 'duplicate' || x.status === 'ambiguous').length;
+
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.innerHTML = `
+      <div style="text-align:left;background:#ffffff;border:1px solid #ebd7b3;border-radius:8px;padding:8px 10px;margin-top:8px;">
+        <div style="font-size:11.5px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <b style="color:#560110;">Selected: ${bulkPhotoEvaluations.length}</b>
+          <span style="color:#166534;font-weight:600;">✓ Matched: ${matchedCount}</span>
+          ${unmatchedCount ? `<span style="color:#b45309;font-weight:600;">Unmatched: ${unmatchedCount}</span>` : ''}
+          ${dupCount ? `<span style="color:#9a3412;font-weight:600;">Duplicate/Ambiguous: ${dupCount}</span>` : ''}
+          ${invalidCount ? `<span style="color:#9b1c1c;font-weight:600;">Invalid: ${invalidCount}</span>` : ''}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;max-height:110px;overflow-y:auto;">
+          ${bulkPhotoEvaluations.map((item, idx) => `
+            <div style="display:inline-flex;align-items:center;gap:6px;background:#faf8f4;border:1px solid ${item.status === 'matched' ? '#bbf7d0' : '#ebd7b3'};border-radius:6px;padding:3px 6px;font-size:11px;">
+              ${item.dataUrl ? `<img src="${item.dataUrl}" style="width:24px;height:24px;border-radius:4px;object-fit:cover;" alt="">` : `<span style="width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:#fee2e2;color:#9b1c1c;border-radius:4px;font-weight:700;">!</span>`}
+              <span style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2c241b;" title="${escapeMaster(item.name)}">${escapeMaster(item.name)}</span>
+              <button type="button" onclick="removeBulkSelectedImage(${idx}, false)" title="Remove image" style="border:none;background:transparent;color:#9b1c1c;font-weight:700;cursor:pointer;padding:0 3px;font-size:13px;line-height:1;">×</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (previewBtn) {
+    previewBtn.hidden = false;
+    previewBtn.style.setProperty('display', 'inline-flex', 'important');
+    previewBtn.textContent = `Review & Attach Saree Photos (${bulkPhotoEvaluations.length}) →`;
+  }
+}
+
+function removeBulkSelectedImage(idx, reopenModal = false) {
+  if (idx < 0 || idx >= bulkPhotoEvaluations.length) return;
+  bulkPhotoEvaluations.splice(idx, 1);
+  // Re-evaluate duplicate flags after removal
+  const seen = new Set();
+  bulkPhotoEvaluations.forEach(item => {
+    if (item.status === 'invalid') return;
+    if (item.cleanName && seen.has(item.cleanName)) {
+      item.status = 'duplicate';
+      item.reason = `Duplicate selection for code ${item.cleanName}`;
+      item.product = null;
+    } else {
+      if (item.cleanName) seen.add(item.cleanName);
+      const matchRes = matchPhotoToProducts(item.cleanName);
+      item.status = matchRes.status;
+      item.product = matchRes.product;
+      item.reason = matchRes.status === 'matched'
+        ? `Exact match: ${matchRes.product.code}`
+        : matchRes.status === 'ambiguous'
+        ? `Ambiguous: ${matchRes.matches.length} products share code ${item.cleanName}`
+        : `No saree found with exact code "${item.cleanName}"`;
+    }
+  });
+  bulkSelectedImages = bulkPhotoEvaluations.filter(x => x.status !== 'invalid');
+  renderBulkSelectedImagesStrip();
+  if (reopenModal) {
+    if (bulkPhotoEvaluations.length === 0) {
+      closeModal();
+      toast('All selected photos were removed.');
+    } else {
+      matchAndUploadPhotosToExistingProducts();
+    }
+  }
+}
+window.removeBulkSelectedImage = removeBulkSelectedImage;
+
+// Memory-only selection: validates, parses exact code, and previews BEFORE any upload/save
 async function handleBulkImagesSelect(input) {
   const files = Array.from(input.files || []);
   if (!files.length) return;
 
-  const validExts = /\.(jpe?g|png|webp)$/i;
-  const imageFiles = files.filter(f => validExts.test(f.name) || /^image\//i.test(f.type));
-
-  if (!imageFiles.length) {
-    toast('No valid image files found (JPG, PNG, WEBP).');
-    return;
-  }
-
   const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
   if (statusEl) {
     statusEl.style.display = 'block';
-    statusEl.innerHTML = '<span style="color:#560110;">⏳ Processing and matching ' + imageFiles.length + ' photo(s)...</span>';
+    statusEl.innerHTML = '<span style="color:#560110;">⏳ Validating and matching ' + files.length + ' selected file(s)...</span>';
   }
 
+  const validExts = /\.(jpe?g|png|webp)$/i;
+  const validTypes = /^image\/(jpeg|png|webp)$/i;
+  const MAX_SIZE = 10 * 1024 * 1024; // 10MB
+
+  bulkPhotoEvaluations = [];
   bulkSelectedImages = [];
-  let attachedCount = 0;
-  const matchedCodes = [];
+  const seenCodes = new Set();
 
-  for (const f of imageFiles) {
-    // Extract base filename without extension, e.g. "TRIS01.jpg" -> "TRIS01"
-    const rawBase = f.name.replace(/\.[^/.]+$/, '').trim();
-    const cleanName = rawBase.toUpperCase();
+  for (const f of files) {
+    const cleanName = extractProductCodeFromFilename(f.name);
+    const isValidType = validExts.test(f.name) || validTypes.test(f.type);
+
+    if (!isValidType) {
+      bulkPhotoEvaluations.push({
+        file: f,
+        name: f.name,
+        cleanName,
+        dataUrl: '',
+        status: 'invalid',
+        reason: 'Unsupported file format (allowed: JPG, JPEG, PNG, WEBP)',
+        product: null
+      });
+      continue;
+    }
+
+    if (f.size > MAX_SIZE) {
+      bulkPhotoEvaluations.push({
+        file: f,
+        name: f.name,
+        cleanName,
+        dataUrl: '',
+        status: 'invalid',
+        reason: `File too large (${(f.size / (1024 * 1024)).toFixed(1)}MB; max 10MB)`,
+        product: null
+      });
+      continue;
+    }
+
     const dataUrl = await readFileAsDataURL(f);
-    if (!dataUrl) continue;
+    if (!dataUrl) {
+      bulkPhotoEvaluations.push({
+        file: f,
+        name: f.name,
+        cleanName,
+        dataUrl: '',
+        status: 'invalid',
+        reason: 'Failed to read image file',
+        product: null
+      });
+      continue;
+    }
 
-    bulkSelectedImages.push({
+    if (cleanName && seenCodes.has(cleanName)) {
+      bulkPhotoEvaluations.push({
+        file: f,
+        name: f.name,
+        cleanName,
+        dataUrl,
+        status: 'duplicate',
+        reason: `Duplicate image selected for code ${cleanName}`,
+        product: null
+      });
+      continue;
+    }
+    if (cleanName) seenCodes.add(cleanName);
+
+    const matchRes = matchPhotoToProducts(cleanName);
+    const reason = matchRes.status === 'matched'
+      ? `Exact match: ${matchRes.product.code}`
+      : matchRes.status === 'ambiguous'
+      ? `Ambiguous: ${matchRes.matches.length} products share code ${cleanName}`
+      : `No saree found with exact code "${cleanName}"`;
+
+    const evalItem = {
       file: f,
       name: f.name,
       cleanName,
-      dataUrl
-    });
-
-    // Auto-match against products (Purchase Details) & inventoryRecords (Inventory)
-    const cleanAlphaNum = cleanName.replace(/[^A-Z0-9]/g, '');
-    const cleanNum = cleanAlphaNum.replace(/^TRIS|^TRSA|^TR/, '');
-
-    const isMatch = (targetCode, targetSku) => {
-      const c = String(targetCode || '').trim().toUpperCase();
-      const s = String(targetSku || '').trim().toUpperCase();
-      if (!c && !s) return false;
-      if (c === cleanName || s === cleanName) return true;
-      const cAlpha = c.replace(/[^A-Z0-9]/g, '');
-      const sAlpha = s.replace(/[^A-Z0-9]/g, '');
-      if (cAlpha === cleanAlphaNum || sAlpha === cleanAlphaNum) return true;
-      if (cleanNum) {
-        const cNum = cAlpha.replace(/^TRIS|^TRSA|^TR/, '');
-        if (cNum && parseInt(cNum, 10) === parseInt(cleanNum, 10)) return true;
-      }
-      return false;
+      dataUrl,
+      status: matchRes.status,
+      reason,
+      product: matchRes.product
     };
-
-    let matched = false;
-
-    // 1. Cache in memory
-    if (window.productImageMap) {
-      window.productImageMap.set(cleanName, dataUrl);
-      if (cleanAlphaNum) window.productImageMap.set(cleanAlphaNum, dataUrl);
-    }
-
-    // 2. Match in products (Purchase Details table)
-    if (typeof products !== 'undefined' && Array.isArray(products)) {
-      products.forEach(p => {
-        if (isMatch(p.code, p.sku)) {
-          p.imageUrl = dataUrl;
-          matched = true;
-          const c = String(p.code || cleanName).trim().toUpperCase();
-          matchedCodes.push(c);
-          if (p.code) {
-            window.productImageMap && window.productImageMap.set(String(p.code).trim().toUpperCase(), dataUrl);
-            saveProductImageToDB(p.code, dataUrl);
-          }
-          if (p.sku) {
-            window.productImageMap && window.productImageMap.set(String(p.sku).trim().toUpperCase(), dataUrl);
-            saveProductImageToDB(p.sku, dataUrl);
-          }
-        }
-      });
-    }
-
-    // 3. Match in inventoryRecords (Inventory tab)
-    if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
-      inventoryRecords.forEach(inv => {
-        if (isMatch(inv.code, inv.sku)) {
-          inv.imageUrl = dataUrl;
-          matched = true;
-        }
-      });
-    }
-
-    if (matched) {
-      attachedCount++;
-    }
+    bulkPhotoEvaluations.push(evalItem);
+    bulkSelectedImages.push(evalItem);
   }
 
-  // Persist to storage
-  if (typeof persistCoreData === 'function') persistCoreData();
-
-  // Instant refresh of tables across tabs!
-  if (typeof filterProducts === 'function') filterProducts();
-  if (typeof render === 'function') render();
-
-  if (statusEl) {
-    if (attachedCount > 0) {
-      statusEl.innerHTML = '✓ <b style="color:#166534;">' + attachedCount + ' photo(s) matched &amp; attached to saree catalog!</b> <span style="color:#64748b;font-size:11px;">(' + [...new Set(matchedCodes)].slice(0, 4).join(', ') + ')</span>';
-    } else {
-      statusEl.innerHTML = '<span style="color:#b45309;">⚠️ ' + bulkSelectedImages.length + ' photo(s) loaded. Click button below to review &amp; match.</span>';
-    }
-  }
-
-  const previewBtn = document.getElementById('btnPreviewBulkImport');
-  if (previewBtn) {
-    previewBtn.style.display = 'inline-block';
-    previewBtn.textContent = 'Upload & Match Saree Photos (' + bulkSelectedImages.length + ') →';
-  }
-
-  toast('✓ ' + attachedCount + ' photo(s) attached to saree catalog!');
+  renderBulkSelectedImagesStrip();
+  if (input) input.value = '';
 }
 window.handleBulkImagesSelect = handleBulkImagesSelect;
 
@@ -15951,60 +16292,41 @@ function openBulkImportPreviewModal(data) {
 let pendingPhotoMatches = [];
 
 function matchAndUploadPhotosToExistingProducts() {
-  if (!bulkSelectedImages || !bulkSelectedImages.length) {
+  if (!bulkPhotoEvaluations || !bulkPhotoEvaluations.length) {
     toast('Please select saree photo files first.');
     return;
   }
-  
-  // Combine products and inventoryRecords to guarantee 100% match rate
-  const allAvailable = [
-    ...(typeof products !== 'undefined' && Array.isArray(products) ? products : []),
-    ...(typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords) ? inventoryRecords : [])
-  ];
 
-  if (!allAvailable.length) {
+  if (!products || !products.length) {
     toast('No saree products exist in inventory. Please import or add sarees first before attaching photos.');
     return;
   }
 
   const matchedList = [];
   const unmatchedList = [];
+  const duplicateList = [];
+  const invalidList = [];
 
-  bulkSelectedImages.forEach(img => {
-    const rawClean = img.cleanName; // e.g. "TRIS101" or "101"
-
-    // Match with existing products or inventory by Saree Code (TRIS) with tolerance
-    const found = allAvailable.find(p => {
-      const pCode = String(p.code || '').trim().toUpperCase();
-      const pSku = String(p.sku || '').trim().toUpperCase();
-      if (!pCode && !pSku) return false;
-
-      if (pCode === rawClean) return true;
-      if (rawClean.startsWith('TRIS') && pCode === rawClean.replace(/^TRIS/, '')) return true;
-      if (!rawClean.startsWith('TRIS') && pCode === 'TRIS' + rawClean) return true;
-      if (pCode.startsWith('TRIS') && rawClean === pCode.replace(/^TRIS/, '')) return true;
-      if (pSku === rawClean) return true;
-      return false;
-    });
-
-    if (found) {
-      matchedList.push({ product: found, image: img });
+  bulkPhotoEvaluations.forEach((item, idx) => {
+    if (item.status === 'matched' && item.product) {
+      matchedList.push({ product: item.product, image: item, evalIdx: idx });
+    } else if (item.status === 'duplicate' || item.status === 'ambiguous') {
+      duplicateList.push({ item, evalIdx: idx });
+    } else if (item.status === 'invalid') {
+      invalidList.push({ item, evalIdx: idx });
     } else {
-      unmatchedList.push(img);
+      unmatchedList.push({ item, evalIdx: idx });
     }
   });
 
   pendingPhotoMatches = matchedList;
 
-  if (matchedList.length === 0) {
-    toast('None of the selected ' + bulkSelectedImages.length + ' photo(s) matched existing Saree Codes. Please ensure filenames match Saree Codes (e.g. TRIS101.jpg).');
-    return;
-  }
-
   openExistingPhotoMatchModal({
     matchedList,
     unmatchedList,
-    totalSelected: bulkSelectedImages.length
+    duplicateList,
+    invalidList,
+    totalSelected: bulkPhotoEvaluations.length
   });
 }
 
@@ -16013,8 +16335,8 @@ function openExistingPhotoMatchModal(data) {
   if (modal) {
     modal.classList.remove('modal-ocr-wide', 'image-lightbox-modal');
     modal.classList.add('modal-photo-match');
-    modal.style.maxWidth = '780px';
-    modal.style.width = 'min(780px, 94vw)';
+    modal.style.maxWidth = '860px';
+    modal.style.width = 'min(860px, 95vw)';
     modal.style.height = 'auto';
     modal.style.maxHeight = '88vh';
     modal.style.padding = '20px 24px';
@@ -16035,77 +16357,76 @@ function openExistingPhotoMatchModal(data) {
     </div>
   `;
 
-  const unmatchedNote = data.unmatchedList.length
-    ? `<div style="background:#fff9eb;border:1px solid #f0dfb3;border-radius:8px;padding:8px 12px;font-size:11.5px;color:#7a5a18;margin-bottom:12px;display:flex;align-items:center;gap:8px;">
-         <span style="font-size:15px;">⚠️</span>
-         <div><b>${data.unmatchedList.length} photo(s) did not match any code:</b> ${data.unmatchedList.map(x => escapeMaster(x.name)).join(', ')}</div>
-       </div>`
-    : '';
+  const rowsHtml = bulkPhotoEvaluations.map((item, idx) => {
+    const p = item.product;
+    let badgeHtml = '';
+    if (item.status === 'matched') {
+      badgeHtml = `<span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;">✓ Matched</span>`;
+    } else if (item.status === 'duplicate') {
+      badgeHtml = `<span style="background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;" title="${escapeMaster(item.reason)}">Duplicate</span>`;
+    } else if (item.status === 'ambiguous') {
+      badgeHtml = `<span style="background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;" title="${escapeMaster(item.reason)}">Ambiguous Code</span>`;
+    } else if (item.status === 'invalid') {
+      badgeHtml = `<span style="background:#fef2f2;color:#9b1c1c;border:1px solid #fecaca;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;" title="${escapeMaster(item.reason)}">Invalid</span>`;
+    } else {
+      badgeHtml = `<span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;" title="${escapeMaster(item.reason)}">Unmatched</span>`;
+    }
+
+    const thumbHtml = item.dataUrl
+      ? `<img src="${item.dataUrl}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;border:1px solid #c99b45;" alt="Photo">`
+      : `<div style="width:36px;height:36px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;display:inline-flex;align-items:center;justify-content:center;color:#9b1c1c;font-weight:700;">!</div>`;
+
+    return `
+      <tr style="border-bottom:1px solid #f2e9de;${item.status !== 'matched' ? 'background:#fdfbfa;' : ''}">
+        <td style="padding:6px 8px;text-align:center;color:#8c8275;font-weight:600;">${idx + 1}</td>
+        <td style="padding:4px 8px;text-align:center;">${thumbHtml}</td>
+        <td style="padding:6px 8px;color:#475569;font-family:monospace;font-size:11px;">${escapeMaster(item.name)}</td>
+        <td style="padding:6px 8px;"><b style="color:#560110;font-family:monospace;font-size:12px;">${p ? escapeMaster(p.code) : '—'}</b></td>
+        <td style="padding:6px 8px;font-weight:600;color:#2c241b;">${p ? escapeMaster(p.type || p.product || 'Saree') : `<span style="color:#94a3b8;font-weight:400;font-size:11px;">${escapeMaster(item.reason)}</span>`}</td>
+        <td style="padding:6px 8px;color:#574f45;">${p ? escapeMaster(p.vendor || '—') : '—'}</td>
+        <td style="padding:6px 8px;text-align:center;">${badgeHtml}</td>
+        <td style="padding:6px 8px;text-align:center;">
+          <button type="button" onclick="removeBulkSelectedImage(${idx}, true)" title="Remove from batch" style="border:1px solid #e2d7c5;background:#fff;color:#9b1c1c;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;cursor:pointer;">×</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
 
   document.getElementById('modbody').innerHTML = `
     <div style="display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;">
-      <!-- Space-Optimized Compact Stat Ribbon -->
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg, #fdfbf7 0%, #faf5ec 100%);border:1px solid #ebd7b3;border-radius:10px;padding:10px 14px;">
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px;">
-          <span style="font-size:12px;color:#78716c;">Selected:</span>
-          <b style="font-size:15px;color:#2c241b;">${data.totalSelected} photos</b>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:160px;border-left:1px solid #ebd7b3;padding-left:10px;">
-          <span style="font-size:12px;color:#166534;">Matched:</span>
-          <span style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;padding:2px 8px;border-radius:12px;font-weight:700;font-size:12px;">✓ ${data.matchedList.length} Sarees</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:140px;border-left:1px solid #ebd7b3;padding-left:10px;">
-          <span style="font-size:12px;color:#78716c;">Unmatched:</span>
-          <span style="font-weight:700;font-size:12px;color:${data.unmatchedList.length ? '#b45309' : '#64748b'};">${data.unmatchedList.length}</span>
-        </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg, #fdfbf7 0%, #faf5ec 100%);border:1px solid #ebd7b3;border-radius:10px;padding:10px 14px;font-size:12px;">
+        <div>Total Selected: <b style="color:#2c241b;">${data.totalSelected}</b></div>
+        <div style="border-left:1px solid #ebd7b3;padding-left:12px;">Matched: <span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:12px;font-weight:700;">✓ ${data.matchedList.length}</span></div>
+        <div style="border-left:1px solid #ebd7b3;padding-left:12px;">Unmatched: <b style="color:${data.unmatchedList.length ? '#b45309' : '#64748b'};">${data.unmatchedList.length}</b></div>
+        <div style="border-left:1px solid #ebd7b3;padding-left:12px;">Duplicate: <b style="color:${data.duplicateList.length ? '#9a3412' : '#64748b'};">${data.duplicateList.length}</b></div>
+        <div style="border-left:1px solid #ebd7b3;padding-left:12px;">Invalid: <b style="color:${data.invalidList.length ? '#9b1c1c' : '#64748b'};">${data.invalidList.length}</b></div>
       </div>
 
-      ${unmatchedNote}
-
-      <!-- Space-Optimized Clean Table -->
-      <div style="max-height:280px;overflow-y:auto;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;">
+      <div style="max-height:290px;overflow-y:auto;border:1px solid #ebd7b3;border-radius:8px;background:#ffffff;">
         <table style="width:100%;border-collapse:collapse;font-size:11.5px;text-align:left;">
           <thead style="position:sticky;top:0;background:#560110;color:#ffffff;z-index:2;">
             <tr>
               <th style="padding:7px 8px;width:32px;text-align:center;">#</th>
               <th style="padding:7px 8px;width:48px;text-align:center;">PHOTO</th>
-              <th style="padding:7px 8px;width:95px;">CODE (TRIS)</th>
-              <th style="padding:7px 8px;width:140px;">SAREE DESIGN</th>
-              <th style="padding:7px 8px;">VENDOR</th>
               <th style="padding:7px 8px;">FILENAME</th>
-              <th style="padding:7px 8px;text-align:center;width:105px;">STATUS</th>
+              <th style="padding:7px 8px;width:95px;">CODE (TRIS)</th>
+              <th style="padding:7px 8px;">SAREE DESIGN</th>
+              <th style="padding:7px 8px;">VENDOR</th>
+              <th style="padding:7px 8px;text-align:center;width:110px;">STATUS</th>
+              <th style="padding:7px 8px;text-align:center;width:48px;">DEL</th>
             </tr>
           </thead>
-          <tbody>
-            ${data.matchedList.map((item, i) => {
-              const p = item.product;
-              const img = item.image;
-              return `
-                <tr style="border-bottom:1px solid #f2e9de;">
-                  <td style="padding:6px 8px;text-align:center;color:#8c8275;font-weight:600;">${i + 1}</td>
-                  <td style="padding:4px 8px;text-align:center;">
-                    <img src="${img.dataUrl}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;border:1px solid #c99b45;box-shadow:0 1px 3px rgba(0,0,0,0.1);" alt="Photo">
-                  </td>
-                  <td style="padding:6px 8px;"><b style="color:#560110;font-family:monospace;font-size:12px;">${escapeMaster(p.code)}</b></td>
-                  <td style="padding:6px 8px;font-weight:600;color:#2c241b;">${escapeMaster(p.type || p.product || 'Saree')}</td>
-                  <td style="padding:6px 8px;color:#574f45;">${escapeMaster(p.vendor || '—')}</td>
-                  <td style="padding:6px 8px;color:#64748b;font-family:monospace;font-size:11px;">${escapeMaster(img.name)}</td>
-                  <td style="padding:6px 8px;text-align:center;">
-                    <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;">✓ Ready to Attach</span>
-                  </td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>
       </div>
     </div>
   `;
 
+  const canConfirm = data.matchedList.length > 0;
   document.getElementById('modfoot').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding-top:4px;">
       <button type="button" class="btn light" onclick="closeModal()" style="padding:7px 18px;font-size:12px;border-radius:6px;">Cancel</button>
-      <button type="button" class="btn gold" onclick="confirmAttachPhotosToExistingProducts()" style="background:#560110 !important;color:#fff !important;font-weight:700;font-size:12.5px;padding:7px 20px;border-radius:6px;box-shadow:0 2px 6px rgba(86,1,16,0.25);">
+      <button type="button" id="confirmAttachPhotosBtn" ${canConfirm ? '' : 'disabled'} class="btn gold" onclick="confirmAttachPhotosToExistingProducts()" style="background:${canConfirm ? '#560110' : '#94a3b8'} !important;color:#fff !important;font-weight:700;font-size:12.5px;padding:7px 20px;border-radius:6px;${canConfirm ? 'cursor:pointer;' : 'cursor:not-allowed;opacity:0.7;'}">
         Confirm &amp; Attach Photos (${data.matchedList.length} Sarees) →
       </button>
     </div>
@@ -16115,85 +16436,69 @@ function openExistingPhotoMatchModal(data) {
 }
 
 async function confirmAttachPhotosToExistingProducts() {
-  if (!pendingPhotoMatches || !pendingPhotoMatches.length) return;
+  if (!pendingPhotoMatches || !pendingPhotoMatches.length) {
+    toast('No valid matched photos to attach.');
+    return;
+  }
+
+  const confirmBtn = document.getElementById('confirmAttachPhotosBtn');
+  if (confirmBtn) {
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = `Uploading & Saving (${pendingPhotoMatches.length})...`;
+  }
 
   let successCount = 0;
   const attachedCodes = [];
+  const failedItems = [];
 
   for (const item of pendingPhotoMatches) {
     const p = item.product;
-    const dataUrl = item.image.dataUrl;
-    p.imageUrl = dataUrl;
-
-    const codeNorm = String(p.code || '').trim().toUpperCase();
-    const skuNorm = String(p.sku || '').trim().toUpperCase();
-    if (codeNorm) attachedCodes.push(codeNorm);
-
-    // 1. Save to memory map
-    if (window.productImageMap) {
-      if (codeNorm) window.productImageMap.set(codeNorm, dataUrl);
-      if (skuNorm) window.productImageMap.set(skuNorm, dataUrl);
+    const img = item.image;
+    try {
+      await uploadAndAttachProductImage(p, img.file, img.dataUrl);
+      successCount++;
+      if (p.code) attachedCodes.push(String(p.code).trim().toUpperCase());
+    } catch (err) {
+      console.error(`Failed uploading image for ${p.code}:`, err);
+      failedItems.push(`${p.code || img.name}: ${err.message || 'Upload error'}`);
     }
-
-    // 2. Save to IndexedDB
-    if (p.code) await saveProductImageToDB(p.code, dataUrl);
-    if (p.sku && p.sku !== p.code) await saveProductImageToDB(p.sku, dataUrl);
-
-    // 3. Sync to products array (Purchase Details tab)
-    if (typeof products !== 'undefined' && Array.isArray(products)) {
-      products.forEach(prod => {
-        const c = String(prod.code || '').trim().toUpperCase();
-        const s = String(prod.sku || '').trim().toUpperCase();
-        if ((codeNorm && c === codeNorm) || (skuNorm && s === skuNorm)) {
-          prod.imageUrl = dataUrl;
-        }
-      });
-    }
-
-    // 4. Sync to inventoryRecords array (Inventory tab)
-    if (typeof inventoryRecords !== 'undefined' && Array.isArray(inventoryRecords)) {
-      inventoryRecords.forEach(inv => {
-        const c = String(inv.code || '').trim().toUpperCase();
-        const s = String(inv.sku || '').trim().toUpperCase();
-        if ((codeNorm && c === codeNorm) || (skuNorm && s === skuNorm)) {
-          inv.imageUrl = dataUrl;
-        }
-      });
-    }
-
-    successCount++;
   }
 
-  if (typeof persistCoreData === 'function') persistCoreData();
   closeModal();
 
-  bulkSelectedImages = [];
-  pendingPhotoMatches = [];
+  if (successCount > 0) {
+    bulkPhotoEvaluations = [];
+    bulkSelectedImages = [];
+    pendingPhotoMatches = [];
 
-  const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
-  if (statusEl) {
-    statusEl.style.display = 'block';
-    statusEl.innerHTML = '✓ <b style="color:#166534">' + successCount + ' photo(s) successfully attached to sarees!</b> (' + attachedCodes.join(', ') + ')';
-  }
-  const previewBtn = document.getElementById('btnPreviewBulkImport');
-  if (previewBtn) previewBtn.style.display = 'none';
-
-  const pf = document.getElementById('sareePhotosFile') || document.getElementById('sareeBulkImagesFile');
-  if (pf) pf.value = '';
-
-  // Filter or highlight attached code if single photo so user sees it right away in the table!
-  if (attachedCodes.length === 1) {
-    const searchInput = document.getElementById('psearch') || document.getElementById('search');
-    if (searchInput) {
-      searchInput.value = attachedCodes[0];
-      if (typeof filterProducts === 'function') filterProducts();
+    const statusEl = document.getElementById('bulkImageStatus') || document.getElementById('bulkImagesStatus');
+    if (statusEl) {
+      statusEl.style.display = 'none';
+      statusEl.innerHTML = '';
     }
+    const previewBtn = document.getElementById('btnPreviewBulkImport');
+    if (previewBtn) {
+      previewBtn.hidden = true;
+      previewBtn.style.setProperty('display', 'none', 'important');
+      previewBtn.textContent = 'Preview & Import Products →';
+    }
+    const pf = document.getElementById('sareePhotosFile') || document.getElementById('sareeBulkImagesFile');
+    if (pf) pf.value = '';
   }
 
-  if (typeof filterProducts === 'function') filterProducts();
-  if (typeof render === 'function') render();
+  if (typeof filterProducts === 'function') {
+    filterProducts();
+  } else if (typeof render === 'function') {
+    render();
+  }
 
-  toast('✓ Successfully attached ' + successCount + ' photo(s) to saree records (e.g. ' + attachedCodes.join(', ') + ')!');
+  if (failedItems.length > 0 && successCount === 0) {
+    toast(`Upload failed: ${failedItems[0]}`);
+  } else if (failedItems.length > 0) {
+    toast(`Attached ${successCount} photo(s); ${failedItems.length} failed (${failedItems[0]}).`);
+  } else {
+    toast(`✓ Successfully uploaded & saved ${successCount} photo(s) (${attachedCodes.join(', ')})!`);
+  }
 }
 window.confirmAttachPhotosToExistingProducts = confirmAttachPhotosToExistingProducts;
 
@@ -20647,23 +20952,6 @@ function inventoryPage() {
 
   const invKpiCardsHtml = 
     '<div class="dash-kpi-grid" style="margin-bottom:14px;">' +
-      // Card 1: Total Count
-      '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;&quot;)" style="cursor:pointer;' + (!inventoryFilters.status ? 'border-color:#560110;box-shadow:0 0 0 1.5px #560110;' : '') + '" title="Click to view all inventory">' +
-        '<div class="dash-kpi-top">' +
-          '<div>' +
-            '<div class="dash-kpi-label">TOTAL COUNT</div>' +
-            '<div class="dash-kpi-value">' + totalProducts + '</div>' +
-          '</div>' +
-          '<div class="dash-kpi-icon-pill" style="background:#FDF2F4;color:#560110;">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' +
-          '</div>' +
-        '</div>' +
-        '<div class="dash-kpi-sub">' +
-          '<span>Total registered sarees</span>' +
-          '<span class="dash-kpi-badge" style="background:#FDF2F4;color:#560110;">All Statuses</span>' +
-        '</div>' +
-        '<div class="dash-kpi-accent-bar" style="background:#560110;"></div>' +
-      '</div>' +
 
       // Card 2: In Stock
       '<div class="dash-kpi-card" onclick="setInventoryStatus(&quot;In Stock&quot;)" style="cursor:pointer;' + (inventoryFilters.status === 'In Stock' ? 'border-color:#166534;box-shadow:0 0 0 1.5px #166534;' : '') + '" title="Click to filter In Stock sarees">' +

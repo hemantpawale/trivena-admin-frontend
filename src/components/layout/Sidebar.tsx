@@ -102,7 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const { signOut } = useAuth();
   return (
     <aside
-      className={`app-sidebar no-print bg-gradient-to-b from-[#560110] to-[#3f000c] text-[#fbecee] transition-all duration-300 flex flex-col justify-between shrink-0 border-r border-[#3d000b] select-none z-50
+      className={`app-sidebar no-print bg-gradient-to-b from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-[#fbecee] transition-all duration-300 flex flex-col justify-between shrink-0 border-r border-[var(--trivena-burgundy-dark)] select-none z-50
         fixed inset-y-0 left-0 lg:static
         ${isMobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}
         ${collapsed ? 'lg:w-20' : 'lg:w-64'}
@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Authentic Circular Medallion Logo */}
           <div className="flex flex-col items-center">
             <div
-              className={`rounded-full overflow-hidden border-2 border-[#c99b45] shadow-lg bg-[#000] p-0.5 transition duration-300 ${
+              className={`rounded-full overflow-hidden border-2 border-[var(--trivena-gold)] shadow-lg bg-[#000] p-0.5 transition duration-300 ${
                 collapsed ? 'w-10 h-10 mb-1' : 'w-20 h-20 mb-2 hover:scale-105'
               }`}
             >
@@ -185,7 +185,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     collapsed ? 'justify-center' : 'gap-3'
                   } ${
                     isActive
-                      ? 'bg-[#35000a] text-white font-bold border border-[#c99b45] shadow-xs ring-1 ring-[#c99b45]/30'
+                      ? 'bg-[var(--trivena-burgundy-dark)] text-white font-bold border border-[var(--trivena-gold)] shadow-xs ring-1 ring-[var(--trivena-gold)]/30'
                       : 'text-[#fbecee] hover:bg-[#6e0316] hover:text-white'
                   }`}
                   title={item.label}
@@ -194,7 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 >
                   <span
                     className={`shrink-0 ${
-                      isActive ? 'text-[#eac775]' : 'text-[#eac775]/90'
+                      isActive ? 'text-[var(--trivena-gold-light)]' : 'text-[var(--trivena-gold-light)]/90'
                     }`}
                   >
                     {item.icon}
@@ -209,15 +209,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Brand Footer */}
       {!collapsed ? (
-        <div className="p-3 border-t border-[#700215] bg-[#3d000b]/50">
+        <div className="p-3 border-t border-[#700215] bg-[var(--trivena-burgundy-dark)]/50">
           <div className="text-[10px] text-[#e0b0b6] flex items-center justify-between">
             <span className="font-serif italic">Saree Retail OS</span>
-            <span className="font-mono text-[#eac775] font-bold">v11.0</span>
+            <span className="font-mono text-[var(--trivena-gold-light)] font-bold">v11.0</span>
           </div>
         </div>
       ) : (
         <div className="p-2 border-t border-[#700215] text-center">
-          <span className="font-mono text-[9px] text-[#eac775] font-bold">v11</span>
+          <span className="font-mono text-[9px] text-[var(--trivena-gold-light)] font-bold">v11</span>
         </div>
       )}
     </aside>

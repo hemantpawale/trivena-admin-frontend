@@ -228,22 +228,22 @@ export const PriceTag: React.FC = () => {
         <div className="bg-[#fffdf9] border border-[#e5ddd1] rounded-xl p-4 sm:p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-[#f0ebe3] pb-3">
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-[#c99b45]" />
-              <h4 className="text-sm font-bold text-[#560110]">
+              <Sliders className="w-4 h-4 text-[var(--trivena-gold)]" />
+              <h4 className="text-sm font-bold text-[var(--trivena-burgundy)]">
                 Live Baseline Alignment Calibration
               </h4>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={resetCalibration}
-                className="flex items-center gap-1 text-xs text-[#8b8176] hover:text-[#560110] px-2 py-1 rounded-md border border-[#e5ddd1] transition cursor-pointer"
+                className="flex items-center gap-1 text-xs text-[#8b8176] hover:text-[var(--trivena-burgundy)] px-2 py-1 rounded-md border border-[#e5ddd1] transition cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Reset to Baseline</span>
               </button>
               <button
                 onClick={saveCalibration}
-                className="text-xs bg-[#560110] text-white px-3 py-1 rounded-md font-semibold hover:bg-[#3f000c] transition cursor-pointer"
+                className="text-xs bg-[var(--trivena-burgundy)] text-white px-3 py-1 rounded-md font-semibold hover:bg-[var(--trivena-burgundy-dark)] transition cursor-pointer"
               >
                 Save Calibration
               </button>
@@ -262,7 +262,7 @@ export const PriceTag: React.FC = () => {
                 step="0.1"
                 value={codeTop}
                 onChange={(e) => setCodeTop(parseFloat(e.target.value))}
-                className="w-full accent-[#560110]"
+                className="w-full accent-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -276,7 +276,7 @@ export const PriceTag: React.FC = () => {
                 step="0.1"
                 value={priceTop}
                 onChange={(e) => setPriceTop(parseFloat(e.target.value))}
-                className="w-full accent-[#560110]"
+                className="w-full accent-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -290,7 +290,7 @@ export const PriceTag: React.FC = () => {
                 step="0.1"
                 value={leftOffset}
                 onChange={(e) => setLeftOffset(parseFloat(e.target.value))}
-                className="w-full accent-[#560110]"
+                className="w-full accent-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -304,7 +304,7 @@ export const PriceTag: React.FC = () => {
                 step="0.5"
                 value={textWidth}
                 onChange={(e) => setTextWidth(parseFloat(e.target.value))}
-                className="w-full accent-[#560110]"
+                className="w-full accent-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -318,7 +318,7 @@ export const PriceTag: React.FC = () => {
                 step="1"
                 value={fontSize}
                 onChange={(e) => setFontSize(parseInt(e.target.value))}
-                className="w-full accent-[#560110]"
+                className="w-full accent-[var(--trivena-burgundy)]"
               />
             </div>
           </div>
@@ -338,7 +338,7 @@ export const PriceTag: React.FC = () => {
               <span className="text-[10px] font-black tracking-widest text-[#a47b3b] uppercase block">
                 STEP 1
               </span>
-              <h3 className="font-serif text-xl font-bold text-[#560110]">
+              <h3 className="font-serif text-xl font-bold text-[var(--trivena-burgundy)]">
                 Enter tag details
               </h3>
               <p className="text-xs text-[#8b8176]">
@@ -364,7 +364,7 @@ export const PriceTag: React.FC = () => {
                   className="bg-[#fffdf9] border border-[#eadfce] rounded-xl p-3.5 space-y-3 transition"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#560110]">
+                    <span className="text-xs font-bold text-[var(--trivena-burgundy)]">
                       Saree #{index + 1}
                     </span>
                     <div className="flex items-center gap-2">
@@ -407,7 +407,7 @@ export const PriceTag: React.FC = () => {
                         value={row.code}
                         onChange={(e) => handleCodeChange(row.id, e.target.value)}
                         placeholder="e.g. TRIS48"
-                        className="w-full bg-[#fdfbf7] border border-[#d9ccb8] focus:border-[#c99b45] focus:outline-hidden rounded-lg px-3 py-2 text-xs font-bold text-[#30271f] uppercase"
+                        className="w-full bg-[#fdfbf7] border border-[#d9ccb8] focus:border-[var(--trivena-gold)] focus:outline-hidden rounded-lg px-3 py-2 text-xs font-bold text-[#30271f] uppercase"
                       />
                     </div>
                     <div>
@@ -419,7 +419,7 @@ export const PriceTag: React.FC = () => {
                         value={row.price}
                         onChange={(e) => handlePriceChange(row.id, e.target.value)}
                         placeholder="e.g. 1599"
-                        className="w-full bg-[#fdfbf7] border border-[#d9ccb8] focus:border-[#c99b45] focus:outline-hidden rounded-lg px-3 py-2 text-xs font-bold text-[#30271f]"
+                        className="w-full bg-[#fdfbf7] border border-[#d9ccb8] focus:border-[var(--trivena-gold)] focus:outline-hidden rounded-lg px-3 py-2 text-xs font-bold text-[#30271f]"
                       />
                     </div>
                   </div>
@@ -456,19 +456,19 @@ export const PriceTag: React.FC = () => {
           <div className="grid grid-cols-3 gap-2 bg-[#faf6ee] border border-[#efe4d2] rounded-xl p-3 text-center">
             <div>
               <span className="text-[10px] text-[#8b8176] block">Valid products</span>
-              <strong className="text-base font-bold text-[#560110]">
+              <strong className="text-base font-bold text-[var(--trivena-burgundy)]">
                 {validBatchItems.length}
               </strong>
             </div>
             <div>
               <span className="text-[10px] text-[#8b8176] block">Unique saree tags</span>
-              <strong className="text-base font-bold text-[#560110]">
+              <strong className="text-base font-bold text-[var(--trivena-burgundy)]">
                 {validBatchItems.length}
               </strong>
             </div>
             <div>
               <span className="text-[10px] text-[#8b8176] block">Tag size</span>
-              <strong className="text-sm font-bold text-[#560110]">60 × 90 mm</strong>
+              <strong className="text-sm font-bold text-[var(--trivena-burgundy)]">60 × 90 mm</strong>
             </div>
           </div>
 
@@ -485,7 +485,7 @@ export const PriceTag: React.FC = () => {
               type="button"
               onClick={handlePrint}
               disabled={validBatchItems.length === 0}
-              className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#d4af37] via-[#c99b45] to-[#a87c2b] text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-[#d4af37] via-[var(--trivena-gold)] to-[#a87c2b] text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>
@@ -506,7 +506,7 @@ export const PriceTag: React.FC = () => {
               <span className="text-[10px] font-black tracking-widest text-[#a47b3b] uppercase block">
                 STEP 2
               </span>
-              <h3 className="font-serif text-xl font-bold text-[#560110]">
+              <h3 className="font-serif text-xl font-bold text-[var(--trivena-burgundy)]">
                 Live tag preview
               </h3>
               <p className="text-xs text-[#8b8176]">
@@ -525,7 +525,7 @@ export const PriceTag: React.FC = () => {
                 <div className="w-14 h-14 rounded-2xl bg-white border border-[#eadcc3] flex items-center justify-center text-[#b98b43]">
                   <Tag className="w-7 h-7" />
                 </div>
-                <strong className="font-serif text-lg text-[#560110]">
+                <strong className="font-serif text-lg text-[var(--trivena-burgundy)]">
                   Your tag preview will appear here
                 </strong>
                 <span className="text-xs max-w-xs leading-relaxed">
@@ -545,7 +545,7 @@ export const PriceTag: React.FC = () => {
                       key={row.id}
                       className="bg-white border border-[#e7dccb] rounded-xl p-2.5 shadow-md flex flex-col justify-between"
                     >
-                      <div className="flex items-center justify-between text-[11px] font-bold text-[#560110] mb-2 px-1">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[var(--trivena-burgundy)] mb-2 px-1">
                         <span>{row.code ? row.code : `Saree ${index + 1}`}</span>
                         <span
                           className={`text-[9px] px-2 py-0.5 rounded-full ${

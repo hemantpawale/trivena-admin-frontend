@@ -71,7 +71,7 @@ export const Modal: React.FC<ModalProps> = ({
           <div>
             <h3
               id="modal-headline"
-              className="font-serif font-bold text-lg sm:text-xl text-[#560110]"
+              className="font-serif font-bold text-lg sm:text-xl text-[var(--trivena-burgundy)]"
             >
               {title}
             </h3>
@@ -81,7 +81,7 @@ export const Modal: React.FC<ModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#5c5246] hover:text-[#560110] hover:bg-[#ebdcc4] transition cursor-pointer"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#5c5246] hover:text-[var(--trivena-burgundy)] hover:bg-[#ebdcc4] transition cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />

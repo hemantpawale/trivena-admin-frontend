@@ -280,7 +280,7 @@ export const PurchaseDetails: React.FC = () => {
       key: 'code',
       header: 'Code',
       sortable: true,
-      render: (p) => <span className="font-bold text-[#560110]">{p.code}</span>,
+      render: (p) => <span className="font-bold text-[var(--trivena-burgundy)]">{p.code}</span>,
     },
     { key: 'sku', header: 'SKU', sortable: true },
     { key: 'product_type', header: 'Type', sortable: true },
@@ -330,14 +330,14 @@ export const PurchaseDetails: React.FC = () => {
         <div className="flex items-center gap-1">
           <button
             onClick={() => openViewModal(p)}
-            className="p-1 rounded text-[#8a7376] hover:text-[#560110] hover:bg-[#faf4f2]"
+            className="p-1 rounded text-[#8a7376] hover:text-[var(--trivena-burgundy)] hover:bg-[#faf4f2]"
             title="View Details"
           >
             <Eye className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => openEditModal(p)}
-            className="p-1 rounded text-[#8a7376] hover:text-[#8e2a3b] hover:bg-[#faf4f2]"
+            className="p-1 rounded text-[#8a7376] hover:text-[var(--trivena-rose)] hover:bg-[#faf4f2]"
             title="Edit Saree"
           >
             <Edit2 className="w-3.5 h-3.5" />
@@ -373,23 +373,23 @@ export const PurchaseDetails: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[#560110] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-[#560110]" />
+              <Upload className="w-3.5 h-3.5 text-[var(--trivena-burgundy)]" />
               <span>Import Excel</span>
             </button>
             <button
               onClick={downloadPurchaseTemplate}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[#560110] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#8a7376]" />
               <span className="hidden sm:inline">Template</span>
             </button>
             <button
               onClick={() => setIsAddModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#560110] hover:bg-[#3d000b] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 text-[#eac775]" />
+              <Plus className="w-3.5 h-3.5 text-[var(--trivena-gold-light)]" />
               <span>Add Saree</span>
             </button>
           </div>
@@ -461,7 +461,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.code}
                 onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
                 placeholder="e.g. TRIS105"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -471,7 +471,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.sku}
                 onChange={(e) => setFormData({ ...formData, sku: e.target.value.toUpperCase() })}
                 placeholder="e.g. TRSATIPE01"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -482,7 +482,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.product_type}
                 onChange={(e) => setFormData({ ...formData, product_type: e.target.value })}
                 placeholder="Select or enter type"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
               <datalist id="typeOptions">
                 {productTypes.map((t) => (
@@ -498,7 +498,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.pattern}
                 onChange={(e) => setFormData({ ...formData, pattern: e.target.value })}
                 placeholder="Select or enter pattern"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
               <datalist id="patternOptions">
                 {patterns.map((p) => (
@@ -514,7 +514,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.color}
                 onChange={(e) => setFormData({ ...formData, color: e.target.value })}
                 placeholder="Select or enter color"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
               <datalist id="colorOptions">
                 {colors.map((c) => (
@@ -530,7 +530,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.vendor}
                 onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
                 placeholder="Select or enter vendor"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
               <datalist id="vendorOptions">
                 {vendors.map((v) => (
@@ -545,7 +545,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.city}
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                 placeholder="City"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-medium focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
             </div>
             <div>
@@ -560,7 +560,7 @@ export const PurchaseDetails: React.FC = () => {
                 value={formData.purchase_price}
                 onChange={(e) => setFormData({ ...formData, purchase_price: e.target.value })}
                 placeholder="0.00"
-                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold focus:outline-hidden focus:border-[#560110]"
+                className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
               />
             </div>
           </div>
@@ -575,7 +575,7 @@ export const PurchaseDetails: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#560110] text-white hover:bg-[#3d000b]"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-[var(--trivena-burgundy)] text-white hover:bg-[var(--trivena-burgundy-dark)]"
             >
               Save Product
             </button>
@@ -683,7 +683,7 @@ export const PurchaseDetails: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-[#560110] text-white hover:bg-[#3d000b]"
+              className="px-5 py-2 rounded-xl text-xs font-bold bg-[var(--trivena-burgundy)] text-white hover:bg-[var(--trivena-burgundy-dark)]"
             >
               Update Saree
             </button>
@@ -704,7 +704,7 @@ export const PurchaseDetails: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 bg-[#faf4f2] p-4 rounded-2xl border border-[#ede4db] text-xs">
               <div>
                 <span className="text-[#8a7376] block">Product Code:</span>
-                <strong className="text-base text-[#560110] font-serif">
+                <strong className="text-base text-[var(--trivena-burgundy)] font-serif">
                   {selectedProduct.code}
                 </strong>
               </div>
@@ -755,7 +755,7 @@ export const PurchaseDetails: React.FC = () => {
                   +{formatMoney(selectedProduct.expense_snapshot)}
                 </span>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[#ede4db] font-serif font-bold text-sm text-[#560110]">
+              <div className="flex justify-between pt-2 border-t border-[#ede4db] font-serif font-bold text-sm text-[var(--trivena-burgundy)]">
                 <span>Total Landing Cost:</span>
                 <span>
                   {formatMoney(
@@ -792,10 +792,10 @@ export const PurchaseDetails: React.FC = () => {
           <div className="space-y-4">
             <div className="bg-[#faf4f2] p-3 rounded-2xl border border-[#ede4db] text-xs flex flex-wrap gap-4 text-[#8a7376]">
               <div>
-                File: <strong className="text-[#560110]">{pendingImport.fileName}</strong>
+                File: <strong className="text-[var(--trivena-burgundy)]">{pendingImport.fileName}</strong>
               </div>
               <div>
-                Total in File: <strong className="text-[#560110]">{pendingImport.totalRows}</strong>
+                Total in File: <strong className="text-[var(--trivena-burgundy)]">{pendingImport.totalRows}</strong>
               </div>
               <div>
                 New to Import:{' '}
@@ -810,7 +810,7 @@ export const PurchaseDetails: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-bold text-[#560110] block">
+              <span className="text-xs font-bold text-[var(--trivena-burgundy)] block">
                 Expense Heads (Applied to each of {pendingImport.rows.length} sarees)
               </span>
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -841,7 +841,7 @@ export const PurchaseDetails: React.FC = () => {
                           next[idx].value = parseFloat(e.target.value) || 0;
                           setImportExpenses(next);
                         }}
-                        className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl pl-6 pr-2 py-1.5 text-xs font-semibold text-[#560110]"
+                        className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl pl-6 pr-2 py-1.5 text-xs font-semibold text-[var(--trivena-burgundy)]"
                       />
                     </div>
                     <button
@@ -866,7 +866,7 @@ export const PurchaseDetails: React.FC = () => {
                     { id: 'custom_' + Date.now(), name: 'Branding', value: 0 },
                   ])
                 }
-                className="text-xs font-bold text-[#560110] hover:text-[#3d000b] flex items-center gap-1 mt-1"
+                className="text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[var(--trivena-burgundy-dark)] flex items-center gap-1 mt-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Expense Field
@@ -882,14 +882,14 @@ export const PurchaseDetails: React.FC = () => {
                   Applied to each imported item
                 </span>
               </div>
-              <strong className="font-serif text-xl text-[#560110]">
+              <strong className="font-serif text-xl text-[var(--trivena-burgundy)]">
                 {formatMoney(perSareeExpense)}
               </strong>
             </div>
 
             <div className="flex items-center justify-between text-xs text-[#8a7376] px-1">
               <span>Total for batch ({pendingImport.rows.length} sarees × expenses):</span>
-              <strong className="text-[#560110]">{formatMoney(batchTotalExpense)}</strong>
+              <strong className="text-[var(--trivena-burgundy)]">{formatMoney(batchTotalExpense)}</strong>
             </div>
 
             <div className="flex justify-end gap-2 pt-3 border-t border-[#ede4db]">
@@ -906,7 +906,7 @@ export const PurchaseDetails: React.FC = () => {
               <button
                 type="button"
                 onClick={handleConfirmImport}
-                className="px-5 py-2 rounded-xl text-xs font-bold bg-[#560110] text-white hover:bg-[#3d000b] shadow-xs"
+                className="px-5 py-2 rounded-xl text-xs font-bold bg-[var(--trivena-burgundy)] text-white hover:bg-[var(--trivena-burgundy-dark)] shadow-xs"
               >
                 Confirm & Import {pendingImport.rows.length} Sarees
               </button>

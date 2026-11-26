@@ -44,7 +44,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button
           type="button"
           onClick={onOpenMobile}
-          className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[#e5ddd1] bg-[#faf6ee] text-[#560110] hover:bg-[#ebdcc4] flex items-center justify-center transition cursor-pointer"
+          className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[#e5ddd1] bg-[#faf6ee] text-[var(--trivena-burgundy)] hover:bg-[#ebdcc4] flex items-center justify-center transition cursor-pointer"
           aria-label="Open navigation menu drawer"
         >
           <Menu className="w-5 h-5" />
@@ -54,7 +54,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="hidden lg:flex w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl border border-[#e5ddd1] bg-[#faf6ee] text-[#560110] hover:bg-[#ebdcc4] items-center justify-center transition cursor-pointer"
+          className="hidden lg:flex w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl border border-[#e5ddd1] bg-[#faf6ee] text-[var(--trivena-burgundy)] hover:bg-[#ebdcc4] items-center justify-center transition cursor-pointer"
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           aria-expanded={!collapsed}
@@ -64,9 +64,9 @@ export const Topbar: React.FC<TopbarProps> = ({
 
         {/* Breadcrumb */}
         <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#5c5246]">
-          <span className="font-serif font-bold text-[#560110] tracking-wide">TRIVENA</span>
+          <span className="font-serif font-bold text-[var(--trivena-burgundy)] tracking-wide">TRIVENA</span>
           <span className="text-[#c7bcae]">/</span>
-          <span className="font-semibold text-[#8e2a3b]">{currentPage}</span>
+          <span className="font-semibold text-[var(--trivena-rose)]">{currentPage}</span>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           <input
             type="text"
             placeholder="Search anything...."
-            className="pl-8 pr-3 py-1.5 bg-[#fcfbf9] border border-[#e5ddd1] rounded-xl text-xs text-[#2a2018] w-44 lg:w-56 focus:w-64 focus:outline-hidden focus:border-[#560110] transition-all"
+            className="pl-8 pr-3 py-1.5 bg-[#fcfbf9] border border-[#e5ddd1] rounded-xl text-xs text-[#2a2018] w-44 lg:w-56 focus:w-64 focus:outline-hidden focus:border-[var(--trivena-burgundy)] transition-all"
             aria-label="Search records"
           />
         </div>
@@ -87,7 +87,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <div className="hidden sm:flex items-center gap-2 bg-[#fcfbf9] border border-[#e5ddd1] px-3 py-1.5 rounded-full text-xs">
           <span className="w-2 h-2 rounded-full bg-[#287447] animate-pulse" />
           <span className="text-[#5c5246]">Stock:</span>
-          <strong className="text-[#560110] font-bold">{availableStock} Sarees</strong>
+          <strong className="text-[var(--trivena-burgundy)] font-bold">{availableStock} Sarees</strong>
         </div>
 
         {/* Database connection badge */}
@@ -95,7 +95,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border ${
             isConfigured
               ? 'bg-[#eaf4ed] text-[#1e5631] border-[#c2e2cc]'
-              : 'bg-[#faf4f2] text-[#8e2a3b] border-[#ebd2d7]'
+              : 'bg-[#faf4f2] text-[var(--trivena-rose)] border-[#ebd2d7]'
           }`}
           title={
             isConfigured
@@ -117,17 +117,17 @@ export const Topbar: React.FC<TopbarProps> = ({
               e.stopPropagation();
               setIsProfileOpen(!isProfileOpen);
             }}
-            className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full bg-[#fbf7ef] hover:bg-white border border-[#ebdcc5] hover:border-[#c99b45] transition shadow-2xs cursor-pointer"
+            className="flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full bg-[#fbf7ef] hover:bg-white border border-[#ebdcc5] hover:border-[var(--trivena-gold)] transition shadow-2xs cursor-pointer"
             aria-expanded={isProfileOpen}
             aria-label="User account menu"
           >
-            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#560110] to-[#3f000c] text-[#f7e6c4] border border-[#d4ae60] flex items-center justify-center font-bold text-[11px] shadow-xs select-none">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-[#f7e6c4] border border-[var(--trivena-gold)] flex items-center justify-center font-bold text-[11px] shadow-xs select-none">
               TA
             </div>
             <span className="text-xs font-semibold text-[#4a2d18] hidden sm:inline">
               trivenaadmin
             </span>
-            <ChevronDown className={`w-3.5 h-3.5 text-[#8c7e70] transition-transform ${isProfileOpen ? 'rotate-180 text-[#560110]' : ''}`} />
+            <ChevronDown className={`w-3.5 h-3.5 text-[#8c7e70] transition-transform ${isProfileOpen ? 'rotate-180 text-[var(--trivena-burgundy)]' : ''}`} />
           </button>
 
           {/* Floating Dropdown Card */}
@@ -135,7 +135,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-[#ebdcc5] rounded-2xl shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
               <div className="p-2.5 bg-[#fbf7ef] rounded-xl mb-1 flex items-center justify-between">
                 <div>
-                  <strong className="block text-xs font-bold text-[#560110] leading-tight">
+                  <strong className="block text-xs font-bold text-[var(--trivena-burgundy)] leading-tight">
                     trivenaadmin
                   </strong>
                   <span className="text-[10px] text-[#8c7e70]">System Administrator</span>
@@ -154,7 +154,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                     setIsProfileOpen(false);
                     onNavigate?.('Settings');
                   }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[#560110] rounded-lg transition text-left cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[var(--trivena-burgundy)] rounded-lg transition text-left cursor-pointer"
                 >
                   <SettingsIcon className="w-3.5 h-3.5 text-[#8c7e70]" />
                   <span>Account Settings</span>
@@ -166,7 +166,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                     setIsProfileOpen(false);
                     onNavigate?.('Settings');
                   }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[#560110] rounded-lg transition text-left cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-semibold text-[#4a2d18] hover:bg-[#fbf5eb] hover:text-[var(--trivena-burgundy)] rounded-lg transition text-left cursor-pointer"
                 >
                   <Shield className="w-3.5 h-3.5 text-[#8c7e70]" />
                   <span>Security &amp; Password</span>

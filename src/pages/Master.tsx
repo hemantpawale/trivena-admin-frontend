@@ -183,8 +183,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('rates')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'rates'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -197,8 +197,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('patterns')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'patterns'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -214,8 +214,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('colors')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'colors'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -231,8 +231,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('types')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'types'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -248,8 +248,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('vendors')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'vendors'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -265,8 +265,8 @@ export const Master: React.FC = () => {
             onClick={() => setActiveTab('data')}
             className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer text-left ${
               activeTab === 'data'
-                ? 'bg-[#560110] text-white shadow-xs'
-                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[#560110]'
+                ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                : 'text-[#8a7376] hover:bg-[#faf4f2] hover:text-[var(--trivena-burgundy)]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -284,7 +284,7 @@ export const Master: React.FC = () => {
               <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="font-serif font-bold text-lg text-[#560110]">
+                    <h3 className="font-serif font-bold text-lg text-[var(--trivena-burgundy)]">
                       SKU Format & Pricing Defaults
                     </h3>
                     <p className="text-xs text-[#8a7376]">
@@ -301,37 +301,37 @@ export const Master: React.FC = () => {
 
                 {/* Visual SKU Builder Widget */}
                 <div className="bg-[#faf4f2] border border-[#ede4db] rounded-2xl p-4 mb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#560110] block mb-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--trivena-burgundy)] block mb-2">
                     How a Saree SKU is built
                   </span>
                   <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-center font-mono text-xs">
-                    <div className="rounded-xl border border-[#c99b45]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[#560110]">{defaultsForm.brandCode || 'TR'}</b>
+                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
+                      <b className="block text-sm text-[var(--trivena-burgundy)]">{defaultsForm.brandCode || 'TR'}</b>
                       <small className="text-[9px] text-[#8a7376] uppercase">Brand</small>
                     </div>
-                    <span className="text-[#c99b45] font-bold">+</span>
-                    <div className="rounded-xl border border-[#c99b45]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[#560110]">SA</b>
+                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
+                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
+                      <b className="block text-sm text-[var(--trivena-burgundy)]">SA</b>
                       <small className="text-[9px] text-[#8a7376] uppercase">Product</small>
                     </div>
-                    <span className="text-[#c99b45] font-bold">+</span>
-                    <div className="rounded-xl border border-[#c99b45]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[#560110]">TI</b>
+                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
+                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
+                      <b className="block text-sm text-[var(--trivena-burgundy)]">TI</b>
                       <small className="text-[9px] text-[#8a7376] uppercase">Pattern</small>
                     </div>
-                    <span className="text-[#c99b45] font-bold">+</span>
-                    <div className="rounded-xl border border-[#c99b45]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[#560110]">PE</b>
+                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
+                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
+                      <b className="block text-sm text-[var(--trivena-burgundy)]">PE</b>
                       <small className="text-[9px] text-[#8a7376] uppercase">Color</small>
                     </div>
-                    <span className="text-[#c99b45] font-bold">+</span>
-                    <div className="rounded-xl border border-[#c99b45]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[#560110]">01</b>
+                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
+                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
+                      <b className="block text-sm text-[var(--trivena-burgundy)]">01</b>
                       <small className="text-[9px] text-[#8a7376] uppercase">Serial</small>
                     </div>
                   </div>
                   <p className="text-[11px] text-[#8a7376] mt-2">
-                    Example SKU: <strong className="text-[#560110]">TRSATIPE01</strong> and its Code: <strong className="text-[#560110]">{defaultsForm.codePrefix || 'TRIS'}01</strong>.
+                    Example SKU: <strong className="text-[var(--trivena-burgundy)]">TRSATIPE01</strong> and its Code: <strong className="text-[var(--trivena-burgundy)]">{defaultsForm.codePrefix || 'TRIS'}01</strong>.
                   </p>
                 </div>
 
@@ -347,7 +347,7 @@ export const Master: React.FC = () => {
                         setDefaultsForm({ ...defaultsForm, brandCode: e.target.value.toUpperCase() })
                       }
                       onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[#560110]"
+                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[var(--trivena-burgundy)]"
                     />
                   </div>
 
@@ -361,7 +361,7 @@ export const Master: React.FC = () => {
                         setDefaultsForm({ ...defaultsForm, codePrefix: e.target.value.toUpperCase() })
                       }
                       onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[#560110]"
+                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[var(--trivena-burgundy)]"
                     />
                   </div>
 
@@ -430,7 +430,7 @@ export const Master: React.FC = () => {
 
               {/* Formula Guide */}
               <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs">
-                <h4 className="font-serif font-bold text-sm text-[#560110] mb-2">
+                <h4 className="font-serif font-bold text-sm text-[var(--trivena-burgundy)] mb-2">
                   Pricing Formulas Guide
                 </h4>
                 <ol className="list-decimal space-y-1 pl-4 text-xs text-[#8a7376] leading-relaxed">
@@ -450,7 +450,7 @@ export const Master: React.FC = () => {
             <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif font-bold text-lg text-[#560110] capitalize">
+                  <h3 className="font-serif font-bold text-lg text-[var(--trivena-burgundy)] capitalize">
                     Master {activeTab === 'types' ? 'Product Types' : activeTab}
                   </h3>
                   <p className="text-xs text-[#8a7376]">
@@ -470,9 +470,9 @@ export const Master: React.FC = () => {
                     setItemCode('');
                     setIsAddItemModalOpen(true);
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#560110] hover:bg-[#3d000b] text-xs font-bold text-white rounded-xl shadow-xs transition"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#eac775]" />
+                  <Plus className="w-3.5 h-3.5 text-[var(--trivena-gold-light)]" />
                   <span>Add New</span>
                 </button>
               </div>
@@ -480,7 +480,7 @@ export const Master: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#ede4db] bg-[#faf4f2] text-[#560110] font-bold uppercase text-[11px]">
+                    <tr className="border-b border-[#ede4db] bg-[#faf4f2] text-[var(--trivena-burgundy)] font-bold uppercase text-[11px]">
                       <th className="py-2.5 px-3 w-12 text-center">No.</th>
                       <th className="py-2.5 px-3">Name</th>
                       <th className="py-2.5 px-3">SKU Code</th>
@@ -528,7 +528,7 @@ export const Master: React.FC = () => {
                               )}
                               {item.name}
                             </td>
-                            <td className="py-2.5 px-3 font-mono font-bold text-[#560110]">
+                            <td className="py-2.5 px-3 font-mono font-bold text-[var(--trivena-burgundy)]">
                               {item.code || '—'}
                             </td>
                             <td className="py-2.5 px-3 text-center">
@@ -566,16 +566,16 @@ export const Master: React.FC = () => {
             <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-serif font-bold text-lg text-[#560110]">Vendor Registry</h3>
+                  <h3 className="font-serif font-bold text-lg text-[var(--trivena-burgundy)]">Vendor Registry</h3>
                   <p className="text-xs text-[#8a7376]">
                     Suppliers and weaving partners with location and GST records.
                   </p>
                 </div>
                 <button
                   onClick={() => setIsAddVendorModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#560110] hover:bg-[#3d000b] text-xs font-bold text-white rounded-xl shadow-xs transition"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#eac775]" />
+                  <Plus className="w-3.5 h-3.5 text-[var(--trivena-gold-light)]" />
                   <span>Add Vendor</span>
                 </button>
               </div>
@@ -583,7 +583,7 @@ export const Master: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#ede4db] bg-[#faf4f2] text-[#560110] font-bold uppercase text-[11px]">
+                    <tr className="border-b border-[#ede4db] bg-[#faf4f2] text-[var(--trivena-burgundy)] font-bold uppercase text-[11px]">
                       <th className="py-2.5 px-3 w-12 text-center">No.</th>
                       <th className="py-2.5 px-3">Vendor Name</th>
                       <th className="py-2.5 px-3">City</th>
@@ -606,7 +606,7 @@ export const Master: React.FC = () => {
                           <td className="py-2.5 px-3 font-bold text-[#2a1519]">{v.name}</td>
                           <td className="py-2.5 px-3 text-[#8a7376]">{v.city || '—'}</td>
                           <td className="py-2.5 px-3 text-[#8a7376]">{v.contact_number || '—'}</td>
-                          <td className="py-2.5 px-3 font-mono text-[#560110]">{v.gst_number || '—'}</td>
+                          <td className="py-2.5 px-3 font-mono text-[var(--trivena-burgundy)]">{v.gst_number || '—'}</td>
                           <td className="py-2.5 px-3 text-center">
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
@@ -646,7 +646,7 @@ export const Master: React.FC = () => {
           {/* TAB 6: Backup & Data */}
           {activeTab === 'data' && (
             <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs space-y-4">
-              <h3 className="font-serif font-bold text-lg text-[#560110]">Data Backup & Migration</h3>
+              <h3 className="font-serif font-bold text-lg text-[var(--trivena-burgundy)]">Data Backup & Migration</h3>
               <p className="text-xs text-[#8a7376]">
                 Save or migrate complete JSON archives of products, sales, expenses, invoices, and settings.
               </p>
@@ -654,8 +654,8 @@ export const Master: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="bg-[#faf4f2] border border-[#ede4db] rounded-2xl p-4 flex flex-col justify-between">
                   <div>
-                    <Download className="w-5 h-5 text-[#560110] mb-2" />
-                    <h4 className="font-serif font-bold text-base text-[#560110] mb-1">
+                    <Download className="w-5 h-5 text-[var(--trivena-burgundy)] mb-2" />
+                    <h4 className="font-serif font-bold text-base text-[var(--trivena-burgundy)] mb-1">
                       Download Backup
                     </h4>
                     <p className="text-xs text-[#8a7376] mb-4">
@@ -664,7 +664,7 @@ export const Master: React.FC = () => {
                   </div>
                   <button
                     onClick={handleDownloadBackup}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[#560110] hover:bg-[#3d000b] text-xs font-bold text-white rounded-xl shadow-xs transition"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Download JSON Backup</span>
@@ -673,15 +673,15 @@ export const Master: React.FC = () => {
 
                 <div className="bg-[#faf4f2] border border-[#ede4db] rounded-2xl p-4 flex flex-col justify-between">
                   <div>
-                    <Upload className="w-5 h-5 text-[#8e2a3b] mb-2" />
-                    <h4 className="font-serif font-bold text-base text-[#560110] mb-1">
+                    <Upload className="w-5 h-5 text-[var(--trivena-rose)] mb-2" />
+                    <h4 className="font-serif font-bold text-base text-[var(--trivena-burgundy)] mb-1">
                       Restore / Migrate Archive
                     </h4>
                     <p className="text-xs text-[#8a7376] mb-4">
                       Upload a previously saved TRIVENA backup file to restore records. Only non-duplicate items are added.
                     </p>
                   </div>
-                  <label className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-white border border-[#ede4db] hover:border-[#560110] text-xs font-bold text-[#560110] rounded-xl shadow-2xs transition cursor-pointer">
+                  <label className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-white border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-bold text-[var(--trivena-burgundy)] rounded-xl shadow-2xs transition cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choose Backup File</span>
                     <input
@@ -714,7 +714,7 @@ export const Master: React.FC = () => {
           <div className="flex justify-end pt-2">
             <button
               onClick={() => setBlockedDeleteMsg(null)}
-              className="px-4 py-1.5 bg-[#560110] text-white text-xs font-bold rounded-xl"
+              className="px-4 py-1.5 bg-[var(--trivena-burgundy)] text-white text-xs font-bold rounded-xl"
             >
               OK
             </button>
@@ -741,7 +741,7 @@ export const Master: React.FC = () => {
               value={itemName}
               onChange={(e) => setItemName(e.target.value)}
               placeholder="e.g. Maheshwari / Pista"
-              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:border-[#560110]"
+              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
             />
           </div>
 
@@ -753,7 +753,7 @@ export const Master: React.FC = () => {
               value={itemCode}
               onChange={(e) => setItemCode(e.target.value.toUpperCase())}
               placeholder="e.g. PE"
-              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-mono font-bold text-[#560110]"
+              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-mono font-bold text-[var(--trivena-burgundy)]"
             />
           </div>
 
@@ -767,7 +767,7 @@ export const Master: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 text-xs font-bold text-white bg-[#560110] hover:bg-[#3d000b] rounded-xl"
+              className="px-4 py-1.5 text-xs font-bold text-white bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] rounded-xl"
             >
               Save Item
             </button>
@@ -794,7 +794,7 @@ export const Master: React.FC = () => {
               value={vendorForm.name}
               onChange={(e) => setVendorForm({ ...vendorForm, name: e.target.value })}
               placeholder="e.g. Bharat Synthetics"
-              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:border-[#560110]"
+              className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus:border-[var(--trivena-burgundy)]"
             />
           </div>
 
@@ -844,7 +844,7 @@ export const Master: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 text-xs font-bold text-white bg-[#560110] hover:bg-[#3d000b] rounded-xl"
+              className="px-4 py-1.5 text-xs font-bold text-white bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] rounded-xl"
             >
               Save Vendor
             </button>

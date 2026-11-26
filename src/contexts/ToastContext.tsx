@@ -1,20 +1,51 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
-export type ToastType = 'success' | 'error' | 'info';
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
 
 interface ToastItem {
   id: string;
+  title: string;
   message: string;
   type: ToastType;
 }
 
 interface ToastContextValue {
-  showToast: (message: string, type?: ToastType) => void;
-  success: (message: string) => void;
-  error: (message: string) => void;
-  info: (message: string) => void;
+  showToast: (message: string, type?: ToastType, title?: string) => void;
+  success: (message: string, title?: string) => void;
+  error: (message: string, title?: string) => void;
+  info: (message: string, title?: string) => void;
+  warning: (message: string, title?: string) => void;
 }
+
+const DEFAULT_TITLES: Record<ToastType, string> = {
+  success: 'Success',
+  error: 'Error',
+  info: 'Info',
+  warning: 'Warning',
+};
+
+const TOAST_STYLES: Record<
+  ToastType,
+  { border: string; badgeBg: string }
+> = {
+  success: {
+    border: 'border-l-[#22c55e]',
+    badgeBg: 'bg-[#22c55e]',
+  },
+  error: {
+    border: 'border-l-[#f43f5e]',
+    badgeBg: 'bg-[#f43f5e]',
+  },
+  info: {
+    border: 'border-l-[#3b82f6]',
+    badgeBg: 'bg-[#3b82f6]',
+  },
+  warning: {
+    border: 'border-l-[#f59e0b]',
+    badgeBg: 'bg-[#f59e0b]',
+  },
+};
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 
@@ -26,9 +57,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const showToast = useCallback(
-    (message: string, type: ToastType = 'info') => {
+    (message: string, type: ToastType = 'info', title?: string) => {
       const id = Math.random().toString(36).substring(2, 9);
-      setToasts((prev) => [...prev, { id, message, type }]);
+      const resolvedTitle = title || DEFAULT_TITLES[type];
+      setToasts((prev) => [...prev, { id, title: resolvedTitle, message, type }]);
 
       setTimeout(() => {
         removeToast(id);
@@ -37,40 +69,73 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [removeToast]
   );
 
-  const success = useCallback((msg: string) => showToast(msg, 'success'), [showToast]);
-  const error = useCallback((msg: string) => showToast(msg, 'error'), [showToast]);
-  const info = useCallback((msg: string) => showToast(msg, 'info'), [showToast]);
+  const success = useCallback(
+    (msg: string, title?: string) => showToast(msg, 'success', title),
+    [showToast]
+  );
+  const error = useCallback(
+    (msg: string, title?: string) => showToast(msg, 'error', title),
+    [showToast]
+  );
+  const info = useCallback(
+    (msg: string, title?: string) => showToast(msg, 'info', title),
+    [showToast]
+  );
+  const warning = useCallback(
+    (msg: string, title?: string) => showToast(msg, 'warning', title),
+    [showToast]
+  );
 
   return (
-    <ToastContext.Provider value={{ showToast, success, error, info }}>
+    <ToastContext.Provider value={{ showToast, success, error, info, warning }}>
       {children}
       {/* Toast Notification Container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none">
-        {toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 animate-slide-up ${
-              toast.type === 'success'
-                ? 'bg-[#eaf4ed] text-[#1e5631] border-[#c2e2cc]'
-                : toast.type === 'error'
-                ? 'bg-[#fdf2f2] text-[#9b1c1c] border-[#fbd5d5]'
-                : 'bg-[#560110] text-[#f5f1ea] border-[#c99b45]'
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-[#287447]" />}
-              {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-[#a12d3b]" />}
-              {toast.type === 'info' && <Info className="w-5 h-5 text-[#c99b45]" />}
-              <span>{toast.message}</span>
-            </div>
-            <button
-              onClick={() => removeToast(toast.id)}
-              className="text-current opacity-70 hover:opacity-100 p-1 transition"
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full px-4 pointer-events-none">
+        {toasts.map((toast) => {
+          const style = TOAST_STYLES[toast.type];
+          return (
+            <div
+              key={toast.id}
+              role="status"
+              aria-live="polite"
+              className={`pointer-events-auto relative flex items-center gap-3.5 bg-white border border-slate-100 border-l-4 ${style.border} rounded-lg px-4 py-3.5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] transition-all duration-300 animate-slide-up`}
             >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        ))}
+              {/* Solid Circular Status Icon */}
+              <div
+                className={`w-7 h-7 rounded-full ${style.badgeBg} text-white flex items-center justify-center shrink-0`}
+              >
+                {toast.type === 'success' && <Check className="w-4 h-4 stroke-[3]" />}
+                {toast.type === 'error' && <X className="w-4 h-4 stroke-[3]" />}
+                {toast.type === 'info' && (
+                  <span className="text-sm font-bold leading-none font-serif">i</span>
+                )}
+                {toast.type === 'warning' && (
+                  <span className="text-sm font-extrabold leading-none">!</span>
+                )}
+              </div>
+
+              {/* Title + Message */}
+              <div className="flex-1 min-w-0 pr-5">
+                <p className="text-[15px] font-semibold text-slate-800 leading-tight">
+                  {toast.title}
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5 leading-snug break-words">
+                  {toast.message}
+                </p>
+              </div>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => removeToast(toast.id)}
+                aria-label="Close notification"
+                className="absolute top-2.5 right-2.5 text-slate-400 hover:text-slate-600 p-1 rounded transition cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );

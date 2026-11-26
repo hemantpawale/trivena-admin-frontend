@@ -41,7 +41,14 @@ interface DashboardProps {
   onNavigate: (page: NavigationPage) => void;
 }
 
-const DONUT_COLORS = ['#560110', '#8b1e2d', '#b04a58', '#c99b45', '#e0bd70', '#5c5246'];
+const DONUT_COLORS = [
+  'var(--trivena-burgundy)',
+  'var(--trivena-burgundy-light)',
+  'var(--trivena-rose)',
+  'var(--trivena-gold)',
+  'var(--trivena-gold-light)',
+  '#5c5246',
+];
 
 export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const {
@@ -215,10 +222,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       {/* V11 Toolbar matching TRIVENA_AdminPanel_V11.0_Reference_Dashboard.html */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-1">
         <div>
-          <span className="text-[11px] font-bold tracking-widest text-[#560110] uppercase block">
+          <span className="text-[11px] font-bold tracking-widest text-[var(--trivena-burgundy)] uppercase block">
             TRIVENA · BUSINESS INTELLIGENCE
           </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#560110] leading-tight">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--trivena-burgundy)] leading-tight">
             Dashboard
           </h1>
           <p className="text-xs text-[#5c5246] mt-0.5">
@@ -229,7 +236,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
         {/* Toolbar Quick Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#e5ddd1] text-xs font-semibold text-[#5c5246] shadow-2xs">
-            <Clock className="w-3.5 h-3.5 text-[#c99b45]" />
+            <Clock className="w-3.5 h-3.5 text-[var(--trivena-gold)]" />
             <span>All saved records</span>
           </span>
           <button
@@ -242,7 +249,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           </button>
           <button
             onClick={() => onNavigate('Purchase Details')}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#faf6ee] text-[#560110] border border-[#e5ddd1] text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] border border-[#e5ddd1] text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
             aria-label="Add new purchase"
           >
             <Plus className="w-4 h-4" />
@@ -255,7 +262,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
       <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f0ebe3]">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#560110] uppercase tracking-wider">
+            <span className="text-xs font-bold text-[var(--trivena-burgundy)] uppercase tracking-wider">
               Filter Records
             </span>
             <span className="text-xs text-[#5c5246]">
@@ -263,7 +270,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#560110] bg-[#faf6ee] px-2.5 py-1 rounded-full border border-[#eee2ce]">
+            <span className="text-xs font-bold text-[var(--trivena-burgundy)] bg-[#faf6ee] px-2.5 py-1 rounded-full border border-[#eee2ce]">
               {data.rows.length} records matching
             </span>
             <button
@@ -283,7 +290,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <select
               value={selectedVendor}
               onChange={(e) => setSelectedVendor(e.target.value)}
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
             >
               <option value="">All vendors ({uniqueVendors.length})</option>
               {uniqueVendors.map((v) => (
@@ -299,7 +306,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
             >
               <option value="">All product types ({uniqueTypes.length})</option>
               {uniqueTypes.map((t) => (
@@ -317,7 +324,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               onChange={(e) =>
                 setSelectedStatus(e.target.value as 'all' | 'available' | 'sold')
               }
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
             >
               <option value="all">All stock ({products.length})</option>
               <option value="available">In stock ({products.length - soldCodeSet.size})</option>
@@ -342,7 +349,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               Inventory records ({data.available} available)
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#560110] text-[#eac775] flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
             <LayoutGrid className="w-5 h-5" />
           </div>
         </div>
@@ -353,7 +360,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             <span className="text-xs font-bold text-[#5c5246] block">
               Sales Revenue
             </span>
-            <div className="text-2xl sm:text-3xl font-serif font-black text-[#560110]">
+            <div className="text-2xl sm:text-3xl font-serif font-black text-[var(--trivena-burgundy)]">
               {formatMoney(data.revenue)}
             </div>
             <div className="text-[11px] font-semibold text-[#1e5631] flex items-center gap-1">
@@ -361,7 +368,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <span>{data.sold} sarees sold</span>
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#560110] text-[#eac775] flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
             <TrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -379,7 +386,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               Landing: {formatMoney(data.landingValue)}
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#560110] text-[#eac775] flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
             <Wallet className="w-5 h-5" />
           </div>
         </div>
@@ -397,7 +404,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               Recorded sales less landed cost
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-[#560110] text-[#eac775] flex items-center justify-center shadow-xs shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
             <CheckCircle className="w-5 h-5" />
           </div>
         </div>
@@ -411,7 +418,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-serif text-lg font-bold text-[#560110]">
+                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                   Sales performance
                 </h3>
                 <p className="text-xs text-[#5c5246]">
@@ -420,7 +427,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               </div>
               <button
                 onClick={() => onNavigate('Selling Details')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#560110] hover:text-[#7b4b12] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[#7b4b12] cursor-pointer"
               >
                 <span>View sales</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -433,7 +440,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 <span className="text-[11px] font-bold text-[#5c5246] uppercase block">
                   Total recorded revenue
                 </span>
-                <div className="text-2xl sm:text-3xl font-serif font-black text-[#560110] my-1">
+                <div className="text-2xl sm:text-3xl font-serif font-black text-[var(--trivena-burgundy)] my-1">
                   {formatMoney(data.revenue)}
                 </div>
                 <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#eaf4ed] text-[#1e5631] text-xs font-bold">
@@ -444,11 +451,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-6 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#eee2ce]">
                 <div>
                   <span className="text-[11px] text-[#5c5246] block">Sold sarees</span>
-                  <strong className="text-lg font-bold text-[#560110]">{data.sold}</strong>
+                  <strong className="text-lg font-bold text-[var(--trivena-burgundy)]">{data.sold}</strong>
                 </div>
                 <div>
                   <span className="text-[11px] text-[#5c5246] block">Average sale</span>
-                  <strong className="text-lg font-bold text-[#560110]">{formatMoney(data.avgSale)}</strong>
+                  <strong className="text-lg font-bold text-[var(--trivena-burgundy)]">{formatMoney(data.avgSale)}</strong>
                 </div>
               </div>
             </div>
@@ -456,7 +463,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
             {/* Ranking Track Bars: Purchase Value by Vendor */}
             <div className="pt-2">
               <div className="flex items-center justify-between text-xs mb-3">
-                <span className="font-bold text-[#560110]">Purchase value by vendor</span>
+                <span className="font-bold text-[var(--trivena-burgundy)]">Purchase value by vendor</span>
                 <span className="text-[#5c5246]">Based on selected inventory</span>
               </div>
 
@@ -478,11 +485,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                         </span>
                         <div className="h-2 rounded-full bg-[#f1e8d8] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#c99b45] to-[#7b4b12] transition-all duration-500"
+                            className="h-full rounded-full bg-gradient-to-r from-[var(--trivena-gold)] to-[#7b4b12] transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="text-right font-bold text-[#560110] font-mono">
+                        <span className="text-right font-bold text-[var(--trivena-burgundy)] font-mono">
                           {formatMoney(item.value)}
                         </span>
                       </div>
@@ -497,7 +504,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="font-serif text-lg font-bold text-[#560110]">
+                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                   Sales & Investment Trend
                 </h3>
                 <p className="text-xs text-[#5c5246]">
@@ -509,7 +516,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 <button
                   onClick={() => setTimeRange('week')}
                   className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'week' ? 'bg-white shadow-2xs font-bold text-[#560110]' : 'hover:text-[#560110]'
+                    timeRange === 'week' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
                   }`}
                 >
                   Week
@@ -517,7 +524,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 <button
                   onClick={() => setTimeRange('month')}
                   className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'month' ? 'bg-white shadow-2xs font-bold text-[#560110]' : 'hover:text-[#560110]'
+                    timeRange === 'month' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
                   }`}
                 >
                   Month
@@ -525,7 +532,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 <button
                   onClick={() => setTimeRange('all')}
                   className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'all' ? 'bg-white shadow-2xs font-bold text-[#560110]' : 'hover:text-[#560110]'
+                    timeRange === 'all' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
                   }`}
                 >
                   All Time
@@ -541,12 +548,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 >
                   <defs>
                     <linearGradient id="v11ColorRevenue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#560110" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#560110" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="var(--trivena-burgundy)" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="var(--trivena-burgundy)" stopOpacity={0.0} />
                     </linearGradient>
                     <linearGradient id="v11ColorInvest" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#c99b45" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#c99b45" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="var(--trivena-gold)" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="var(--trivena-gold)" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f0ebe3" vertical={false} />
@@ -565,21 +572,21 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                     type="monotone"
                     dataKey="revenue"
                     name="Selling Revenue"
-                    stroke="#560110"
+                    stroke="var(--trivena-burgundy)"
                     strokeWidth={2.5}
                     fillOpacity={1}
                     fill="url(#v11ColorRevenue)"
-                    dot={{ fill: '#560110', r: 3 }}
+                    dot={{ fill: 'var(--trivena-burgundy)', r: 3 }}
                   />
                   <Area
                     type="monotone"
                     dataKey="investment"
                     name="Purchase Investment"
-                    stroke="#c99b45"
+                    stroke="var(--trivena-gold)"
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#v11ColorInvest)"
-                    dot={{ fill: '#c99b45', r: 2.5 }}
+                    dot={{ fill: 'var(--trivena-gold)', r: 2.5 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -587,11 +594,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
 
             <div className="flex items-center justify-center gap-6 text-xs text-[#5c5246] pt-1 border-t border-[#f0ebe3]">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#560110]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-burgundy)]" />
                 <span className="font-medium">Selling Revenue</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#c99b45]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-gold)]" />
                 <span className="font-medium">Purchase Investment</span>
               </div>
             </div>
@@ -601,7 +608,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-serif text-lg font-bold text-[#560110]">
+                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                   Inventory overview
                 </h3>
                 <p className="text-xs text-[#5c5246]">
@@ -610,7 +617,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               </div>
               <button
                 onClick={() => onNavigate('Purchase Details')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#560110] hover:text-[#7b4b12] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[#7b4b12] cursor-pointer"
               >
                 <span>View inventory</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -625,7 +632,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 placeholder="Search code, product type or vendor..."
                 value={inventorySearch}
                 onChange={(e) => setInventorySearch(e.target.value)}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#2a2018] focus:border-[#560110]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#2a2018] focus:border-[var(--trivena-burgundy)]"
                 aria-label="Filter inventory overview"
               />
             </div>
@@ -655,7 +662,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                       return (
                         <tr key={item.id} className="hover:bg-[#faf7f0] transition">
                           <td className="py-2.5 px-3 text-[#5c5246]">{idx + 1}</td>
-                          <td className="py-2.5 px-3 font-bold text-[#560110]">
+                          <td className="py-2.5 px-3 font-bold text-[var(--trivena-burgundy)]">
                             {item.code}
                           </td>
                           <td className="py-2.5 px-3 text-[#2a2018]">
@@ -693,7 +700,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           {/* Stock Position Panel (Donut Chart) */}
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#560110]">
+              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                 Stock position
               </h3>
               <p className="text-xs text-[#5c5246]">
@@ -716,13 +723,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                       paddingAngle={4}
                       dataKey="value"
                     >
-                      <Cell fill="#560110" />
-                      <Cell fill="#c99b45" />
+                      <Cell fill="var(--trivena-burgundy)" />
+                      <Cell fill="var(--trivena-gold)" />
                     </Pie>
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                  <span className="text-sm font-black text-[#560110] leading-none">
+                  <span className="text-sm font-black text-[var(--trivena-burgundy)] leading-none">
                     {data.rows.length}
                   </span>
                   <span className="text-[9px] text-[#5c5246] uppercase font-bold mt-0.5">Total</span>
@@ -733,17 +740,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
               <div className="flex-1 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#560110]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-burgundy)]" />
                     <span className="text-[#5c5246]">Sold</span>
                   </div>
-                  <strong className="text-[#560110]">{data.sold}</strong>
+                  <strong className="text-[var(--trivena-burgundy)]">{data.sold}</strong>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#c99b45]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-gold)]" />
                     <span className="text-[#5c5246]">In stock</span>
                   </div>
-                  <strong className="text-[#560110]">{data.available}</strong>
+                  <strong className="text-[var(--trivena-burgundy)]">{data.available}</strong>
                 </div>
                 <div className="text-[11px] text-[#5c5246] pt-1 border-t border-[#f0ebe3]">
                   {data.soldPct}% sold · {data.stockPct}% available
@@ -753,14 +760,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
 
             <div className="flex items-center justify-between pt-3 border-t border-[#f0ebe3] text-xs">
               <span className="text-[#5c5246]">Landing value</span>
-              <strong className="text-[#560110] font-bold">{formatMoney(data.landingValue)}</strong>
+              <strong className="text-[var(--trivena-burgundy)] font-bold">{formatMoney(data.landingValue)}</strong>
             </div>
           </section>
 
           {/* Inventory Mix (Top Types Progress Bars) */}
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-3">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#560110]">
+              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                 Inventory mix
               </h3>
               <p className="text-xs text-[#5c5246]">
@@ -778,7 +785,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                   <div key={type.name} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-[#2a2018] font-medium">{type.name}</span>
-                      <span className="text-[#560110] font-bold">{type.pct}%</span>
+                      <span className="text-[var(--trivena-burgundy)] font-bold">{type.pct}%</span>
                     </div>
                     <div className="h-2 rounded-full bg-[#f1e8d8] overflow-hidden">
                       <div
@@ -798,7 +805,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           {/* Platform Modules Quick Navigation */}
           <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-2">
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#560110]">
+              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                 Platform modules
               </h3>
               <p className="text-xs text-[#5c5246]">
@@ -811,11 +818,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Invoice')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <FileSpreadsheet className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Invoice</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Invoice</b>
                   <small className="block text-[10px] text-[#5c5246]">Supplier invoice records</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12] font-mono">{invoices.length}</strong>
@@ -825,11 +832,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Expenses')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <Receipt className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Expenses</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Expenses</b>
                   <small className="block text-[10px] text-[#5c5246]">Business expense entries</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12] font-mono">{expenseRecords.length}</strong>
@@ -839,11 +846,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Master')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <SlidersHorizontal className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Master</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Master</b>
                   <small className="block text-[10px] text-[#5c5246]">Types, patterns, colors & vendors</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12] font-mono">{masterTotalCount}</strong>
@@ -853,11 +860,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Price Tag')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <Tag className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Price Tag</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Price Tag</b>
                   <small className="block text-[10px] text-[#5c5246]">Unique code-based tag printing</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12]">Open</strong>
@@ -867,11 +874,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Price Catalog')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Price Catalog</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Price Catalog</b>
                   <small className="block text-[10px] text-[#5c5246]">Product pricing catalogue</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12]">Open</strong>
@@ -881,11 +888,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('Settings')}
                 className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
               >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[#560110] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
                   <SettingsIcon className="w-4 h-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[#560110]">Settings</b>
+                  <b className="block text-xs text-[var(--trivena-burgundy)]">Settings</b>
                   <small className="block text-[10px] text-[#5c5246]">Expense heads & configuration</small>
                 </div>
                 <strong className="text-xs text-[#7b4b12]">Open</strong>
@@ -894,7 +901,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           </section>
 
           {/* Luxury Quick Panel matching V11 */}
-          <section className="bg-gradient-to-br from-[#560110] to-[#35000a] text-white rounded-2xl p-5 shadow-sm space-y-3">
+          <section className="bg-gradient-to-br from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-white rounded-2xl p-5 shadow-sm space-y-3">
             <span className="text-[10px] font-bold tracking-widest text-[#e2c17d] uppercase block">
               QUICK ACTIONS
             </span>

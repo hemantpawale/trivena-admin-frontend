@@ -24,14 +24,14 @@ export const KPICard: React.FC<KPICardProps> = ({
           {label}
         </span>
         {icon && (
-          <div className="w-8 h-8 rounded-lg bg-[#faf6ee] text-[#c99b45] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center">
             {icon}
           </div>
         )}
       </div>
 
       <div className="mt-1">
-        <div className="font-serif font-bold text-2xl lg:text-3xl text-[#560110] tracking-tight truncate">
+        <div className="font-serif font-bold text-2xl lg:text-3xl text-[var(--trivena-burgundy)] tracking-tight truncate">
           {value}
         </div>
         {(subValue || badge) && (

@@ -214,14 +214,14 @@ export function DataTable<T extends Record<string, any>>({
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   isActive
-                    ? 'bg-[#560110] text-white shadow-xs'
-                    : 'bg-white border border-[#ede4db] text-[#8a7376] hover:text-[#560110] hover:border-[#560110]'
+                    ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
+                    : 'bg-white border border-[#ede4db] text-[#8a7376] hover:text-[var(--trivena-burgundy)] hover:border-[var(--trivena-burgundy)]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-[#3d000b] text-[#eac775]' : 'bg-[#f7f4ef] text-[#8a7376]'
+                    isActive ? 'bg-[var(--trivena-burgundy-dark)] text-[var(--trivena-gold-light)]' : 'bg-[#f7f4ef] text-[#8a7376]'
                   }`}
                 >
                   {count}
@@ -246,13 +246,13 @@ export function DataTable<T extends Record<string, any>>({
                 setCurrentPage(1);
               }}
               placeholder={searchPlaceholder}
-              className="w-full pl-8 pr-7 py-1.5 bg-[#fcfbf9] border border-[#ede4db] rounded-xl text-xs text-[#2a1519] placeholder:text-[#8a7376] focus:outline-hidden focus:border-[#560110] transition"
+              className="w-full pl-8 pr-7 py-1.5 bg-[#fcfbf9] border border-[#ede4db] rounded-xl text-xs text-[#2a1519] placeholder:text-[#8a7376] focus:outline-hidden focus:border-[var(--trivena-burgundy)] transition"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a7376] hover:text-[#560110]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a7376] hover:text-[var(--trivena-burgundy)]"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -261,7 +261,7 @@ export function DataTable<T extends Record<string, any>>({
 
           {/* Column filter dropdown */}
           <div className="hidden sm:flex items-center gap-1 bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-2.5 py-1.5 text-xs text-[#8a7376] shrink-0">
-            <Filter className="w-3 h-3 text-[#560110]" />
+            <Filter className="w-3 h-3 text-[var(--trivena-burgundy)]" />
             <select
               value={filterColumn}
               onChange={(e) => {
@@ -286,7 +286,7 @@ export function DataTable<T extends Record<string, any>>({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="flex items-center gap-1 text-[11px] font-semibold text-[#8e2a3b] hover:text-[#560110] shrink-0 px-2 py-1 rounded-lg hover:bg-[#faf4f2] transition cursor-pointer"
+              className="flex items-center gap-1 text-[11px] font-semibold text-[var(--trivena-rose)] hover:text-[var(--trivena-burgundy)] shrink-0 px-2 py-1 rounded-lg hover:bg-[#faf4f2] transition cursor-pointer"
               title="Reset all filters"
             >
               <RotateCcw className="w-3 h-3" />
@@ -308,7 +308,7 @@ export function DataTable<T extends Record<string, any>>({
               <button
                 type="button"
                 onClick={() => setIsConfirmBulkOpen(true)}
-                className="flex items-center gap-1 text-xs font-bold text-[#560110] hover:text-[#3d000b] cursor-pointer"
+                className="flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[var(--trivena-burgundy-dark)] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete</span>
@@ -321,7 +321,7 @@ export function DataTable<T extends Record<string, any>>({
             <button
               type="button"
               onClick={onExportExcel}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[#560110] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
               title="Export to Excel"
             >
               <Download className="w-3 h-3 text-[#287447]" />
@@ -333,7 +333,7 @@ export function DataTable<T extends Record<string, any>>({
             <button
               type="button"
               onClick={onExportCsv}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[#560110] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
               title="Export to CSV"
             >
               <Download className="w-3 h-3 text-[#8a7376]" />
@@ -347,7 +347,7 @@ export function DataTable<T extends Record<string, any>>({
       <div className="overflow-x-auto min-h-[220px]">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="bg-[#faf4f2] border-b border-[#ede4db] text-[#560110] font-bold uppercase tracking-wider select-none text-[11px]">
+            <tr className="bg-[#faf4f2] border-b border-[#ede4db] text-[var(--trivena-burgundy)] font-bold uppercase tracking-wider select-none text-[11px]">
               <th className="py-2.5 px-3 w-10 text-center">
                 <input
                   type="checkbox"
@@ -356,7 +356,7 @@ export function DataTable<T extends Record<string, any>>({
                     if (input) input.indeterminate = isSomeSelected;
                   }}
                   onChange={(e) => handleSelectAll(e.target.checked)}
-                  className="rounded border-[#ede4db] text-[#560110] focus:ring-[#560110] cursor-pointer"
+                  className="rounded border-[#ede4db] text-[var(--trivena-burgundy)] focus:ring-[var(--trivena-burgundy)] cursor-pointer"
                   aria-label="Select all"
                 />
               </th>
@@ -365,7 +365,7 @@ export function DataTable<T extends Record<string, any>>({
                 <th
                   key={col.key}
                   className={`py-2.5 px-3.5 whitespace-nowrap ${
-                    col.sortable ? 'cursor-pointer hover:text-[#3d000b]' : ''
+                    col.sortable ? 'cursor-pointer hover:text-[var(--trivena-burgundy-dark)]' : ''
                   } ${col.className || ''}`}
                   onClick={() => col.sortable && handleSort(col.key)}
                 >
@@ -375,9 +375,9 @@ export function DataTable<T extends Record<string, any>>({
                       <span className="text-[#8a7376]">
                         {sortKey === col.key ? (
                           sortOrder === 'asc' ? (
-                            <ArrowUp className="w-3 h-3 text-[#560110]" />
+                            <ArrowUp className="w-3 h-3 text-[var(--trivena-burgundy)]" />
                           ) : (
-                            <ArrowDown className="w-3 h-3 text-[#560110]" />
+                            <ArrowDown className="w-3 h-3 text-[var(--trivena-burgundy)]" />
                           )
                         ) : (
                           <ArrowUpDown className="w-3 h-3 opacity-40" />
@@ -417,7 +417,7 @@ export function DataTable<T extends Record<string, any>>({
                         type="checkbox"
                         checked={isSelected}
                         onChange={(e) => handleSelectRow(id, e.target.checked)}
-                        className="rounded border-[#ede4db] text-[#560110] focus:ring-[#560110] cursor-pointer"
+                        className="rounded border-[#ede4db] text-[var(--trivena-burgundy)] focus:ring-[var(--trivena-burgundy)] cursor-pointer"
                         aria-label={`Select row ${serialNumber}`}
                       />
                     </td>
@@ -447,14 +447,14 @@ export function DataTable<T extends Record<string, any>>({
         <div className="flex items-center gap-3">
           <span>
             Showing{' '}
-            <strong className="text-[#560110]">
+            <strong className="text-[var(--trivena-burgundy)]">
               {sortedData.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
             </strong>{' '}
             to{' '}
-            <strong className="text-[#560110]">
+            <strong className="text-[var(--trivena-burgundy)]">
               {Math.min(currentPage * pageSize, sortedData.length)}
             </strong>{' '}
-            of <strong className="text-[#560110]">{sortedData.length}</strong> records
+            of <strong className="text-[var(--trivena-burgundy)]">{sortedData.length}</strong> records
           </span>
 
           <div className="flex items-center gap-1">
@@ -481,7 +481,7 @@ export function DataTable<T extends Record<string, any>>({
             type="button"
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="p-1 rounded bg-white border border-[#ede4db] text-[#560110] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
+            className="p-1 rounded bg-white border border-[#ede4db] text-[var(--trivena-burgundy)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -492,7 +492,7 @@ export function DataTable<T extends Record<string, any>>({
             type="button"
             onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
             disabled={currentPage >= totalPages}
-            className="p-1 rounded bg-white border border-[#ede4db] text-[#560110] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
+            className="p-1 rounded bg-white border border-[#ede4db] text-[var(--trivena-burgundy)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>

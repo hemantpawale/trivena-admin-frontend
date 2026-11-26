@@ -248,7 +248,7 @@ export const Expenses: React.FC = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-[#8a7376] block mb-1">
             SALES & FINANCE
           </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#560110]">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--trivena-burgundy)]">
             Expenses
           </h1>
           <p className="text-xs sm:text-sm text-[#776b5d] mt-1">
@@ -258,7 +258,7 @@ export const Expenses: React.FC = () => {
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="px-5 py-2.5 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+          className="px-5 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Expense</span>
@@ -273,14 +273,14 @@ export const Expenses: React.FC = () => {
             <span className="text-xs font-bold text-[#776b5d] block">
               Expense Entries
             </span>
-            <strong className="text-2xl font-serif font-bold text-[#560110] block mt-1">
+            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
               {expenseRecords.length}
             </strong>
             <small className="text-[11px] text-[#a09485]">
               Actual records entered
             </small>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[#560110] flex items-center justify-center border border-[#eadcc3]">
+          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
             <Receipt className="w-5 h-5" />
           </div>
         </div>
@@ -291,14 +291,14 @@ export const Expenses: React.FC = () => {
             <span className="text-xs font-bold text-[#776b5d] block">
               Total Expense Value
             </span>
-            <strong className="text-2xl font-serif font-bold text-[#560110] block mt-1">
+            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
               {formatMoney(totalExpenseSum)}
             </strong>
             <small className="text-[11px] text-[#a09485]">
               After discount and GST
             </small>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[#c99b45] flex items-center justify-center border border-[#eadcc3]">
+          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
             <Wallet className="w-5 h-5" />
           </div>
         </div>
@@ -309,14 +309,14 @@ export const Expenses: React.FC = () => {
             <span className="text-xs font-bold text-[#776b5d] block">
               Categories / Vendors
             </span>
-            <strong className="text-2xl font-serif font-bold text-[#560110] block mt-1">
+            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
               {uniqueCategories.length}
             </strong>
             <small className="text-[11px] text-[#a09485]">
               Distinct expense vendors
             </small>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[#560110] flex items-center justify-center border border-[#eadcc3]">
+          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
             <Tag className="w-5 h-5" />
           </div>
         </div>
@@ -327,14 +327,14 @@ export const Expenses: React.FC = () => {
             <span className="text-xs font-bold text-[#776b5d] block">
               Paid By Accounts
             </span>
-            <strong className="text-2xl font-serif font-bold text-[#560110] block mt-1">
+            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
               {uniquePaidAccounts.length}
             </strong>
             <small className="text-[11px] text-[#a09485]">
               Distinct payment labels
             </small>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[#c99b45] flex items-center justify-center border border-[#eadcc3]">
+          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
             <Building2 className="w-5 h-5" />
           </div>
         </div>
@@ -345,7 +345,7 @@ export const Expenses: React.FC = () => {
         {/* Panel Head */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#f0ebe3]">
           <div>
-            <h2 className="text-xl font-serif font-bold text-[#560110]">
+            <h2 className="text-xl font-serif font-bold text-[var(--trivena-burgundy)]">
               Expense Register
             </h2>
             <p className="text-xs text-[#776b5d] mt-0.5">
@@ -360,7 +360,7 @@ export const Expenses: React.FC = () => {
             <button
               type="button"
               onClick={() => exportExpensesToExcel(filteredRecords)}
-              className="px-3.5 py-1.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[#560110] font-bold rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 bg-white border border-[#e5ddd1] hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] font-bold rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Export Excel</span>
@@ -377,7 +377,7 @@ export const Expenses: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by vendor, description, account..."
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl pl-9 pr-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
             />
           </div>
 
@@ -388,7 +388,7 @@ export const Expenses: React.FC = () => {
             <select
               value={selectedVendorFilter}
               onChange={(e) => setSelectedVendorFilter(e.target.value)}
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
             >
               <option value="">All vendors</option>
               {uniqueCategories.map((v) => (
@@ -421,7 +421,7 @@ export const Expenses: React.FC = () => {
                 type="checkbox"
                 checked={isAllSelected}
                 onChange={handleToggleSelectAll}
-                className="w-4 h-4 rounded text-[#560110] border-[#e5ddd1] focus:ring-[#560110]"
+                className="w-4 h-4 rounded text-[var(--trivena-burgundy)] border-[#e5ddd1] focus:ring-[var(--trivena-burgundy)]"
               />
               <span>Select all</span>
             </label>
@@ -487,14 +487,14 @@ export const Expenses: React.FC = () => {
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => handleToggleSelect(rec.id)}
-                          className="w-4 h-4 rounded text-[#560110] border-[#e5ddd1] focus:ring-[#560110]"
+                          className="w-4 h-4 rounded text-[var(--trivena-burgundy)] border-[#e5ddd1] focus:ring-[var(--trivena-burgundy)]"
                         />
                       </td>
                       <td className="py-3 px-3 text-[#776b5d]">{idx + 1}</td>
                       <td className="py-3 px-3 text-[#30271f]">
                         {formatDate(rec.expense_date)}
                       </td>
-                      <td className="py-3 px-3 font-bold text-[#560110]">
+                      <td className="py-3 px-3 font-bold text-[var(--trivena-burgundy)]">
                         {rec.vendor}
                       </td>
                       <td className="py-3 px-3 text-[#30271f] max-w-xs truncate" title={rec.description}>
@@ -512,7 +512,7 @@ export const Expenses: React.FC = () => {
                       <td className="py-3 px-3 text-right text-[#776b5d]">
                         {rec.gst_percent > 0 ? `${rec.gst_percent}%` : '—'}
                       </td>
-                      <td className="py-3 px-3 text-right font-serif font-bold text-[#560110]">
+                      <td className="py-3 px-3 text-right font-serif font-bold text-[var(--trivena-burgundy)]">
                         {formatMoney(rec.total_expense)}
                       </td>
                       <td className="py-3 px-3 text-[#776b5d]">
@@ -523,7 +523,7 @@ export const Expenses: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenView(rec)}
-                            className="p-1 rounded text-[#776b5d] hover:text-[#560110] hover:bg-[#faf6ee]"
+                            className="p-1 rounded text-[#776b5d] hover:text-[var(--trivena-burgundy)] hover:bg-[#faf6ee]"
                             title="View Record"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -531,7 +531,7 @@ export const Expenses: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(rec)}
-                            className="p-1 rounded text-[#776b5d] hover:text-[#c99b45] hover:bg-[#faf6ee]"
+                            className="p-1 rounded text-[#776b5d] hover:text-[var(--trivena-gold)] hover:bg-[#faf6ee]"
                             title="Edit Record"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -559,7 +559,7 @@ export const Expenses: React.FC = () => {
           <span>
             Totals are calculated as Quantity × Unit Cost, less Discount, plus GST.
           </span>
-          <b className="text-sm font-bold text-[#560110]">
+          <b className="text-sm font-bold text-[var(--trivena-burgundy)]">
             Register total: {formatMoney(totalExpenseSum)}
           </b>
         </div>
@@ -583,7 +583,7 @@ export const Expenses: React.FC = () => {
                 value={formData.vendor}
                 onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
                 placeholder="e.g. Arihant Packaging"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -596,7 +596,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.expense_date}
                 onChange={(e) => setFormData({ ...formData, expense_date: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -610,7 +610,7 @@ export const Expenses: React.FC = () => {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="e.g. Custom Printed Saree Carry Bags (Pack of 500)"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -625,7 +625,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.quantity}
                 onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -641,7 +641,7 @@ export const Expenses: React.FC = () => {
                 value={formData.per_qty_cost}
                 onChange={(e) => setFormData({ ...formData, per_qty_cost: e.target.value })}
                 placeholder="0.00"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -657,7 +657,7 @@ export const Expenses: React.FC = () => {
                 value={formData.discount_percent}
                 onChange={(e) => setFormData({ ...formData, discount_percent: e.target.value })}
                 placeholder="0"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -673,7 +673,7 @@ export const Expenses: React.FC = () => {
                 value={formData.gst_percent}
                 onChange={(e) => setFormData({ ...formData, gst_percent: e.target.value })}
                 placeholder="0"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -686,7 +686,7 @@ export const Expenses: React.FC = () => {
                 value={formData.paid_by}
                 onChange={(e) => setFormData({ ...formData, paid_by: e.target.value })}
                 placeholder="Bank Transfer / Cash / Credit Card"
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
           </div>
@@ -713,7 +713,7 @@ export const Expenses: React.FC = () => {
               <strong className="text-sm font-bold text-[#30271f]">
                 Total Expense:
               </strong>
-              <strong className="font-serif text-lg font-bold text-[#560110]">
+              <strong className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                 {formatMoney(liveTotals.total)}
               </strong>
             </div>
@@ -729,7 +729,7 @@ export const Expenses: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
+              className="px-5 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
             >
               Save Expense
             </button>
@@ -757,7 +757,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.vendor}
                 onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -770,7 +770,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.expense_date}
                 onChange={(e) => setFormData({ ...formData, expense_date: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -783,7 +783,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -798,7 +798,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.quantity}
                 onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -813,7 +813,7 @@ export const Expenses: React.FC = () => {
                 required
                 value={formData.per_qty_cost}
                 onChange={(e) => setFormData({ ...formData, per_qty_cost: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -828,7 +828,7 @@ export const Expenses: React.FC = () => {
                 step="0.01"
                 value={formData.discount_percent}
                 onChange={(e) => setFormData({ ...formData, discount_percent: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -843,7 +843,7 @@ export const Expenses: React.FC = () => {
                 step="0.01"
                 value={formData.gst_percent}
                 onChange={(e) => setFormData({ ...formData, gst_percent: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
 
@@ -855,7 +855,7 @@ export const Expenses: React.FC = () => {
                 type="text"
                 value={formData.paid_by}
                 onChange={(e) => setFormData({ ...formData, paid_by: e.target.value })}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[#c99b45]"
+                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#30271f] focus:outline-hidden focus:border-[var(--trivena-gold)]"
               />
             </div>
           </div>
@@ -881,7 +881,7 @@ export const Expenses: React.FC = () => {
               <strong className="text-sm font-bold text-[#30271f]">
                 Total Expense:
               </strong>
-              <strong className="font-serif text-lg font-bold text-[#560110]">
+              <strong className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
                 {formatMoney(liveTotals.total)}
               </strong>
             </div>
@@ -900,7 +900,7 @@ export const Expenses: React.FC = () => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-[#560110] hover:bg-[#3f000c] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
+              className="px-5 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs cursor-pointer shadow-xs"
             >
               Update Expense
             </button>
@@ -928,7 +928,7 @@ export const Expenses: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#a09485] font-semibold block">Vendor / Category</span>
-                <strong className="text-sm font-bold text-[#560110]">
+                <strong className="text-sm font-bold text-[var(--trivena-burgundy)]">
                   {selectedRecord.vendor}
                 </strong>
               </div>
@@ -966,7 +966,7 @@ export const Expenses: React.FC = () => {
               </div>
               <div>
                 <span className="text-[#a09485] font-semibold block">Total Expense</span>
-                <strong className="font-serif text-base font-bold text-[#560110]">
+                <strong className="font-serif text-base font-bold text-[var(--trivena-burgundy)]">
                   {formatMoney(selectedRecord.total_expense)}
                 </strong>
               </div>
@@ -979,7 +979,7 @@ export const Expenses: React.FC = () => {
                   setIsViewModalOpen(false);
                   setSelectedRecord(null);
                 }}
-                className="px-5 py-2 bg-[#560110] text-white font-bold rounded-xl text-xs hover:bg-[#3f000c] cursor-pointer"
+                className="px-5 py-2 bg-[var(--trivena-burgundy)] text-white font-bold rounded-xl text-xs hover:bg-[var(--trivena-burgundy-dark)] cursor-pointer"
               >
                 Close
               </button>

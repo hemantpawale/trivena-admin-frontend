@@ -9,6 +9,7 @@
     --trivena-blush: #e8a5af;
     --trivena-gold: #c99b45;
     --trivena-gold-dark: #a97935;
+    --trivena-gold-light: #eac775;
     --trivena-ivory: #f5f1ea;
     --trivena-cream: #fffdf9;
     --trivena-ink: #2a2018;
@@ -60,11 +61,11 @@ a:focus-visible,
   background: #f1ebd8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c99b45;
+  background: var(--trivena-gold);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a97935;
+  background: var(--trivena-gold-dark);
 }
 
 /* Print Only Styles for 60 x 90 mm Tag Printing */

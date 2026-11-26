@@ -220,7 +220,7 @@ export const SellingDetails: React.FC = () => {
         sortable: true,
         render: (s) => (
           <div className="flex items-center gap-1.5">
-            <span className="font-serif font-bold text-[#560110] text-sm">{s.code}</span>
+            <span className="font-serif font-bold text-[var(--trivena-burgundy)] text-sm">{s.code}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#1e5631]" title="Sold" />
           </div>
         ),
@@ -274,7 +274,7 @@ export const SellingDetails: React.FC = () => {
         align: 'right',
         sortable: true,
         render: (s) => (
-          <span className="font-bold text-[#560110] font-mono text-sm">
+          <span className="font-bold text-[var(--trivena-burgundy)] font-mono text-sm">
             {formatMoney(s.selling_price)}
           </span>
         ),
@@ -323,7 +323,7 @@ export const SellingDetails: React.FC = () => {
           <div className="flex items-center justify-center gap-1">
             <button
               onClick={() => openViewModal(s)}
-              className="p-1.5 text-[#5c5246] hover:text-[#560110] hover:bg-[#faf6ee] rounded-lg transition cursor-pointer"
+              className="p-1.5 text-[#5c5246] hover:text-[var(--trivena-burgundy)] hover:bg-[#faf6ee] rounded-lg transition cursor-pointer"
               title="View Sale Breakdown"
               aria-label="View sale details"
             >
@@ -356,9 +356,9 @@ export const SellingDetails: React.FC = () => {
               resetForm();
               setIsAddModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#560110] hover:bg-[#3f000c] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer min-h-[44px]"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer min-h-[44px]"
           >
-            <Plus className="w-4 h-4 text-[#eac775]" />
+            <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" />
             <span>Add Selling Detail</span>
           </button>
         }
@@ -397,7 +397,7 @@ export const SellingDetails: React.FC = () => {
               value={inputCode}
               onChange={(e) => handleSelectCode(e.target.value)}
               required
-              className="w-full bg-white border border-[#c99b45] rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#2a2018] focus:border-[#560110] cursor-pointer min-h-[42px]"
+              className="w-full bg-white border border-[var(--trivena-gold)] rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] cursor-pointer min-h-[42px]"
             >
               <option value="">E.G. TRIS01</option>
               {availableProducts.map((p) => (
@@ -422,7 +422,7 @@ export const SellingDetails: React.FC = () => {
                 value={sellingPrice}
                 onChange={(e) => setSellingPrice(e.target.value)}
                 placeholder="e.g. 1599"
-                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
               />
             </div>
             <div className="space-y-1">
@@ -435,7 +435,7 @@ export const SellingDetails: React.FC = () => {
                 value={customTagPrice}
                 onChange={(e) => setCustomTagPrice(e.target.value)}
                 placeholder="1730"
-                className="w-full bg-[#fcf5eb] border border-[#eee3cf] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#c99b45] min-h-[40px]"
+                className="w-full bg-[#fcf5eb] border border-[#eee3cf] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-gold)] min-h-[40px]"
               />
             </div>
           </div>
@@ -512,7 +512,7 @@ export const SellingDetails: React.FC = () => {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Optional"
-                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
               />
             </div>
             <div className="space-y-1">
@@ -524,7 +524,7 @@ export const SellingDetails: React.FC = () => {
                 value={customerPhone}
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="Optional"
-                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[#560110] min-h-[40px]"
+                className="w-full bg-white border border-[#e5ddd1] rounded-xl px-3.5 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
               />
             </div>
           </div>
@@ -596,7 +596,7 @@ export const SellingDetails: React.FC = () => {
             <div className="bg-[#faf4f2] p-4 rounded-2xl border border-[#ede4db] grid grid-cols-2 gap-3">
               <div>
                 <span className="text-[#5c5246] block">Saree Code:</span>
-                <strong className="text-base text-[#560110] font-serif">
+                <strong className="text-base text-[var(--trivena-burgundy)] font-serif">
                   {selectedRecord.code}
                 </strong>
               </div>
@@ -640,8 +640,8 @@ export const SellingDetails: React.FC = () => {
                 <span className="text-[#5c5246]">{formatMoney(selectedRecord.tag_price)}</span>
               </div>
               <div className="flex justify-between text-sm font-bold border-t border-[#f0ebe3] pt-2">
-                <span className="text-[#560110]">Actual Selling Price:</span>
-                <span className="text-[#560110] font-mono">
+                <span className="text-[var(--trivena-burgundy)]">Actual Selling Price:</span>
+                <span className="text-[var(--trivena-burgundy)] font-mono">
                   {formatMoney(selectedRecord.selling_price)}
                 </span>
               </div>
@@ -652,7 +652,7 @@ export const SellingDetails: React.FC = () => {
                 </span>
               </div>
               <div className="flex justify-between text-base font-serif font-black border-t border-[#f0ebe3] pt-2">
-                <span className="text-[#560110]">Net Profit:</span>
+                <span className="text-[var(--trivena-burgundy)]">Net Profit:</span>
                 <span
                   className={selectedRecord.profit >= 0 ? 'text-[#1e5631]' : 'text-[#a83244]'}
                 >
