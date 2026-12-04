@@ -9,13 +9,11 @@ import {
   BookOpen,
   FileSpreadsheet,
   Settings as SettingsIcon,
-  LogOut,
   ChevronLeft,
   ChevronRight,
   X,
 } from 'lucide-react';
 import { NavigationPage } from '../../types';
-import { useAuth } from '../../contexts/AuthContext';
 export type { NavigationPage };
 
 interface SidebarProps {
@@ -99,7 +97,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen,
   onCloseMobile,
 }) => {
-  const { signOut } = useAuth();
   return (
     <aside
       className={`app-sidebar no-print bg-gradient-to-b from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-[#fbecee] transition-all duration-300 flex flex-col justify-between shrink-0 border-r border-[var(--trivena-burgundy-dark)] select-none z-50
