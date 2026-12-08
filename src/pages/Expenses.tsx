@@ -19,6 +19,9 @@ import { formatMoney, formatDate } from '../lib/formatters';
 import { exportExpensesToExcel } from '../lib/excel';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { PageHeader } from '../components/ui/PageHeader';
+import { StatCard } from '../components/ui/StatCard';
+import { EmptyState } from '../components/ui/EmptyState';
 
 export const Expenses: React.FC = () => {
   const {
@@ -241,107 +244,66 @@ export const Expenses: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-5">
       {/* Top Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#8a7376] block mb-1">
-            SALES & FINANCE
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--trivena-burgundy)]">
-            Expenses
-          </h1>
-          <p className="text-xs sm:text-sm text-[#776b5d] mt-1">
-            Record and manage actual business expenses with quantity, tax and payment details.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={handleOpenAdd}
-          className="px-5 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Expense</span>
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Inventory"
+        title="Expenses"
+        description="Record and manage actual business expenses with quantity, tax and payment details."
+        actions={
+          <button
+            type="button"
+            onClick={handleOpenAdd}
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-white font-medium rounded-[8px] text-[13px] transition-colors shadow-[0_1px_2px_rgba(43,26,18,0.06)] cursor-pointer"
+          >
+            <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" />
+            <span>Add expense</span>
+          </button>
+        }
+      />
 
       {/* 4 KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* KPI 1 */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Expense Entries
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {expenseRecords.length}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Actual records entered
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
-            <Receipt className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 2 */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Total Expense Value
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {formatMoney(totalExpenseSum)}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              After discount and GST
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
-            <Wallet className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 3 */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Categories / Vendors
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {uniqueCategories.length}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Distinct expense vendors
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
-            <Tag className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 4 */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Paid By Accounts
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {uniquePaidAccounts.length}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Distinct payment labels
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
-            <Building2 className="w-5 h-5" />
-          </div>
-        </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <StatCard
+          label="Expense entries"
+          value={expenseRecords.length}
+          icon={<Receipt className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Records"
+          deltaVariant="neutral"
+          helperText="Actual entries"
+          accent="maroon"
+        />
+        <StatCard
+          label="Total expense value"
+          value={formatMoney(totalExpenseSum)}
+          icon={<Wallet className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Incl. GST"
+          deltaVariant="gold"
+          helperText="After discount"
+          accent="gold"
+        />
+        <StatCard
+          label="Categories / vendors"
+          value={uniqueCategories.length}
+          icon={<Tag className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Distinct"
+          deltaVariant="neutral"
+          helperText="Expense vendors"
+          accent="success"
+        />
+        <StatCard
+          label="Paid by accounts"
+          value={uniquePaidAccounts.length}
+          icon={<Building2 className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Accounts"
+          deltaVariant="gold"
+          helperText="Payment modes"
+          accent="warning"
+        />
       </div>
 
       {/* Main Expense Register Panel */}
-      <section className="bg-white border border-[#e9e1d5] rounded-2xl p-6 shadow-xs">
+      <section className="bg-white border border-[var(--trivena-border)] rounded-[12px] p-4 sm:p-6 shadow-[0_1px_2px_rgba(43,26,18,0.06)]">
         {/* Panel Head */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#f0ebe3]">
           <div>
@@ -468,8 +430,15 @@ export const Expenses: React.FC = () => {
             <tbody className="divide-y divide-[#f0ebe3]">
               {filteredRecords.length === 0 ? (
                 <tr>
-                  <td colSpan={12} className="py-12 text-center text-[#a09485] italic">
-                    No expense records found. Click 'Add Expense' to record your first operational cost.
+                  <td colSpan={12} className="p-0">
+                    <EmptyState
+                      icon={<Receipt className="w-5 h-5" strokeWidth={1.75} />}
+                      title="No expense records yet"
+                      description="Record shipping, packaging, exhibition, or boutique costs to keep net profits accurate."
+                      actionLabel="Add expense"
+                      onAction={handleOpenAdd}
+                      compact
+                    />
                   </td>
                 </tr>
               ) : (

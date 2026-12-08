@@ -120,12 +120,33 @@ Profit           = Actual Selling Price − Purchase Price − Expense Snapshot
 
 ---
 
-## 🎨 Brand Design Tokens
+## 🎨 Brand Design Tokens & Reusable UI Components
 
-- **Chocolate Brown**: `#4a2d18` (Sidebar, headings, primary branding)
-- **Trivena Gold**: `#c99b45` (Primary action buttons, active indicators)
-- **Burgundy Accent**: `#560110` (Highlight metrics, destructive badges)
-- **Warm Ivory Background**: `#f5f1ea`
-- **Card Sub-background**: `#faf6ee`
-- **Headings Font**: Playfair Display / Georgia (serif)
-- **Body Font**: Inter (sans-serif)
+### Where Tokens Live
+- **CSS Variables & Tailwind v4 `@theme` extension**: [`src/styles/theme.css`](src/styles/theme.css) (imported in [`src/index.css`](src/index.css))
+- **Runtime Theme Customizer**: [`src/lib/theme.ts`](src/lib/theme.ts)
+
+### Heritage Modern Tokens
+- **Brand maroon (primary)**: `#5A0E1C` (`--trivena-maroon`) / Hover `#7A1A2C` (`--trivena-maroon-hover`)
+- **Gold accent**: `#C8962E` (`--trivena-gold`) / Gold light `#E9C98A` (`--trivena-gold-light`)
+- **Cream canvas**: `#F7F1E8` (`--trivena-cream`) / Card surface `#FFFFFF` (`--trivena-surface`) / Border `#E4D6C2` (`--trivena-border`)
+- **Typography**: `Playfair Display` / `Georgia` serif for titles; `Inter` / `system-ui` sans for UI (weights `400` and `500`)
+- **Text**: Primary `#2B1A12`, Secondary `#8A7460` (WCAG AA muted `#6E5A47`)
+- **Semantic status**: Success `#3B6D11`, Warning `#854F0B`, Danger `#A32D2D`, Dark AI insight panel `#2B1A12`
+- **Radii**: `12px` cards, `8px` controls, `999px` pills
+
+### Reusable UI & Layout Components
+- `AppShell` (`src/components/ui/AppShell.tsx`) & `AppLayout` (`src/components/layout/AppLayout.tsx`)
+- `Sidebar` (`src/components/layout/Sidebar.tsx`)
+- `Topbar` (`src/components/layout/Topbar.tsx`)
+- `PageHeader` (`src/components/ui/PageHeader.tsx`)
+- `FilterBar` (`src/components/ui/FilterBar.tsx`)
+- `StatCard` (`src/components/ui/StatCard.tsx`) & `KPICard` (`src/components/ui/KPICard.tsx`)
+- `InsightCard` (`src/components/ui/InsightCard.tsx`)
+- `ChartCard` (`src/components/ui/ChartCard.tsx`)
+- `DataTable` (`src/components/ui/DataTable.tsx`)
+- `EmptyState` (`src/components/ui/EmptyState.tsx`)
+- `Skeleton` (`src/components/ui/Skeleton.tsx`)
+- `Pill` (`src/components/ui/Pill.tsx`)
+- `Drawer` (`src/components/ui/Drawer.tsx`)
+- `BottomSheet` (`src/components/ui/BottomSheet.tsx`)

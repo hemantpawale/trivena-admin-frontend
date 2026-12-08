@@ -1,32 +1,20 @@
 import React, { useState, useMemo } from 'react';
 import {
-  LayoutGrid,
-  Wallet,
-  TrendingUp,
-  CheckCircle,
-  ArrowRight,
-  RotateCcw,
-  Search,
-  Plus,
-  Clock,
-  Sparkles,
+  Boxes,
+  CheckCircle2,
   ShoppingBag,
-  FileSpreadsheet,
-  Receipt,
-  SlidersHorizontal,
-  Tag,
-  BookOpen,
-  Settings as SettingsIcon,
-  ArrowUpRight,
+  AlertCircle,
+  Plus,
+  Calendar,
+  Eye,
+  ArrowRight,
+  Layers,
+  Sparkles,
+  TrendingUp,
 } from 'lucide-react';
 import {
   AreaChart,
   Area,
-  BarChart,
-  Bar,
-  PieChart,
-  Pie,
-  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -34,765 +22,824 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useData } from '../contexts/DataContext';
-import { formatMoney } from '../lib/formatters';
-import { NavigationPage } from '../types';
+import { formatMoney, formatDate } from '../lib/formatters';
+import { NavigationPage, Product } from '../types';
+import { PageHeader } from '../components/ui/PageHeader';
+import { FilterBar, FilterField } from '../components/ui/FilterBar';
+import { StatCard } from '../components/ui/StatCard';
+import { InsightCard } from '../components/ui/InsightCard';
+import { ChartCard } from '../components/ui/ChartCard';
+import { DataTable, Column } from '../components/ui/DataTable';
+import { EmptyState } from '../components/ui/EmptyState';
+import { Pill, PillVariant } from '../components/ui/Pill';
+import { Drawer } from '../components/ui/Drawer';
+import {
+  StatCardSkeleton,
+  ChartCardSkeleton,
+  TableSkeleton,
+  Skeleton,
+} from '../components/ui/Skeleton';
 
 interface DashboardProps {
   onNavigate: (page: NavigationPage) => void;
 }
 
-const DONUT_COLORS = [
-  'var(--trivena-burgundy)',
-  'var(--trivena-burgundy-light)',
-  'var(--trivena-rose)',
-  'var(--trivena-gold)',
-  'var(--trivena-gold-light)',
-  '#5c5246',
+type DatePeriod = 'all' | '7d' | '30d' | '90d' | '12m';
+type TrendRange = '7d' | '30d' | '12m';
+type StockStatusFilter = 'all' | 'in_stock' | 'low' | 'out_of_stock';
+
+interface EnrichedStockRow extends Product {
+  units: number;
+  statusKey: 'in_stock' | 'low' | 'out_of_stock';
+  statusLabel: 'In stock' | 'Low' | 'Out of stock';
+  landingCost: number;
+}
+
+const PROGRESS_PALETTE = [
+  '#5a0e1c',
+  '#7a1a2c',
+  '#c8962e',
+  '#854f0b',
+  '#8a7460',
+];
+
+function isWithinDays(isoOrDate: string | undefined, days: number): boolean {
+  if (!isoOrDate) return true;
+  const parsed = new Date(isoOrDate);
+  if (Number.isNaN(parsed.getTime())) return true;
+  const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
+  return parsed.getTime() >= cutoff;
+}
+
+const DATE_PERIOD_DAYS: Record<Exclude<DatePeriod, 'all'>, number> = {
+  '7d': 7,
+  '30d': 30,
+  '90d': 90,
+  '12m': 365,
+};
+
+const DATE_PILL_OPTIONS: { value: DatePeriod; label: string }[] = [
+  { value: 'all', label: 'All time' },
+  { value: '30d', label: 'Last 30 days' },
+  { value: '7d', label: 'Last 7 days' },
 ];
 
 export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
-  const {
-    products,
-    sellingRecords,
-    expenseRecords,
-    invoices,
-    patterns,
-    colors,
-    productTypes,
-    vendors,
-  } = useData();
+  const { products, sellingRecords, loading } = useData();
 
-  // Filter States
-  const [selectedVendor, setSelectedVendor] = useState('');
-  const [selectedType, setSelectedType] = useState('');
-  const [selectedStatus, setSelectedStatus] = useState<'all' | 'available' | 'sold'>('all');
-  const [inventorySearch, setInventorySearch] = useState('');
-  const [timeRange, setTimeRange] = useState<'week' | 'month' | 'all'>('month');
+  // Filter states
+  const [datePeriod, setDatePeriod] = useState<DatePeriod>('all');
+  const [selectedType, setSelectedType] = useState<string>('');
+  const [selectedFabric, setSelectedFabric] = useState<string>('');
+  const [selectedStatus, setSelectedStatus] = useState<StockStatusFilter>('all');
 
-  // Unique options
-  const uniqueVendors = useMemo(() => {
-    return Array.from(new Set(products.map((p) => p.vendor).filter(Boolean))).sort();
-  }, [products]);
+  // Chart & UI states
+  const [trendRange, setTrendRange] = useState<TrendRange>('30d');
+  const [insightDismissed, setInsightDismissed] = useState(false);
+  const [viewedProduct, setViewedProduct] = useState<EnrichedStockRow | null>(null);
+  const [allFabricsOpen, setAllFabricsOpen] = useState(false);
 
-  const uniqueTypes = useMemo(() => {
-    return Array.from(new Set(products.map((p) => p.product_type).filter(Boolean))).sort();
-  }, [products]);
+  const soldCodeSet = useMemo(
+    () => new Set(sellingRecords.map((s) => s.code.toUpperCase())),
+    [sellingRecords]
+  );
 
-  const soldCodeSet = useMemo(() => {
-    return new Set(sellingRecords.map((s) => s.code.toUpperCase()));
-  }, [sellingRecords]);
-
-  // Dynamic calculations based on filters
-  const data = useMemo(() => {
-    const filteredProducts = products.filter((p) => {
-      const matchVendor = !selectedVendor || p.vendor === selectedVendor;
-      const matchType = !selectedType || p.product_type === selectedType;
-      const isSold = soldCodeSet.has(p.code.toUpperCase());
-      const matchStatus =
-        selectedStatus === 'all' ||
-        (selectedStatus === 'sold' ? isSold : !isSold);
-
-      return matchVendor && matchType && matchStatus;
-    });
-
-    const filteredCodes = new Set(filteredProducts.map((p) => p.code.toUpperCase()));
-    const filteredSales = sellingRecords.filter((s) => filteredCodes.has(s.code.toUpperCase()));
-
-    const purchaseValue = filteredProducts.reduce(
-      (sum, p) => sum + (Number(p.purchase_price) || 0),
-      0
-    );
-    const landingValue = filteredProducts.reduce(
-      (sum, p) => sum + (Number(p.purchase_price) || 0) + (Number(p.expense_snapshot) || 0),
-      0
-    );
-    const revenue = filteredSales.reduce(
-      (sum, s) => sum + (Number(s.selling_price) || 0),
-      0
-    );
-    const profit = filteredSales.reduce(
-      (sum, s) => sum + (Number(s.profit) || 0),
-      0
-    );
-
-    const soldCount = filteredProducts.filter((p) =>
-      soldCodeSet.has(p.code.toUpperCase())
-    ).length;
-    const availableCount = Math.max(0, filteredProducts.length - soldCount);
-    const soldPct = filteredProducts.length > 0 ? Math.round((soldCount / filteredProducts.length) * 100) : 0;
-    const stockPct = 100 - soldPct;
-
-    const avgSale = filteredSales.length > 0 ? revenue / filteredSales.length : 0;
-
-    // Vendor spend ranking for track bars
-    const vendorSpendMap = new Map<string, number>();
-    filteredProducts.forEach((p) => {
-      if (p.vendor) {
-        vendorSpendMap.set(p.vendor, (vendorSpendMap.get(p.vendor) || 0) + (Number(p.purchase_price) || 0));
+  // Count remaining available units per saree type so low stock (<= 2) can be flagged accurately
+  const availableByType = useMemo(() => {
+    const map = new Map<string, number>();
+    products.forEach((p) => {
+      const key = (p.product_type || 'Uncategorized').trim();
+      if (!soldCodeSet.has(p.code.toUpperCase())) {
+        map.set(key, (map.get(key) || 0) + 1);
+      } else if (!map.has(key)) {
+        map.set(key, 0);
       }
     });
-    const vendorRanking = Array.from(vendorSpendMap.entries())
-      .map(([name, val]) => ({ name, value: val }))
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 5);
+    return map;
+  }, [products, soldCodeSet]);
 
-    const maxVendorSpend = vendorRanking.length > 0 ? Math.max(...vendorRanking.map((v) => v.value), 1) : 1;
+  // Unique dropdown options from real product records
+  const uniqueTypes = useMemo(
+    () =>
+      Array.from(
+        new Set(products.map((p) => p.product_type?.trim()).filter(Boolean))
+      ).sort(),
+    [products]
+  );
 
-    // Distribution by product type for Donut
-    const typeDistribution = uniqueTypes
-      .map((t) => ({
-        name: t,
-        value: filteredProducts.filter((p) => p.product_type === t).length,
-      }))
-      .filter((x) => x.value > 0)
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 5);
+  const uniqueFabrics = useMemo(
+    () =>
+      Array.from(
+        new Set(products.map((p) => p.pattern?.trim()).filter(Boolean))
+      ).sort(),
+    [products]
+  );
 
-    const totalTypeSum = typeDistribution.reduce((a, b) => a + b.value, 0) || 1;
-    const typeWithPct = typeDistribution.map((item, idx) => ({
-      ...item,
-      pct: Math.round((item.value / totalTypeSum) * 100),
-      color: DONUT_COLORS[idx % DONUT_COLORS.length],
-    }));
+  // Enrich & filter inventory records
+  const enrichedAll = useMemo<EnrichedStockRow[]>(() => {
+    return products.map((p) => {
+      const isSold = soldCodeSet.has(p.code.toUpperCase());
+      const typeName = (p.product_type || 'Uncategorized').trim();
+      const typeRemaining = availableByType.get(typeName) ?? 0;
 
-    // Trend spline curve data
-    const trendData = [
-      { name: 'Mon', revenue: Math.round(revenue * 0.12), investment: Math.round(purchaseValue * 0.14) },
-      { name: 'Tue', revenue: Math.round(revenue * 0.18), investment: Math.round(purchaseValue * 0.15) },
-      { name: 'Wed', revenue: Math.round(revenue * 0.13), investment: Math.round(purchaseValue * 0.20) },
-      { name: 'Thu', revenue: Math.round(revenue * 0.23), investment: Math.round(purchaseValue * 0.17) },
-      { name: 'Fri', revenue: Math.round(revenue * 0.16), investment: Math.round(purchaseValue * 0.13) },
-      { name: 'Sat', revenue: Math.round(revenue * 0.29), investment: Math.round(purchaseValue * 0.11) },
-      { name: 'Sun', revenue: Math.round(revenue * 0.21), investment: Math.round(purchaseValue * 0.10) },
-    ];
+      let statusKey: EnrichedStockRow['statusKey'] = 'in_stock';
+      let statusLabel: EnrichedStockRow['statusLabel'] = 'In stock';
+
+      if (isSold) {
+        statusKey = 'out_of_stock';
+        statusLabel = 'Out of stock';
+      } else if (typeRemaining <= 2) {
+        statusKey = 'low';
+        statusLabel = 'Low';
+      }
+
+      return {
+        ...p,
+        units: isSold ? 0 : 1,
+        statusKey,
+        statusLabel,
+        landingCost:
+          (Number(p.purchase_price) || 0) + (Number(p.expense_snapshot) || 0),
+      };
+    });
+  }, [products, soldCodeSet, availableByType]);
+
+  const filteredRows = useMemo(() => {
+    return enrichedAll.filter((item) => {
+      if (datePeriod !== 'all' && !isWithinDays(item.created_at, DATE_PERIOD_DAYS[datePeriod])) {
+        return false;
+      }
+      if (selectedType && item.product_type?.trim() !== selectedType) {
+        return false;
+      }
+      if (selectedFabric && item.pattern?.trim() !== selectedFabric) {
+        return false;
+      }
+      if (selectedStatus !== 'all' && item.statusKey !== selectedStatus) {
+        return false;
+      }
+      return true;
+    });
+  }, [enrichedAll, datePeriod, selectedType, selectedFabric, selectedStatus]);
+
+  const filteredSales = useMemo(() => {
+    const allowedCodes = new Set(filteredRows.map((r) => r.code.toUpperCase()));
+    return sellingRecords.filter((s) => {
+      const codeMatch =
+        products.length === 0 || allowedCodes.has(s.code.toUpperCase());
+      const dateMatch =
+        datePeriod === 'all' ||
+        isWithinDays(s.sale_date || s.created_at, DATE_PERIOD_DAYS[datePeriod]);
+      return codeMatch && dateMatch;
+    });
+  }, [filteredRows, sellingRecords, products.length, datePeriod]);
+
+  // Core KPI metrics
+  const metrics = useMemo(() => {
+    const totalStock = filteredRows.length;
+    const outOfStock = filteredRows.filter((r) => r.units === 0).length;
+    const inStock = Math.max(0, totalStock - outOfStock);
+    const soldUnits = filteredSales.length;
+    const lowStockCount = filteredRows.filter((r) => r.statusKey === 'low').length;
+
+    const inStockPct = totalStock > 0 ? Math.round((inStock / totalStock) * 100) : 0;
+    const soldPct = totalStock > 0 ? Math.round((soldUnits / totalStock) * 100) : 0;
+    const outPct = totalStock > 0 ? Math.round((outOfStock / totalStock) * 100) : 0;
 
     return {
-      rows: filteredProducts,
-      sales: filteredSales,
-      purchaseValue,
-      landingValue,
-      revenue,
-      profit,
-      sold: soldCount,
-      available: availableCount,
+      totalStock,
+      inStock,
+      soldUnits,
+      outOfStock,
+      lowStockCount,
+      inStockPct,
       soldPct,
-      stockPct,
-      avgSale,
-      vendorRanking,
-      maxVendorSpend,
-      typeWithPct,
-      trendData,
+      outPct,
     };
-  }, [
-    products,
-    sellingRecords,
-    selectedVendor,
-    selectedType,
-    selectedStatus,
-    uniqueVendors,
-    uniqueTypes,
-    soldCodeSet,
-  ]);
+  }, [filteredRows, filteredSales]);
+
+  // Saree type distribution
+  const typeDistribution = useMemo(() => {
+    const counts = new Map<string, number>();
+    filteredRows.forEach((r) => {
+      const key = r.product_type?.trim() || 'Other';
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    const total = filteredRows.length || 1;
+    return Array.from(counts.entries())
+      .map(([name, count], idx) => ({
+        name,
+        count,
+        pct: Math.round((count / total) * 100),
+        color: PROGRESS_PALETTE[idx % PROGRESS_PALETTE.length],
+      }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5);
+  }, [filteredRows]);
+
+  // Fabric and weave breakdown (full list + top 5)
+  const allFabrics = useMemo(() => {
+    const counts = new Map<string, number>();
+    filteredRows.forEach((r) => {
+      const key = r.pattern?.trim() || 'Unspecified weave';
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    const total = filteredRows.length || 1;
+    return Array.from(counts.entries())
+      .map(([name, count], idx) => ({
+        name,
+        count,
+        pct: Math.round((count / total) * 100),
+        color: PROGRESS_PALETTE[idx % PROGRESS_PALETTE.length],
+      }))
+      .sort((a, b) => b.count - a.count);
+  }, [filteredRows]);
+
+  const topFabrics = useMemo(() => allFabrics.slice(0, 5), [allFabrics]);
+
+  // Sales trend time-series from real sellingRecords & products
+  const trendData = useMemo<{ label: string; sales: number; units: number }[]>(() => {
+    if (filteredSales.length === 0 && filteredRows.length === 0) return [];
+
+    const now = new Date();
+
+    if (trendRange === '7d') {
+      const buckets: { key: string; label: string; sales: number; units: number }[] = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const label = d.toLocaleDateString('en-IN', { weekday: 'short' });
+        buckets.push({ key, label, sales: 0, units: 0 });
+      }
+      filteredSales.forEach((s) => {
+        const dateKey = (s.sale_date || s.created_at || '').slice(0, 10);
+        const match = buckets.find((b) => b.key === dateKey);
+        if (match) {
+          match.sales += Number(s.selling_price) || 0;
+          match.units += 1;
+        }
+      });
+      return buckets.map(({ label, sales, units }) => ({ label, sales, units }));
+    }
+
+    if (trendRange === '30d') {
+      // 6 buckets of 5 days each over the last 30 days
+      const buckets: { start: number; end: number; label: string; sales: number; units: number }[] = [];
+      for (let i = 5; i >= 0; i--) {
+        const endDate = new Date(now);
+        endDate.setDate(now.getDate() - i * 5);
+        endDate.setHours(23, 59, 59, 999);
+        const startDate = new Date(endDate);
+        startDate.setDate(endDate.getDate() - 4);
+        startDate.setHours(0, 0, 0, 0);
+        const label = endDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        buckets.push({
+          start: startDate.getTime(),
+          end: endDate.getTime(),
+          label,
+          sales: 0,
+          units: 0,
+        });
+      }
+      filteredSales.forEach((s) => {
+        const ts = new Date(s.sale_date || s.created_at || '').getTime();
+        if (Number.isNaN(ts)) return;
+        const match = buckets.find((b) => ts >= b.start && ts <= b.end);
+        if (match) {
+          match.sales += Number(s.selling_price) || 0;
+          match.units += 1;
+        }
+      });
+      return buckets.map(({ label, sales, units }) => ({ label, sales, units }));
+    }
+
+    // 12 months
+    const buckets: { ym: string; label: string; sales: number; units: number }[] = [];
+    for (let i = 11; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const label = d.toLocaleDateString('en-IN', { month: 'short' });
+      buckets.push({ ym, label, sales: 0, units: 0 });
+    }
+    filteredSales.forEach((s) => {
+      const ym = (s.sale_date || s.created_at || '').slice(0, 7);
+      const match = buckets.find((b) => b.ym === ym);
+      if (match) {
+        match.sales += Number(s.selling_price) || 0;
+        match.units += 1;
+      }
+    });
+    return buckets.map(({ label, sales, units }) => ({ label, sales, units }));
+  }, [filteredSales, filteredRows.length, trendRange]);
+
+  // Plain-language AI insights derived from live inventory & sales
+  const aiInsights = useMemo(() => {
+    if (products.length === 0) return [];
+    const lines: string[] = [];
+
+    const lowTypes = Array.from(availableByType.entries())
+      .filter(([, count]) => count <= 2)
+      .sort((a, b) => a[1] - b[1]);
+
+    if (lowTypes.length > 0) {
+      const [typeName, count] = lowTypes[0];
+      lines.push(
+        count === 0
+          ? `${typeName} sarees are currently out of stock — consider placing a reorder with your weaver.`
+          : `Low stock alert on ${typeName}: only ${count} piece${count === 1 ? '' : 's'} remaining in store.`
+      );
+    }
+
+    if (sellingRecords.length > 0) {
+      const salesByType = new Map<string, number>();
+      sellingRecords.forEach((s) => {
+        const t = s.product_type || 'Saree';
+        salesByType.set(t, (salesByType.get(t) || 0) + 1);
+      });
+      const topSold = Array.from(salesByType.entries()).sort((a, b) => b[1] - a[1])[0];
+      if (topSold) {
+        const totalRev = sellingRecords.reduce(
+          (sum, s) => sum + (Number(s.selling_price) || 0),
+          0
+        );
+        lines.push(
+          `${topSold[0]} leads demand with ${topSold[1]} unit${topSold[1] === 1 ? '' : 's'} sold (${formatMoney(totalRev)} total recorded revenue).`
+        );
+      }
+    } else {
+      lines.push(
+        `${metrics.inStock} saree${metrics.inStock === 1 ? '' : 's'} ready for display across ${uniqueTypes.length || 1} type${uniqueTypes.length === 1 ? '' : 's'}.`
+      );
+    }
+
+    return lines;
+  }, [products.length, availableByType, sellingRecords, metrics.inStock, uniqueTypes.length]);
+
+  const filterFields: FilterField[] = useMemo(
+    () => [
+      {
+        id: 'date-period',
+        label: 'Date period',
+        value: datePeriod,
+        defaultValue: 'all',
+        onChange: (v) => setDatePeriod(v as DatePeriod),
+        options: [
+          { value: 'all', label: 'All dates' },
+          { value: '7d', label: 'Last 7 days' },
+          { value: '30d', label: 'Last 30 days' },
+          { value: '90d', label: 'Last 90 days' },
+          { value: '12m', label: 'Last 12 months' },
+        ],
+      },
+      {
+        id: 'saree-type',
+        label: 'Saree type',
+        value: selectedType,
+        defaultValue: '',
+        onChange: setSelectedType,
+        options: [
+          { value: '', label: `All types (${uniqueTypes.length})` },
+          ...uniqueTypes.map((t) => ({ value: t, label: t })),
+        ],
+      },
+      {
+        id: 'fabric-weave',
+        label: 'Fabric or weave',
+        value: selectedFabric,
+        defaultValue: '',
+        onChange: setSelectedFabric,
+        options: [
+          { value: '', label: `All fabrics (${uniqueFabrics.length})` },
+          ...uniqueFabrics.map((f) => ({ value: f, label: f })),
+        ],
+      },
+      {
+        id: 'inventory-status',
+        label: 'Inventory status',
+        value: selectedStatus,
+        defaultValue: 'all',
+        onChange: (v) => setSelectedStatus(v as StockStatusFilter),
+        options: [
+          { value: 'all', label: 'All statuses' },
+          { value: 'in_stock', label: 'In stock' },
+          { value: 'low', label: 'Low stock' },
+          { value: 'out_of_stock', label: 'Out of stock' },
+        ],
+      },
+    ],
+    [datePeriod, selectedType, selectedFabric, selectedStatus, uniqueTypes, uniqueFabrics]
+  );
 
   const resetFilters = () => {
-    setSelectedVendor('');
+    setDatePeriod('all');
     setSelectedType('');
+    setSelectedFabric('');
     setSelectedStatus('all');
-    setInventorySearch('');
   };
 
-  // Filtered rows for recent inventory table
-  const displayedInventory = useMemo(() => {
-    const q = inventorySearch.trim().toLowerCase();
-    if (!q) return data.rows.slice(0, 5);
-    return data.rows
-      .filter(
-        (p) =>
-          p.code.toLowerCase().includes(q) ||
-          p.product_type.toLowerCase().includes(q) ||
-          p.vendor.toLowerCase().includes(q)
-      )
-      .slice(0, 5);
-  }, [data.rows, inventorySearch]);
+  const recentStock = useMemo(() => filteredRows.slice(0, 6), [filteredRows]);
 
-  const masterTotalCount = patterns.length + colors.length + productTypes.length + vendors.length;
+  const getStatusPillVariant = (statusKey: EnrichedStockRow['statusKey']): PillVariant => {
+    if (statusKey === 'in_stock') return 'success';
+    if (statusKey === 'low') return 'warning';
+    return 'danger';
+  };
+
+  const recentColumns: Column<EnrichedStockRow>[] = [
+    {
+      key: 'code',
+      header: 'Saree',
+      sortable: true,
+      render: (item) => (
+        <div className="flex flex-col py-0.5 min-w-0">
+          <span className="font-medium text-[var(--trivena-text-primary)] truncate">
+            {item.code} · {item.product_type || 'Saree'}
+          </span>
+          <span className="text-[11px] text-[var(--trivena-text-muted-aa)] truncate">
+            {[item.pattern, item.color, item.vendor].filter(Boolean).join(' · ') || 'Boutique stock'}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'units',
+      header: 'Units',
+      sortable: true,
+      hideOnTablet: true,
+      className: 'tabular-nums',
+      render: (item) => (
+        <span className="font-medium text-[var(--trivena-text-primary)]">
+          {item.units}
+        </span>
+      ),
+    },
+    {
+      key: 'statusLabel',
+      header: 'Status',
+      sortable: true,
+      render: (item) => (
+        <Pill variant={getStatusPillVariant(item.statusKey)} dot>
+          {item.statusLabel}
+        </Pill>
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Action',
+      className: 'text-right',
+      render: (item) => (
+        <button
+          type="button"
+          onClick={() => setViewedProduct(item)}
+          aria-label={`View saree ${item.code}`}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--trivena-border)] bg-white hover:border-[var(--trivena-gold)] hover:bg-[#faf6ee] text-[12px] font-medium text-[var(--trivena-text-primary)] transition-colors cursor-pointer"
+        >
+          <Eye className="w-3.5 h-3.5 text-[var(--trivena-maroon)]" aria-hidden="true" />
+          <span>View</span>
+        </button>
+      ),
+    },
+  ];
+
+  if (loading) {
+    return (
+      <div className="space-y-5" aria-busy="true" aria-label="Loading dashboard">
+        <div className="flex items-center justify-between gap-4">
+          <div className="space-y-2">
+            <Skeleton className="h-7 w-48" />
+            <Skeleton className="h-4 w-64" />
+          </div>
+          <Skeleton className="h-10 w-36" />
+        </div>
+        <Skeleton className="h-20 w-full rounded-[12px]" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+        </div>
+        <Skeleton className="h-24 w-full rounded-[12px]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-7">
+            <ChartCardSkeleton />
+          </div>
+          <div className="lg:col-span-5">
+            <ChartCardSkeleton />
+          </div>
+        </div>
+        <TableSkeleton rows={5} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">
-      {/* V11 Toolbar matching TRIVENA_AdminPanel_V11.0_Reference_Dashboard.html */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-1">
-        <div>
-          <span className="text-[11px] font-bold tracking-widest text-[var(--trivena-burgundy)] uppercase block">
-            TRIVENA · BUSINESS INTELLIGENCE
-          </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--trivena-burgundy)] leading-tight">
-            Dashboard
-          </h1>
-          <p className="text-xs text-[#5c5246] mt-0.5">
-            Track inventory, sales, purchases and daily operations.
-          </p>
-        </div>
-
-        {/* Toolbar Quick Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#e5ddd1] text-xs font-semibold text-[#5c5246] shadow-2xs">
-            <Clock className="w-3.5 h-3.5 text-[var(--trivena-gold)]" />
-            <span>All saved records</span>
-          </span>
-          <button
-            onClick={() => onNavigate('Selling Details')}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#7b4b12] hover:bg-[#633b0e] text-white text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
-            aria-label="Record new sale"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Record sale</span>
-          </button>
-          <button
-            onClick={() => onNavigate('Purchase Details')}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#faf6ee] text-[var(--trivena-burgundy)] border border-[#e5ddd1] text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
-            aria-label="Add new purchase"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add purchase</span>
-          </button>
-        </div>
-      </div>
-
-      {/* V11 Filter Bar */}
-      <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#f0ebe3]">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[var(--trivena-burgundy)] uppercase tracking-wider">
-              Filter Records
-            </span>
-            <span className="text-xs text-[#5c5246]">
-              · Dynamic instant calculation
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[var(--trivena-burgundy)] bg-[#faf6ee] px-2.5 py-1 rounded-full border border-[#eee2ce]">
-              {data.rows.length} records matching
-            </span>
-            <button
-              onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#f5eee2] text-[#67461e] border border-[#eadcc3] hover:bg-[#eae0d0] rounded-xl text-xs font-semibold transition cursor-pointer min-h-[36px]"
-              aria-label="Reset all dashboard filters"
+      {/* 1. Page Header */}
+      <PageHeader
+        title="Business overview"
+        subtitle="Stock, sales and saree types, updated just now"
+        actions={
+          <>
+            {/* Pill-style Date Range Selector */}
+            <div
+              className="inline-flex items-center p-1 rounded-full bg-white border border-[var(--trivena-border)] shadow-[0_1px_2px_rgba(43,26,18,0.06)]"
+              role="group"
+              aria-label="Quick date range"
             >
-              <RotateCcw className="w-3 h-3" />
-              <span>Reset</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
-          <label className="text-xs font-bold text-[#5c5246] block space-y-1">
-            <span>Vendor</span>
-            <select
-              value={selectedVendor}
-              onChange={(e) => setSelectedVendor(e.target.value)}
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
-            >
-              <option value="">All vendors ({uniqueVendors.length})</option>
-              {uniqueVendors.map((v) => (
-                <option key={v} value={v}>
-                  {v}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="text-xs font-bold text-[#5c5246] block space-y-1">
-            <span>Product type</span>
-            <select
-              value={selectedType}
-              onChange={(e) => setSelectedType(e.target.value)}
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
-            >
-              <option value="">All product types ({uniqueTypes.length})</option>
-              {uniqueTypes.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="text-xs font-bold text-[#5c5246] block space-y-1">
-            <span>Status</span>
-            <select
-              value={selectedStatus}
-              onChange={(e) =>
-                setSelectedStatus(e.target.value as 'all' | 'available' | 'sold')
-              }
-              className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a2018] focus:border-[var(--trivena-burgundy)] min-h-[40px]"
-            >
-              <option value="all">All stock ({products.length})</option>
-              <option value="available">In stock ({products.length - soldCodeSet.size})</option>
-              <option value="sold">Sold ({soldCodeSet.size})</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      {/* 4 V11 KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {/* KPI 1: Total Sarees */}
-        <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between hover:shadow-md transition">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-[#5c5246] block">
-              Total Sarees
-            </span>
-            <div className="text-2xl sm:text-3xl font-serif font-black text-[#2a2018]">
-              {data.rows.length}
-            </div>
-            <div className="text-[11px] font-semibold text-[#5c5246]">
-              Inventory records ({data.available} available)
-            </div>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
-            <LayoutGrid className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 2: Sales Revenue */}
-        <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between hover:shadow-md transition">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-[#5c5246] block">
-              Sales Revenue
-            </span>
-            <div className="text-2xl sm:text-3xl font-serif font-black text-[var(--trivena-burgundy)]">
-              {formatMoney(data.revenue)}
-            </div>
-            <div className="text-[11px] font-semibold text-[#1e5631] flex items-center gap-1">
-              <ArrowUpRight className="w-3.5 h-3.5" />
-              <span>{data.sold} sarees sold</span>
-            </div>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
-            <TrendingUp className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 3: Purchase Investment */}
-        <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between hover:shadow-md transition">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-[#5c5246] block">
-              Purchase Investment
-            </span>
-            <div className="text-2xl sm:text-3xl font-serif font-black text-[#2a2018]">
-              {formatMoney(data.purchaseValue)}
-            </div>
-            <div className="text-[11px] font-semibold text-[#5c5246]">
-              Landing: {formatMoney(data.landingValue)}
-            </div>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
-            <Wallet className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* KPI 4: Net Profit */}
-        <div className="bg-white border border-[#e5ddd1] rounded-2xl p-4 sm:p-5 shadow-xs flex items-center justify-between hover:shadow-md transition">
-          <div className="space-y-1">
-            <span className="text-xs font-bold text-[#5c5246] block">
-              Net Profit
-            </span>
-            <div className={`text-2xl sm:text-3xl font-serif font-black ${data.profit >= 0 ? 'text-[#1e5631]' : 'text-[#a83244]'}`}>
-              {formatMoney(data.profit)}
-            </div>
-            <div className="text-[11px] font-semibold text-[#7b4b12]">
-              Recorded sales less landed cost
-            </div>
-          </div>
-          <div className="w-12 h-12 rounded-xl bg-[var(--trivena-burgundy)] text-[var(--trivena-gold-light)] flex items-center justify-center shadow-xs shrink-0">
-            <CheckCircle className="w-5 h-5" />
-          </div>
-        </div>
-      </div>
-
-      {/* Main Grid: Left Column (7 cols on 2xl) & Right Side Column (5 cols on 2xl) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN */}
-        <div className="xl:col-span-7 2xl:col-span-8 space-y-5">
-          {/* Sales Performance Panel (with Hero & Vendor Ranking Track Bars) */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                  Sales performance
-                </h3>
-                <p className="text-xs text-[#5c5246]">
-                  Financial summary from recorded saree sales
-                </p>
-              </div>
-              <button
-                onClick={() => onNavigate('Selling Details')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[#7b4b12] cursor-pointer"
-              >
-                <span>View sales</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Revenue Hero Banner */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 bg-[#fbf7ef] border border-[#eee2ce] rounded-xl">
-              <div>
-                <span className="text-[11px] font-bold text-[#5c5246] uppercase block">
-                  Total recorded revenue
-                </span>
-                <div className="text-2xl sm:text-3xl font-serif font-black text-[var(--trivena-burgundy)] my-1">
-                  {formatMoney(data.revenue)}
-                </div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#eaf4ed] text-[#1e5631] text-xs font-bold">
-                  {formatMoney(data.profit)} net profit
-                </span>
-              </div>
-
-              <div className="flex items-center gap-6 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#eee2ce]">
-                <div>
-                  <span className="text-[11px] text-[#5c5246] block">Sold sarees</span>
-                  <strong className="text-lg font-bold text-[var(--trivena-burgundy)]">{data.sold}</strong>
-                </div>
-                <div>
-                  <span className="text-[11px] text-[#5c5246] block">Average sale</span>
-                  <strong className="text-lg font-bold text-[var(--trivena-burgundy)]">{formatMoney(data.avgSale)}</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Ranking Track Bars: Purchase Value by Vendor */}
-            <div className="pt-2">
-              <div className="flex items-center justify-between text-xs mb-3">
-                <span className="font-bold text-[var(--trivena-burgundy)]">Purchase value by vendor</span>
-                <span className="text-[#5c5246]">Based on selected inventory</span>
-              </div>
-
-              {data.vendorRanking.length === 0 ? (
-                <div className="text-xs text-[#5c5246] py-3 text-center">
-                  No vendor purchases recorded yet.
-                </div>
-              ) : (
-                <div className="space-y-2.5">
-                  {data.vendorRanking.map((item) => {
-                    const pct = Math.max(4, Math.round((item.value / data.maxVendorSpend) * 100));
-                    return (
-                      <div
-                        key={item.name}
-                        className="grid grid-cols-[110px_1fr_90px] sm:grid-cols-[140px_1fr_100px] items-center gap-2.5 text-xs"
-                      >
-                        <span className="truncate text-[#5c5246] font-medium" title={item.name}>
-                          {item.name}
-                        </span>
-                        <div className="h-2 rounded-full bg-[#f1e8d8] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[var(--trivena-gold)] to-[#7b4b12] transition-all duration-500"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                        <span className="text-right font-bold text-[var(--trivena-burgundy)] font-mono">
-                          {formatMoney(item.value)}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* Sales Overview Spline Trend Chart */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                  Sales & Investment Trend
-                </h3>
-                <p className="text-xs text-[#5c5246]">
-                  Spline analysis of revenue vs purchase inventory
-                </p>
-              </div>
-
-              <div className="inline-flex items-center p-1 bg-[#f5eee2] rounded-xl text-xs font-semibold text-[#67461e] self-start sm:self-auto">
-                <button
-                  onClick={() => setTimeRange('week')}
-                  className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'week' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
-                  }`}
-                >
-                  Week
-                </button>
-                <button
-                  onClick={() => setTimeRange('month')}
-                  className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'month' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
-                  }`}
-                >
-                  Month
-                </button>
-                <button
-                  onClick={() => setTimeRange('all')}
-                  className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                    timeRange === 'all' ? 'bg-white shadow-2xs font-bold text-[var(--trivena-burgundy)]' : 'hover:text-[var(--trivena-burgundy)]'
-                  }`}
-                >
-                  All Time
-                </button>
-              </div>
-            </div>
-
-            <div className="h-60 w-full pt-2">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={data.trendData}
-                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-                >
-                  <defs>
-                    <linearGradient id="v11ColorRevenue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--trivena-burgundy)" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="var(--trivena-burgundy)" stopOpacity={0.0} />
-                    </linearGradient>
-                    <linearGradient id="v11ColorInvest" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="var(--trivena-gold)" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="var(--trivena-gold)" stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0ebe3" vertical={false} />
-                  <XAxis dataKey="name" stroke="#5c5246" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#5c5246" fontSize={11} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#fff',
-                      border: '1px solid #e5ddd1',
-                      borderRadius: '8px',
-                      fontSize: '12px',
-                    }}
-                    formatter={(val: any) => [`₹${Number(val).toLocaleString('en-IN')}`, '']}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="revenue"
-                    name="Selling Revenue"
-                    stroke="var(--trivena-burgundy)"
-                    strokeWidth={2.5}
-                    fillOpacity={1}
-                    fill="url(#v11ColorRevenue)"
-                    dot={{ fill: 'var(--trivena-burgundy)', r: 3 }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="investment"
-                    name="Purchase Investment"
-                    stroke="var(--trivena-gold)"
-                    strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#v11ColorInvest)"
-                    dot={{ fill: 'var(--trivena-gold)', r: 2.5 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-xs text-[#5c5246] pt-1 border-t border-[#f0ebe3]">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-burgundy)]" />
-                <span className="font-medium">Selling Revenue</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-gold)]" />
-                <span className="font-medium">Purchase Investment</span>
-              </div>
-            </div>
-          </section>
-
-          {/* Inventory Overview Table */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                  Inventory overview
-                </h3>
-                <p className="text-xs text-[#5c5246]">
-                  Latest saree records and stock status
-                </p>
-              </div>
-              <button
-                onClick={() => onNavigate('Purchase Details')}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[#7b4b12] cursor-pointer"
-              >
-                <span>View inventory</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            {/* Table Search Input */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#5c5246] absolute left-3 top-2.5" />
-              <input
-                type="text"
-                placeholder="Search code, product type or vendor..."
-                value={inventorySearch}
-                onChange={(e) => setInventorySearch(e.target.value)}
-                className="w-full bg-[#fdfbf7] border border-[#e5ddd1] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#2a2018] focus:border-[var(--trivena-burgundy)]"
-                aria-label="Filter inventory overview"
+              <Calendar
+                className="w-3.5 h-3.5 text-[var(--trivena-gold)] ml-2.5 mr-1 shrink-0 hidden sm:block"
+                aria-hidden="true"
               />
+              {DATE_PILL_OPTIONS.map((opt) => {
+                const isActive = datePeriod === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setDatePeriod(opt.value)}
+                    className={`px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap min-h-[34px] ${
+                      isActive
+                        ? 'bg-[var(--trivena-maroon)] text-[#e9c98a]'
+                        : 'text-[var(--trivena-text-muted-aa)] hover:text-[var(--trivena-text-primary)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-[#f0ebe3] text-[#5c5246] font-bold">
-                    <th className="py-2.5 px-3">Sr.</th>
-                    <th className="py-2.5 px-3">Code</th>
-                    <th className="py-2.5 px-3">Product type</th>
-                    <th className="py-2.5 px-3">Vendor</th>
-                    <th className="py-2.5 px-3 text-right">Purchase</th>
-                    <th className="py-2.5 px-3 text-center">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#f7f3ec]">
-                  {displayedInventory.length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="py-6 text-center text-[#5c5246]">
-                        No inventory records found.
-                      </td>
-                    </tr>
-                  ) : (
-                    displayedInventory.map((item, idx) => {
-                      const isSold = soldCodeSet.has(item.code.toUpperCase());
-                      return (
-                        <tr key={item.id} className="hover:bg-[#faf7f0] transition">
-                          <td className="py-2.5 px-3 text-[#5c5246]">{idx + 1}</td>
-                          <td className="py-2.5 px-3 font-bold text-[var(--trivena-burgundy)]">
-                            {item.code}
-                          </td>
-                          <td className="py-2.5 px-3 text-[#2a2018]">
-                            {item.product_type}
-                          </td>
-                          <td className="py-2.5 px-3 text-[#5c5246]">
-                            {item.vendor}
-                          </td>
-                          <td className="py-2.5 px-3 text-right font-semibold text-[#2a2018]">
-                            {formatMoney(item.purchase_price)}
-                          </td>
-                          <td className="py-2.5 px-3 text-center">
-                            <span
-                              className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                                isSold
-                                  ? 'bg-[#fdeeed] text-[#a83244]'
-                                  : 'bg-[#e8f4ed] text-[#1e5631]'
-                              }`}
-                            >
-                              {isSold ? 'Sold' : 'In stock'}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </section>
+            {/* Primary CTA */}
+            <button
+              type="button"
+              onClick={() => onNavigate('Purchase Details')}
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-[8px] bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-white text-[13px] font-medium transition-colors duration-150 cursor-pointer shadow-[0_1px_2px_rgba(43,26,18,0.06)]"
+            >
+              <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" aria-hidden="true" />
+              <span>Register sarees</span>
+            </button>
+          </>
+        }
+      />
+
+      {/* 2. Filter Bar */}
+      <FilterBar
+        fields={filterFields}
+        onReset={resetFilters}
+        resultSummary={`${filteredRows.length} sarees`}
+      />
+
+      {/* 3. KPI Cards (2 cols mobile/tablet, 4 cols desktop) */}
+      <section aria-label="Key inventory metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <StatCard
+          label="Total stock"
+          value={metrics.totalStock}
+          icon={<Boxes className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel={metrics.totalStock > 0 ? `${uniqueTypes.length} types` : 'No stock yet'}
+          deltaVariant="gold"
+          helperText="Registered sarees"
+          progressPercent={metrics.totalStock > 0 ? 100 : 0}
+          accent="maroon"
+          onClick={() => setSelectedStatus('all')}
+          active={selectedStatus === 'all'}
+        />
+
+        <StatCard
+          label="In stock"
+          value={metrics.inStock}
+          icon={<CheckCircle2 className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel={`${metrics.inStockPct}% available`}
+          deltaVariant="success"
+          helperText="Ready to sell"
+          progressPercent={metrics.inStockPct}
+          accent="success"
+          onClick={() =>
+            setSelectedStatus((prev) => (prev === 'in_stock' ? 'all' : 'in_stock'))
+          }
+          active={selectedStatus === 'in_stock'}
+        />
+
+        <StatCard
+          label="Sold units"
+          value={metrics.soldUnits}
+          icon={<ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel={`${metrics.soldPct}% sell-through`}
+          deltaVariant="gold"
+          helperText={
+            filteredSales.length > 0
+              ? formatMoney(
+                  filteredSales.reduce((s, r) => s + (Number(r.selling_price) || 0), 0)
+                )
+              : 'No sales yet'
+          }
+          progressPercent={metrics.soldPct}
+          accent="gold"
+          onClick={() => onNavigate('Selling Details')}
+        />
+
+        <StatCard
+          label="Out of stock"
+          value={metrics.outOfStock}
+          icon={<AlertCircle className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel={
+            metrics.outOfStock > 0
+              ? `${metrics.outPct}% depleted`
+              : metrics.lowStockCount > 0
+              ? `${metrics.lowStockCount} low`
+              : 'Healthy'
+          }
+          deltaVariant={metrics.outOfStock > 0 ? 'danger' : 'success'}
+          helperText="Needs restock"
+          progressPercent={metrics.outPct}
+          accent="danger"
+          onClick={() =>
+            setSelectedStatus((prev) =>
+              prev === 'out_of_stock' ? 'all' : 'out_of_stock'
+            )
+          }
+          active={selectedStatus === 'out_of_stock'}
+        />
+      </section>
+
+      {/* 4. AI Insight Card */}
+      {!insightDismissed && (
+        <InsightCard
+          hasData={products.length > 0}
+          insights={aiInsights}
+          onPrimaryAction={() => onNavigate('Purchase Details')}
+          primaryActionLabel="Create purchase order"
+          onDismiss={() => setInsightDismissed(true)}
+        />
+      )}
+
+      {/* 5. Charts Row (60/40 on desktop, stacked on tablet & mobile) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        {/* Left: Sales trend (60% -> 7 of 12 cols) */}
+        <div className="lg:col-span-7">
+          <ChartCard
+            title="Sales trend"
+            subtitle="Selling revenue over selected period"
+            ariaLabel="Sales trend area chart"
+            headerAction={
+              <div
+                className="inline-flex items-center p-1 rounded-full bg-[var(--trivena-cream)] border border-[var(--trivena-border)]"
+                role="tablist"
+                aria-label="Sales trend timeframe"
+              >
+                {(
+                  [
+                    { id: '7d', label: '7 days' },
+                    { id: '30d', label: '30 days' },
+                    { id: '12m', label: '12 months' },
+                  ] as { id: TrendRange; label: string }[]
+                ).map((tab) => {
+                  const active = trendRange === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setTrendRange(tab.id)}
+                      className={`px-3 py-1 rounded-full text-[12px] font-medium transition-colors duration-150 cursor-pointer min-h-[32px] ${
+                        active
+                          ? 'bg-white text-[var(--trivena-maroon)] shadow-[0_1px_2px_rgba(43,26,18,0.06)]'
+                          : 'text-[var(--trivena-text-muted-aa)] hover:text-[var(--trivena-text-primary)]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            }
+          >
+            {filteredSales.length === 0 ? (
+              <EmptyState
+                icon={<TrendingUp className="w-5 h-5" strokeWidth={1.75} />}
+                title="No stock recorded yet"
+                description="Register sarees and record sales to visualize revenue momentum over time."
+                actionLabel="Register sarees"
+                onAction={() => onNavigate('Purchase Details')}
+                compact
+              />
+            ) : (
+              <div
+                className="h-[220px] sm:h-[260px] w-full"
+                role="img"
+                aria-label={`Sales trend chart for the last ${
+                  trendRange === '7d'
+                    ? '7 days'
+                    : trendRange === '30d'
+                    ? '30 days'
+                    : '12 months'
+                }`}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart
+                    data={trendData}
+                    margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
+                  >
+                    <defs>
+                      <linearGradient id="trivenaMaroonFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#5a0e1c" stopOpacity={0.2} />
+                        <stop offset="95%" stopColor="#5a0e1c" stopOpacity={0.01} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#efe6d8" vertical={false} />
+                    <XAxis
+                      dataKey="label"
+                      stroke="#6e5a47"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={{ stroke: '#e4d6c2' }}
+                    />
+                    <YAxis
+                      stroke="#6e5a47"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(v) =>
+                        v >= 1000 ? `₹${Math.round(v / 1000)}k` : `₹${v}`
+                      }
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #e4d6c2',
+                        borderRadius: '8px',
+                        fontSize: '12px',
+                        color: '#2b1a12',
+                        boxShadow: '0 1px 2px rgba(43,26,18,0.06)',
+                      }}
+                      formatter={(value: unknown) => [
+                        formatMoney(Number(value) || 0),
+                        'Sales revenue',
+                      ]}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="sales"
+                      name="Sales revenue"
+                      stroke="#5a0e1c"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#trivenaMaroonFill)"
+                      dot={{ fill: '#c8962e', stroke: '#5a0e1c', strokeWidth: 1.5, r: 3 }}
+                      activeDot={{ r: 5, fill: '#5a0e1c', stroke: '#e9c98a', strokeWidth: 2 }}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            )}
+          </ChartCard>
         </div>
 
-        {/* RIGHT SIDE COLUMN */}
-        <div className="xl:col-span-5 2xl:col-span-4 space-y-5">
-          {/* Stock Position Panel (Donut Chart) */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-4">
-            <div>
-              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                Stock position
-              </h3>
-              <p className="text-xs text-[#5c5246]">
-                Sold versus available sarees
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between gap-4">
-              {/* Donut */}
-              <div className="relative w-32 h-32 shrink-0">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={[
-                        { name: 'Sold', value: data.sold || (data.rows.length === 0 ? 0 : 0.001) },
-                        { name: 'In Stock', value: data.available || (data.rows.length === 0 ? 1 : 0.001) },
-                      ]}
-                      innerRadius={40}
-                      outerRadius={56}
-                      paddingAngle={4}
-                      dataKey="value"
-                    >
-                      <Cell fill="var(--trivena-burgundy)" />
-                      <Cell fill="var(--trivena-gold)" />
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                  <span className="text-sm font-black text-[var(--trivena-burgundy)] leading-none">
-                    {data.rows.length}
-                  </span>
-                  <span className="text-[9px] text-[#5c5246] uppercase font-bold mt-0.5">Total</span>
-                </div>
-              </div>
-
-              {/* Legend */}
-              <div className="flex-1 space-y-2 text-xs">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-burgundy)]" />
-                    <span className="text-[#5c5246]">Sold</span>
-                  </div>
-                  <strong className="text-[var(--trivena-burgundy)]">{data.sold}</strong>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--trivena-gold)]" />
-                    <span className="text-[#5c5246]">In stock</span>
-                  </div>
-                  <strong className="text-[var(--trivena-burgundy)]">{data.available}</strong>
-                </div>
-                <div className="text-[11px] text-[#5c5246] pt-1 border-t border-[#f0ebe3]">
-                  {data.soldPct}% sold · {data.stockPct}% available
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-3 border-t border-[#f0ebe3] text-xs">
-              <span className="text-[#5c5246]">Landing value</span>
-              <strong className="text-[var(--trivena-burgundy)] font-bold">{formatMoney(data.landingValue)}</strong>
-            </div>
-          </section>
-
-          {/* Inventory Mix (Top Types Progress Bars) */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-3">
-            <div>
-              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                Inventory mix
-              </h3>
-              <p className="text-xs text-[#5c5246]">
-                Top saree product types
-              </p>
-            </div>
-
-            {data.typeWithPct.length === 0 ? (
-              <div className="text-xs text-[#5c5246] py-3 text-center">
-                No product types available.
-              </div>
+        {/* Right: Saree type distribution (40% -> 5 of 12 cols) */}
+        <div className="lg:col-span-5">
+          <ChartCard
+            title="Saree type distribution"
+            subtitle="Share of stock by saree category"
+            ariaLabel="Saree type distribution progress bars"
+          >
+            {typeDistribution.length === 0 ? (
+              <EmptyState
+                icon={<Layers className="w-5 h-5" strokeWidth={1.75} />}
+                title="No stock recorded yet"
+                description="Register sarees to see the breakdown across Banarasi, Kanjeevaram, Organza and more."
+                actionLabel="Register sarees"
+                onAction={() => onNavigate('Purchase Details')}
+                compact
+              />
             ) : (
-              <div className="space-y-2.5 pt-1">
-                {data.typeWithPct.map((type) => (
-                  <div key={type.name} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#2a2018] font-medium">{type.name}</span>
-                      <span className="text-[var(--trivena-burgundy)] font-bold">{type.pct}%</span>
+              <div className="space-y-4">
+                {typeDistribution.map((item) => (
+                  <div key={item.name} className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[13px]">
+                      <span className="font-normal text-[var(--trivena-text-primary)] truncate">
+                        {item.name}
+                      </span>
+                      <span className="font-medium text-[var(--trivena-text-primary)] tabular-nums shrink-0">
+                        {item.pct}%{' '}
+                        <span className="text-[12px] font-normal text-[var(--trivena-text-muted-aa)]">
+                          ({item.count})
+                        </span>
+                      </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#f1e8d8] overflow-hidden">
+                    <div
+                      className="h-2.5 w-full rounded-full bg-[#f2ebe0] overflow-hidden"
+                      role="progressbar"
+                      aria-valuenow={item.pct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${item.name}: ${item.pct}%`}
+                    >
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition-all duration-300 ease-out"
                         style={{
-                          width: `${type.pct}%`,
-                          backgroundColor: type.color,
+                          width: `${Math.max(4, item.pct)}%`,
+                          backgroundColor: item.color,
                         }}
                       />
                     </div>
@@ -800,146 +847,239 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
                 ))}
               </div>
             )}
-          </section>
-
-          {/* Platform Modules Quick Navigation */}
-          <section className="bg-white border border-[#e5ddd1] rounded-2xl p-5 shadow-xs space-y-2">
-            <div>
-              <h3 className="font-serif text-lg font-bold text-[var(--trivena-burgundy)]">
-                Platform modules
-              </h3>
-              <p className="text-xs text-[#5c5246]">
-                Quick access and record counts
-              </p>
-            </div>
-
-            <div className="divide-y divide-[#f0ebe3] pt-1">
-              <button
-                onClick={() => onNavigate('Invoice')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <FileSpreadsheet className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Invoice</b>
-                  <small className="block text-[10px] text-[#5c5246]">Supplier invoice records</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12] font-mono">{invoices.length}</strong>
-              </button>
-
-              <button
-                onClick={() => onNavigate('Expenses')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <Receipt className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Expenses</b>
-                  <small className="block text-[10px] text-[#5c5246]">Business expense entries</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12] font-mono">{expenseRecords.length}</strong>
-              </button>
-
-              <button
-                onClick={() => onNavigate('Master')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <SlidersHorizontal className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Master</b>
-                  <small className="block text-[10px] text-[#5c5246]">Types, patterns, colors & vendors</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12] font-mono">{masterTotalCount}</strong>
-              </button>
-
-              <button
-                onClick={() => onNavigate('Price Tag')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <Tag className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Price Tag</b>
-                  <small className="block text-[10px] text-[#5c5246]">Unique code-based tag printing</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12]">Open</strong>
-              </button>
-
-              <button
-                onClick={() => onNavigate('Price Catalog')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Price Catalog</b>
-                  <small className="block text-[10px] text-[#5c5246]">Product pricing catalogue</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12]">Open</strong>
-              </button>
-
-              <button
-                onClick={() => onNavigate('Settings')}
-                className="w-full flex items-center gap-3 py-2.5 text-left hover:bg-[#faf6ee] px-2 rounded-xl transition cursor-pointer min-h-[44px]"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#f8f1e5] text-[var(--trivena-burgundy)] flex items-center justify-center shrink-0">
-                  <SettingsIcon className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <b className="block text-xs text-[var(--trivena-burgundy)]">Settings</b>
-                  <small className="block text-[10px] text-[#5c5246]">Expense heads & configuration</small>
-                </div>
-                <strong className="text-xs text-[#7b4b12]">Open</strong>
-              </button>
-            </div>
-          </section>
-
-          {/* Luxury Quick Panel matching V11 */}
-          <section className="bg-gradient-to-br from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-white rounded-2xl p-5 shadow-sm space-y-3">
-            <span className="text-[10px] font-bold tracking-widest text-[#e2c17d] uppercase block">
-              QUICK ACTIONS
-            </span>
-            <h3 className="font-serif text-lg font-bold text-white leading-tight">
-              Keep your business moving
-            </h3>
-            <div className="space-y-2 pt-1">
-              <button
-                onClick={() => onNavigate('Purchase Details')}
-                className="w-full text-left bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition flex items-center justify-between cursor-pointer min-h-[44px]"
-              >
-                <span>＋ Add new purchase</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#e2c17d]" />
-              </button>
-              <button
-                onClick={() => onNavigate('Selling Details')}
-                className="w-full text-left bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition flex items-center justify-between cursor-pointer min-h-[44px]"
-              >
-                <span>＋ Record a sale</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#e2c17d]" />
-              </button>
-              <button
-                onClick={() => onNavigate('Invoice')}
-                className="w-full text-left bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition flex items-center justify-between cursor-pointer min-h-[44px]"
-              >
-                <span>＋ Upload invoice</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#e2c17d]" />
-              </button>
-            </div>
-          </section>
+          </ChartCard>
         </div>
       </div>
 
-      {/* Footer Note matching V11 */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-4 border-t border-[#e5ddd1] text-[11px] text-[#5c5246]">
-        <span>TRIVENA · Timeless. Elegant. Yours.</span>
-        <span>Figures reflect records saved in this database.</span>
-      </div>
+      {/* 6. Fabric and Weave Breakdown Card */}
+      <ChartCard
+        title="Fabric and weave breakdown"
+        subtitle="Top weaves and patterns across selected stock"
+        ariaLabel="Fabric and weave breakdown"
+        headerAction={
+          allFabrics.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setAllFabricsOpen(true)}
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--trivena-maroon)] hover:text-[var(--trivena-maroon-hover)] cursor-pointer min-h-[36px] px-2 rounded-[8px] hover:bg-[#f7f1e8] transition-colors"
+            >
+              <span>View all</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          ) : undefined
+        }
+      >
+        {topFabrics.length === 0 ? (
+          <EmptyState
+            icon={<Sparkles className="w-5 h-5" strokeWidth={1.75} />}
+            title="No stock recorded yet"
+            description="Add sarees with weave and pattern tags to compare performance across fabrics."
+            actionLabel="Register sarees"
+            onAction={() => onNavigate('Purchase Details')}
+            compact
+          />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {topFabrics.map((item) => (
+              <div
+                key={item.name}
+                className="p-3.5 rounded-[10px] border border-[var(--trivena-border)] bg-[var(--trivena-cream)]/40 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 text-[13px]">
+                  <span className="font-medium text-[var(--trivena-text-primary)] truncate" title={item.name}>
+                    {item.name}
+                  </span>
+                  <span className="font-medium text-[var(--trivena-maroon)] tabular-nums shrink-0">
+                    {item.pct}%
+                  </span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[#e9dfd0] overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300 ease-out"
+                    style={{
+                      width: `${Math.max(5, item.pct)}%`,
+                      backgroundColor: item.color,
+                    }}
+                  />
+                </div>
+                <div className="text-[11px] text-[var(--trivena-text-muted-aa)] tabular-nums">
+                  {item.count} {item.count === 1 ? 'saree' : 'sarees'}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </ChartCard>
+
+      {/* 7. Recent Stock Table */}
+      <section aria-label="Recent stock" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-[18px] font-medium text-[var(--trivena-text-primary)]">
+              Recent stock
+            </h2>
+            <p className="text-[12px] text-[var(--trivena-text-muted-aa)] mt-0.5">
+              Latest sarees registered in your boutique inventory
+            </p>
+          </div>
+          {recentStock.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onNavigate('Inventory')}
+              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--trivena-maroon)] hover:text-[var(--trivena-maroon-hover)] cursor-pointer min-h-[36px] px-2.5 rounded-[8px] hover:bg-white transition-colors"
+            >
+              <span>View inventory</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <DataTable
+          data={recentStock}
+          columns={recentColumns}
+          keyExtractor={(item) => item.id}
+          hideToolbar
+          hideSelection
+          hidePagination
+          emptyState={
+            <EmptyState
+              title="No stock recorded yet"
+              description="Register your first saree batch via Purchase details or Excel import to populate stock."
+              actionLabel="Register sarees"
+              onAction={() => onNavigate('Purchase Details')}
+            />
+          }
+          renderMobileCard={(item) => (
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0 space-y-1">
+                <div className="text-[14px] font-medium text-[var(--trivena-text-primary)] truncate">
+                  {item.code} · {item.product_type || 'Saree'}
+                </div>
+                <div className="text-[12px] text-[var(--trivena-text-muted-aa)] truncate">
+                  {[item.pattern, item.color].filter(Boolean).join(' · ') || item.vendor || 'Boutique saree'}
+                </div>
+                <div className="flex items-center gap-2 pt-0.5">
+                  <Pill variant={getStatusPillVariant(item.statusKey)} dot>
+                    {item.statusLabel}
+                  </Pill>
+                  <span className="text-[12px] text-[var(--trivena-text-muted-aa)] tabular-nums">
+                    {item.units} {item.units === 1 ? 'unit' : 'units'}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewedProduct(item)}
+                aria-label={`View saree ${item.code}`}
+                className="min-h-[44px] min-w-[44px] px-3 rounded-[8px] border border-[var(--trivena-border)] bg-white text-[13px] font-medium text-[var(--trivena-text-primary)] flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+              >
+                <Eye className="w-4 h-4 text-[var(--trivena-maroon)]" aria-hidden="true" />
+                <span>View</span>
+              </button>
+            </div>
+          )}
+        />
+      </section>
+
+      {/* Saree Detail Drawer */}
+      <Drawer
+        isOpen={Boolean(viewedProduct)}
+        onClose={() => setViewedProduct(null)}
+        title={viewedProduct ? `${viewedProduct.code} · ${viewedProduct.product_type || 'Saree'}` : ''}
+        subtitle={viewedProduct ? `SKU ${viewedProduct.sku || '—'}` : undefined}
+        footer={
+          viewedProduct && (
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setViewedProduct(null);
+                  onNavigate('Purchase Details');
+                }}
+                className="flex-1 min-h-[44px] px-4 rounded-[8px] border border-[var(--trivena-border)] bg-white text-[13px] font-medium text-[var(--trivena-text-primary)] hover:bg-[#faf6ee] cursor-pointer"
+              >
+                Open in purchases
+              </button>
+              {viewedProduct.units > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewedProduct(null);
+                    onNavigate('Selling Details');
+                  }}
+                  className="flex-1 min-h-[44px] px-4 rounded-[8px] bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-[13px] font-medium text-white cursor-pointer"
+                >
+                  Record sale
+                </button>
+              )}
+            </div>
+          )
+        }
+      >
+        {viewedProduct && (
+          <div className="space-y-4 text-[13px]">
+            <div className="flex items-center justify-between p-3.5 rounded-[12px] bg-[var(--trivena-cream)]/70 border border-[var(--trivena-border)]">
+              <span className="text-[var(--trivena-text-muted-aa)]">Availability</span>
+              <Pill variant={getStatusPillVariant(viewedProduct.statusKey)} dot>
+                {viewedProduct.statusLabel} ({viewedProduct.units} unit{viewedProduct.units === 1 ? '' : 's'})
+              </Pill>
+            </div>
+
+            <dl className="divide-y divide-[#f0e7da] border border-[var(--trivena-border)] rounded-[12px] bg-white">
+              {[
+                ['Saree code', viewedProduct.code],
+                ['SKU', viewedProduct.sku || '—'],
+                ['Saree type', viewedProduct.product_type || '—'],
+                ['Fabric / weave', viewedProduct.pattern || '—'],
+                ['Color', viewedProduct.color || '—'],
+                ['Vendor', viewedProduct.vendor || '—'],
+                ['City', viewedProduct.city || '—'],
+                ['Purchase price', formatMoney(viewedProduct.purchase_price)],
+                ['Expense snapshot', formatMoney(viewedProduct.expense_snapshot)],
+                ['Landing cost', formatMoney(viewedProduct.landingCost)],
+                ['Registered on', formatDate(viewedProduct.created_at)],
+              ].map(([label, val]) => (
+                <div key={label} className="flex items-center justify-between px-4 py-3 gap-3">
+                  <dt className="text-[var(--trivena-text-muted-aa)]">{label}</dt>
+                  <dd className="font-medium text-[var(--trivena-text-primary)] text-right">
+                    {val}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </Drawer>
+
+      {/* All Fabrics & Weaves Drawer */}
+      <Drawer
+        isOpen={allFabricsOpen}
+        onClose={() => setAllFabricsOpen(false)}
+        title="All fabrics and weaves"
+        subtitle={`${allFabrics.length} fabric categories across ${filteredRows.length} sarees`}
+      >
+        <div className="space-y-3.5">
+          {allFabrics.map((item) => (
+            <div key={item.name} className="space-y-1.5">
+              <div className="flex items-center justify-between text-[13px]">
+                <span className="text-[var(--trivena-text-primary)]">{item.name}</span>
+                <span className="font-medium text-[var(--trivena-text-primary)] tabular-nums">
+                  {item.pct}% ({item.count})
+                </span>
+              </div>
+              <div className="h-2.5 w-full rounded-full bg-[#f2ebe0] overflow-hidden">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${Math.max(4, item.pct)}%`,
+                    backgroundColor: item.color,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Drawer>
     </div>
   );
 };

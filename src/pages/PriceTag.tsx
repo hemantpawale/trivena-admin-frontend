@@ -200,16 +200,17 @@ export const PriceTag: React.FC = () => {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        eyebrow="SALES & FINANCE"
-        title="Price Tag"
-        description="Design and batch print standardized 60 × 90 mm TRIVENA barcode tags with authentic brand artwork and live layout rendering."
+        eyebrow="Sales and finance"
+        title="Price tag"
+        description="Design and batch print standardized 60 × 90 mm Trivena barcode tags with authentic brand artwork and live layout rendering."
         actions={
           <button
+            type="button"
             onClick={() => setShowCalibration(!showCalibration)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#f5eee2] text-[#67461e] border border-[#eadcc3] hover:bg-[#eae0d0] rounded-lg text-xs font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 bg-white text-[var(--trivena-text-primary)] border border-[var(--trivena-border)] hover:border-[var(--trivena-gold)] rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer"
           >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>{showCalibration ? 'Hide Calibration' : 'Fine-Tune Alignment'}</span>
+            <Sliders className="w-4 h-4 text-[var(--trivena-maroon)]" />
+            <span>{showCalibration ? 'Hide calibration' : 'Fine-tune alignment'}</span>
           </button>
         }
       />

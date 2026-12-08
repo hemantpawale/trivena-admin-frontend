@@ -1,202 +1,259 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   LayoutDashboard,
   PackagePlus,
   Receipt,
   ShoppingBag,
+  FileSpreadsheet,
   SlidersHorizontal,
   Tag,
   BookOpen,
-  FileSpreadsheet,
+  Boxes,
+  Store,
   Settings as SettingsIcon,
-  ChevronLeft,
-  ChevronRight,
+  LogOut,
   X,
 } from 'lucide-react';
 import { NavigationPage } from '../../types';
+import { useAuth } from '../../contexts/AuthContext';
+
 export type { NavigationPage };
 
-interface SidebarProps {
+export interface SidebarProps {
   currentPage: NavigationPage;
   onNavigate: (page: NavigationPage) => void;
-  collapsed: boolean;
-  onToggleCollapse: () => void;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
+  isTabletExpanded: boolean;
+  onTabletHoverChange: (hovered: boolean) => void;
 }
 
 interface NavItem {
   page: NavigationPage;
   label: string;
   icon: React.ReactNode;
-  category: string;
+  section: 'Overview' | 'Inventory' | 'Sales and finance' | 'System';
 }
 
 const NAV_ITEMS: NavItem[] = [
   {
     page: 'Dashboard',
     label: 'Dashboard',
-    icon: <LayoutDashboard className="w-4 h-4 stroke-[2]" />,
-    category: 'OVERVIEW',
+    icon: <LayoutDashboard className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Overview',
   },
   {
     page: 'Purchase Details',
-    label: 'Purchase Details',
-    icon: <PackagePlus className="w-4 h-4 stroke-[2]" />,
-    category: 'INVENTORY',
+    label: 'Purchase details',
+    icon: <PackagePlus className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Inventory',
   },
   {
     page: 'Expenses',
     label: 'Expenses',
-    icon: <Receipt className="w-4 h-4 stroke-[2]" />,
-    category: 'INVENTORY',
+    icon: <Receipt className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Inventory',
   },
   {
     page: 'Selling Details',
-    label: 'Selling Details',
-    icon: <ShoppingBag className="w-4 h-4 stroke-[2]" />,
-    category: 'INVENTORY',
+    label: 'Selling details',
+    icon: <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Inventory',
   },
   {
     page: 'Invoice',
     label: 'Invoice',
-    icon: <FileSpreadsheet className="w-4 h-4 stroke-[2]" />,
-    category: 'SALES & FINANCE',
+    icon: <FileSpreadsheet className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
   },
   {
     page: 'Master',
     label: 'Master',
-    icon: <SlidersHorizontal className="w-4 h-4 stroke-[2]" />,
-    category: 'SALES & FINANCE',
+    icon: <SlidersHorizontal className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
   },
   {
     page: 'Price Tag',
-    label: 'Price Tag',
-    icon: <Tag className="w-4 h-4 stroke-[2]" />,
-    category: 'SALES & FINANCE',
+    label: 'Price tag',
+    icon: <Tag className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
   },
   {
     page: 'Price Catalog',
-    label: 'Price Catalog',
-    icon: <BookOpen className="w-4 h-4 stroke-[2]" />,
-    category: 'SALES & FINANCE',
+    label: 'Price catalog',
+    icon: <BookOpen className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
+  },
+  {
+    page: 'Inventory',
+    label: 'Inventory',
+    icon: <Boxes className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
+  },
+  {
+    page: 'Exhibition',
+    label: 'Exhibition',
+    icon: <Store className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'Sales and finance',
   },
   {
     page: 'Settings',
     label: 'Settings',
-    icon: <SettingsIcon className="w-4 h-4 stroke-[2]" />,
-    category: 'SYSTEM',
+    icon: <SettingsIcon className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />,
+    section: 'System',
   },
 ];
+
+export const PAGE_DISPLAY_LABELS: Record<NavigationPage, string> = {
+  Dashboard: 'Dashboard',
+  'Purchase Details': 'Purchase details',
+  Expenses: 'Expenses',
+  'Selling Details': 'Selling details',
+  Invoice: 'Invoice',
+  Master: 'Master',
+  'Price Tag': 'Price tag',
+  'Price Catalog': 'Price catalog',
+  Inventory: 'Inventory',
+  Exhibition: 'Exhibition',
+  Settings: 'Settings',
+};
+
+function getInitials(name?: string | null): string {
+  if (!name) return 'TA';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] || ''}${parts[1][0] || ''}`.toUpperCase();
+}
 
 export const Sidebar: React.FC<SidebarProps> = ({
   currentPage,
   onNavigate,
-  collapsed,
-  onToggleCollapse,
   isMobileOpen,
   onCloseMobile,
+  isTabletExpanded,
+  onTabletHoverChange,
 }) => {
+  const { user, signOut } = useAuth();
+  const displayName = user?.full_name || 'Trivena Admin';
+  const initials = getInitials(displayName);
+
+  // Close mobile drawer on Escape
+  useEffect(() => {
+    if (!isMobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseMobile();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isMobileOpen, onCloseMobile]);
+
+  const showLabelsOnTablet = isTabletExpanded;
+
   return (
     <aside
-      className={`app-sidebar no-print bg-gradient-to-b from-[var(--trivena-burgundy)] to-[var(--trivena-burgundy-dark)] text-[#fbecee] transition-all duration-300 flex flex-col justify-between shrink-0 border-r border-[var(--trivena-burgundy-dark)] select-none z-50
+      onMouseEnter={() => onTabletHoverChange(true)}
+      onMouseLeave={() => onTabletHoverChange(false)}
+      className={`no-print bg-[var(--trivena-maroon)] text-[var(--trivena-gold-light)] flex flex-col justify-between shrink-0 select-none z-50 transition-all duration-200 ease-out
         fixed inset-y-0 left-0 lg:static
-        ${isMobileOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}
-        ${collapsed ? 'lg:w-20' : 'lg:w-64'}
-        w-64
+        ${isMobileOpen ? 'translate-x-0 w-[260px]' : '-translate-x-full sm:translate-x-0'}
+        ${showLabelsOnTablet ? 'sm:w-[240px] sm:shadow-[4px_0_20px_rgba(43,26,18,0.18)]' : 'sm:w-[72px]'}
+        lg:w-[240px] lg:shadow-none
       `}
-      aria-label="Main Navigation"
+      aria-label="Primary navigation"
     >
-      {/* Brand Header */}
-      <div className="flex flex-col">
-        <div className="pt-4 pb-3 px-3 border-b border-[#700215] flex flex-col items-center text-center relative">
+      {/* Top Logo & Nav */}
+      <div className="flex flex-col min-h-0 flex-1">
+        {/* Brand Header */}
+        <div className="relative px-3.5 py-4 border-b border-[#e9c98a]/15 flex items-center justify-center min-h-[76px]">
           {/* Mobile Close Button */}
           <button
             type="button"
             onClick={onCloseMobile}
-            className="lg:hidden absolute right-2 top-2 w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg text-[#e0b0b6] hover:text-white hover:bg-[#6e0316] flex items-center justify-center transition cursor-pointer"
-            aria-label="Close menu drawer"
+            aria-label="Close navigation drawer"
+            className="sm:hidden absolute right-2 top-2 w-11 h-11 min-w-[44px] min-h-[44px] rounded-[8px] text-[#e9c98a]/80 hover:text-[#e9c98a] hover:bg-[var(--trivena-maroon-hover)] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
-          {/* Desktop Collapse Toggle */}
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            className="hidden lg:flex absolute right-2 top-2 p-1.5 rounded text-[#e0b0b6] hover:text-white hover:bg-[#6e0316] transition cursor-pointer"
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          {/* Full logo on mobile drawer, expanded tablet, and desktop */}
+          <div
+            className={`${
+              showLabelsOnTablet ? 'block' : 'block sm:hidden lg:block'
+            } px-2 py-1`}
           >
-            {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-          </button>
+            <img
+              src="/trivena-menu-logo.png"
+              alt="Trivena — Timeless. Elegant. Yours."
+              className="h-12 w-auto max-w-[176px] object-contain mx-auto"
+            />
+          </div>
 
-          {/* Authentic Circular Medallion Logo */}
-          <div className="flex flex-col items-center">
-            <div
-              className={`rounded-full overflow-hidden border-2 border-[var(--trivena-gold)] shadow-lg bg-[#000] p-0.5 transition duration-300 ${
-                collapsed ? 'w-10 h-10 mb-1' : 'w-20 h-20 mb-2 hover:scale-105'
-              }`}
-            >
-              <img
-                src="/trivena-logo.jpg"
-                alt="TRIVENA Logo"
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div>
-
-            {!collapsed && (
-              <div className="flex flex-col items-center animate-fade-in">
-                <span className="font-serif font-black text-lg tracking-widest text-[#f5d082] leading-none">
-                  TRIVENA
-                </span>
-                <span className="text-[10px] text-[#e0b0b6] font-serif italic mt-0.5">
-                  Timeless. Elegant. Yours.
-                </span>
-              </div>
-            )}
+          {/* Compact icon on collapsed tablet rail */}
+          <div
+            className={`${
+              showLabelsOnTablet ? 'hidden' : 'hidden sm:flex lg:hidden'
+            } w-10 h-10 rounded-full border border-[var(--trivena-gold)]/70 bg-[#2b1a12] overflow-hidden items-center justify-center p-0.5`}
+          >
+            <img
+              src="/trivena-logo.png"
+              alt="Trivena"
+              className="w-full h-full object-cover rounded-full"
+            />
           </div>
         </div>
 
-        {/* Navigation Items */}
+        {/* Navigation Links */}
         <nav
-          className="p-2 space-y-1 overflow-y-auto max-h-[calc(100vh-175px)]"
-          aria-label="Sidebar Sections"
+          className="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5"
+          aria-label="Sidebar sections"
         >
           {NAV_ITEMS.map((item, idx) => {
             const isActive = currentPage === item.page;
-            const showCategory =
-              !collapsed && (idx === 0 || NAV_ITEMS[idx - 1].category !== item.category);
+            const isFirstInSection =
+              idx === 0 || NAV_ITEMS[idx - 1].section !== item.section;
 
             return (
               <React.Fragment key={item.page}>
-                {showCategory && (
-                  <div className="text-[9px] font-bold tracking-[0.2em] text-[#e8b5bc] uppercase px-3 pt-3 pb-1 select-none">
-                    {item.category}
+                {isFirstInSection && (
+                  <div
+                    className={`px-3 pt-3.5 pb-1.5 text-[11px] font-medium text-[#e9c98a]/65 tracking-normal ${
+                      showLabelsOnTablet ? 'block' : 'block sm:hidden lg:block'
+                    } ${idx === 0 ? 'pt-1' : ''}`}
+                  >
+                    {item.section}
                   </div>
                 )}
+
                 <button
                   type="button"
                   onClick={() => onNavigate(item.page)}
-                  className={`w-full flex items-center min-h-[44px] px-3 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                    collapsed ? 'justify-center' : 'gap-3'
-                  } ${
-                    isActive
-                      ? 'bg-[var(--trivena-burgundy-dark)] text-white font-bold border border-[var(--trivena-gold)] shadow-xs ring-1 ring-[var(--trivena-gold)]/30'
-                      : 'text-[#fbecee] hover:bg-[#6e0316] hover:text-white'
-                  }`}
                   title={item.label}
                   aria-label={item.label}
                   aria-current={isActive ? 'page' : undefined}
+                  className={`w-full flex items-center min-h-[44px] sm:min-h-[40px] rounded-[8px] text-[13px] font-medium transition-colors duration-150 ease-out cursor-pointer border-l-[3px] ${
+                    showLabelsOnTablet
+                      ? 'px-3 gap-3 justify-start'
+                      : 'px-3 gap-3 justify-start sm:px-0 sm:justify-center lg:px-3 lg:justify-start'
+                  } ${
+                    isActive
+                      ? 'bg-[var(--trivena-maroon-hover)] text-[#e9c98a] border-l-[var(--trivena-gold)]'
+                      : 'border-l-transparent text-[#e9c98a]/85 hover:bg-[var(--trivena-maroon-hover)]/70 hover:text-[#e9c98a]'
+                  }`}
                 >
                   <span
                     className={`shrink-0 ${
-                      isActive ? 'text-[var(--trivena-gold-light)]' : 'text-[var(--trivena-gold-light)]/90'
+                      isActive ? 'text-[#e9c98a]' : 'text-[#e9c98a]/80'
                     }`}
                   >
                     {item.icon}
                   </span>
-                  {!collapsed && <span className="truncate">{item.label}</span>}
+                  <span
+                    className={`truncate ${
+                      showLabelsOnTablet ? 'inline' : 'inline sm:hidden lg:inline'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
                 </button>
               </React.Fragment>
             );
@@ -204,19 +261,44 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
       </div>
 
-      {/* Brand Footer */}
-      {!collapsed ? (
-        <div className="p-3 border-t border-[#700215] bg-[var(--trivena-burgundy-dark)]/50">
-          <div className="text-[10px] text-[#e0b0b6] flex items-center justify-between">
-            <span className="font-serif italic">Saree Retail OS</span>
-            <span className="font-mono text-[var(--trivena-gold-light)] font-bold">v11.0</span>
+      {/* Bottom User Block */}
+      <div className="border-t border-[#e9c98a]/15 p-3 bg-[#420913]/50">
+        <div
+          className={`flex items-center gap-2.5 ${
+            showLabelsOnTablet
+              ? 'justify-between'
+              : 'justify-between sm:justify-center lg:justify-between'
+          }`}
+        >
+          <div
+            className={`flex items-center gap-2.5 min-w-0 ${
+              showLabelsOnTablet ? 'flex' : 'flex sm:hidden lg:flex'
+            }`}
+          >
+            <div className="w-8 h-8 rounded-full bg-[#2b1a12] border border-[var(--trivena-gold)] text-[#e9c98a] flex items-center justify-center text-xs font-medium shrink-0">
+              {initials}
+            </div>
+            <div className="min-w-0">
+              <div className="text-[13px] font-medium text-[#e9c98a] truncate">
+                {displayName}
+              </div>
+              <div className="text-[11px] font-normal text-[#e9c98a]/65 truncate">
+                {user?.role === 'staff' ? 'Staff' : 'Admin'}
+              </div>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => signOut()}
+            title="Log out"
+            aria-label="Log out"
+            className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-[8px] flex items-center justify-center text-[#e9c98a]/80 hover:text-[#e9c98a] hover:bg-[var(--trivena-maroon-hover)] transition-colors duration-150 cursor-pointer shrink-0"
+          >
+            <LogOut className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />
+          </button>
         </div>
-      ) : (
-        <div className="p-2 border-t border-[#700215] text-center">
-          <span className="font-mono text-[9px] text-[var(--trivena-gold-light)] font-bold">v11</span>
-        </div>
-      )}
+      </div>
     </aside>
   );
 };

@@ -10,13 +10,18 @@ import {
 import { useData } from '../contexts/DataContext';
 import { PageHeader } from '../components/ui/PageHeader';
 import { DataTable, Column } from '../components/ui/DataTable';
+import { EmptyState } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
-import { Product } from '../types';
+import { NavigationPage, Product } from '../types';
 import { calculatePricing } from '../lib/calculations';
 import { formatMoney, formatTagPrice, formatDate } from '../lib/formatters';
 import { exportProductsToExcel } from '../lib/excel';
 
-export const PriceCatalog: React.FC = () => {
+interface PriceCatalogProps {
+  onNavigate?: (page: NavigationPage) => void;
+}
+
+export const PriceCatalog: React.FC<PriceCatalogProps> = ({ onNavigate }) => {
   const { products, sellingRecords, masterDefaults } = useData();
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -114,11 +119,11 @@ export const PriceCatalog: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Header */}
       <PageHeader
-        eyebrow="PRODUCT SHOWCASE & PRICING"
-        title="Price Catalog"
+        eyebrow="Sales and finance"
+        title="Price catalog"
         description="Comprehensive price list of all inventory sarees with suggested retail tag prices, margin metrics, and stock availability."
       />
 
@@ -130,6 +135,15 @@ export const PriceCatalog: React.FC = () => {
         onExportExcel={() => exportProductsToExcel(products)}
         searchPlaceholder="Search by Code, Type, Color, Pattern, Vendor..."
         emptyMessage="No sarees in catalog. Upload purchases to generate catalog items."
+        emptyState={
+          <EmptyState
+            icon={<BookOpen className="w-5 h-5" strokeWidth={1.75} />}
+            title="No stock recorded yet"
+            description="Register saree purchases to automatically populate your wholesale and retail price catalog."
+            actionLabel="Register sarees"
+            onAction={onNavigate ? () => onNavigate('Purchase Details') : undefined}
+          />
+        }
       />
 
       {/* MODAL: Catalog Product Card */}

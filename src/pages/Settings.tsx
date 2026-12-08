@@ -20,6 +20,7 @@ import { useData } from '../contexts/DataContext';
 import { useToast } from '../contexts/ToastContext';
 import { formatMoney } from '../lib/formatters';
 import { applyBrandingTheme, DEFAULT_BRANDING, loadBranding } from '../lib/theme';
+import { PageHeader } from '../components/ui/PageHeader';
 import { ExpenseItem } from '../types';
 
 type SettingsTab = 'profile' | 'branding' | 'users' | 'security' | 'data';
@@ -333,29 +334,26 @@ export const Settings: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-5">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--trivena-burgundy)]">
-          Settings
-        </h1>
-        <p className="text-xs sm:text-sm text-[#776b5d] mt-1">
-          Business details, people who can sign in, security and data tools.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="System"
+        title="Settings"
+        description="Business details, people who can sign in, security and data tools."
+      />
 
       {/* 5-Pill Tabs Bar */}
-      <div className="bg-white border border-[#e9e1d5] p-1.5 rounded-2xl flex items-center gap-1.5 flex-wrap shadow-2xs">
+      <div className="bg-white border border-[var(--trivena-border)] p-1.5 rounded-[12px] flex items-center gap-1.5 flex-wrap shadow-[0_1px_2px_rgba(43,26,18,0.06)]">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-[13px] font-medium transition-colors cursor-pointer min-h-[38px] ${
                 isActive
-                  ? 'bg-[var(--trivena-gold)] text-white shadow-xs'
-                  : 'bg-transparent text-[var(--trivena-burgundy)] hover:bg-[#faf6ee]'
+                  ? 'bg-[var(--trivena-maroon)] text-[#e9c98a]'
+                  : 'bg-transparent text-[var(--trivena-text-muted-aa)] hover:bg-[#f7f1e8] hover:text-[var(--trivena-text-primary)]'
               }`}
             >
               {tab.label}

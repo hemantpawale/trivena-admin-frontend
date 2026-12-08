@@ -9,7 +9,23 @@ export type NavigationPage =
   | 'Master'
   | 'Price Tag'
   | 'Price Catalog'
+  | 'Inventory'
+  | 'Exhibition'
   | 'Settings';
+
+export interface ExhibitionRecord {
+  id: string;
+  name: string;
+  area?: string;
+  city?: string;
+  fromDate: string;
+  toDate: string;
+  charges: number;
+  contactPerson?: string;
+  contactNumber?: string;
+  notes?: string;
+  created_at?: string;
+}
 
 export interface UserProfile {
   id: string;

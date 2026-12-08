@@ -15,6 +15,7 @@ import { useData } from '../contexts/DataContext';
 import { useToast } from '../contexts/ToastContext';
 import { PageHeader } from '../components/ui/PageHeader';
 import { DataTable, Column, QuickFilterTab } from '../components/ui/DataTable';
+import { EmptyState } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { Product, ExpenseItem } from '../types';
@@ -364,33 +365,36 @@ export const PurchaseDetails: React.FC = () => {
         className="hidden"
       />
 
-      {/* Header - Space-Optimized */}
+      {/* Header */}
       <PageHeader
-        eyebrow="INVENTORY MANAGEMENT"
-        title="Purchase Details"
+        eyebrow="Inventory"
+        title="Purchase details"
         description="Manage your inventory acquisitions. Import saree workbooks via Excel, configure per-piece expenses, and track stock availability."
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 bg-white border border-[var(--trivena-border)] hover:border-[var(--trivena-gold)] text-[13px] font-medium text-[var(--trivena-text-primary)] rounded-[8px] shadow-[0_1px_2px_rgba(43,26,18,0.06)] transition-colors cursor-pointer"
             >
-              <Upload className="w-3.5 h-3.5 text-[var(--trivena-burgundy)]" />
+              <Upload className="w-4 h-4 text-[var(--trivena-maroon)]" />
               <span>Import Excel</span>
             </button>
             <button
+              type="button"
               onClick={downloadPurchaseTemplate}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 bg-white border border-[var(--trivena-border)] hover:border-[var(--trivena-gold)] text-[13px] font-medium text-[var(--trivena-text-primary)] rounded-[8px] shadow-[0_1px_2px_rgba(43,26,18,0.06)] transition-colors cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5 text-[#8a7376]" />
+              <Download className="w-4 h-4 text-[var(--trivena-text-muted-aa)]" />
               <span className="hidden sm:inline">Template</span>
             </button>
             <button
+              type="button"
               onClick={() => setIsAddModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-[13px] font-medium text-white rounded-[8px] shadow-[0_1px_2px_rgba(43,26,18,0.06)] transition-colors cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5 text-[var(--trivena-gold-light)]" />
-              <span>Add Saree</span>
+              <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" />
+              <span>Register sarees</span>
             </button>
           </div>
         }
@@ -405,6 +409,16 @@ export const PurchaseDetails: React.FC = () => {
         onExportExcel={() => exportProductsToExcel(products)}
         searchPlaceholder="Search by Code, SKU, Type, Vendor, City..."
         emptyMessage="No saree purchases matching your filters. Upload an Excel workbook or add your first saree."
+        emptyState={
+          <EmptyState
+            title="No stock recorded yet"
+            description="Upload an Excel workbook or register your first saree purchase to start building inventory."
+            actionLabel="Register sarees"
+            onAction={() => setIsAddModalOpen(true)}
+            secondaryActionLabel="Import Excel"
+            onSecondaryAction={() => fileInputRef.current?.click()}
+          />
+        }
         quickFilterTabs={quickFilterTabs}
         customFilterComponent={
           <div className="flex items-center gap-2">

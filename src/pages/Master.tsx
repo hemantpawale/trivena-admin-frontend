@@ -18,6 +18,7 @@ import {
 import { useData } from '../contexts/DataContext';
 import { useToast } from '../contexts/ToastContext';
 import { PageHeader } from '../components/ui/PageHeader';
+import { EmptyState } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { MasterItem, MasterVendor, MasterDefaults } from '../types';
@@ -170,7 +171,7 @@ export const Master: React.FC = () => {
     <div className="space-y-4">
       {/* Header */}
       <PageHeader
-        eyebrow="SYSTEM & CONFIGURATION"
+        eyebrow="Sales and finance"
         title="Master"
         description="The lists, formulas, and defaults the platform uses when adding inventory and calculating prices."
       />
@@ -506,8 +507,19 @@ export const Master: React.FC = () => {
                       if (items.length === 0) {
                         return (
                           <tr>
-                            <td colSpan={5} className="py-8 text-center text-[#8a7376]">
-                              No {cat} items added yet.
+                            <td colSpan={5} className="p-0">
+                              <EmptyState
+                                title={`No ${cat.replace('_', ' ')}s added yet`}
+                                description="Add master attributes here so they appear in saree purchase and SKU builders."
+                                actionLabel="Add new"
+                                onAction={() => {
+                                  setItemCategory(cat);
+                                  setItemName('');
+                                  setItemCode('');
+                                  setIsAddItemModalOpen(true);
+                                }}
+                                compact
+                              />
                             </td>
                           </tr>
                         );
@@ -632,8 +644,15 @@ export const Master: React.FC = () => {
                     })}
                     {vendors.length === 0 && (
                       <tr>
-                        <td colSpan={7} className="py-8 text-center text-[#8a7376]">
-                          No vendors logged yet. Click 'Add Vendor' to register your first supplier.
+                        <td colSpan={7} className="p-0">
+                          <EmptyState
+                            icon={<Building2 className="w-5 h-5" strokeWidth={1.75} />}
+                            title="No vendors registered yet"
+                            description="Add weaving partners and textile suppliers to track purchase spend by vendor."
+                            actionLabel="Add vendor"
+                            onAction={() => setIsAddVendorModalOpen(true)}
+                            compact
+                          />
                         </td>
                       </tr>
                     )}
