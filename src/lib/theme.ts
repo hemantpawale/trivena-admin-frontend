@@ -6,10 +6,10 @@ export interface BrandingConfig {
 }
 
 export const DEFAULT_BRANDING: BrandingConfig = {
-  primary: '#560110',
-  accent: '#c99b45',
+  primary: '#5a0e1c',
+  accent: '#c8962e',
   appearance: 'light',
-  logo: '/trivena-logo.jpg',
+  logo: '/trivena-menu-logo.png',
 };
 
 const STORAGE_KEY = 'trivena_branding';
@@ -75,6 +75,8 @@ export function applyBrandingTheme(branding: Partial<BrandingConfig>): void {
   const accent = branding.accent || DEFAULT_BRANDING.accent;
 
   const root = document.documentElement;
+  root.style.setProperty('--trivena-maroon', primary);
+  root.style.setProperty('--trivena-maroon-hover', adjustHex(primary, 0.16));
   root.style.setProperty('--trivena-burgundy', primary);
   root.style.setProperty('--trivena-burgundy-dark', adjustHex(primary, -0.26));
   root.style.setProperty('--trivena-burgundy-light', adjustHex(primary, 0.16));
@@ -83,5 +85,5 @@ export function applyBrandingTheme(branding: Partial<BrandingConfig>): void {
 
   root.style.setProperty('--trivena-gold', accent);
   root.style.setProperty('--trivena-gold-dark', adjustHex(accent, -0.18));
-  root.style.setProperty('--trivena-gold-light', adjustHex(accent, 0.28));
+  root.style.setProperty('--trivena-gold-light', adjustHex(accent, 0.35));
 }

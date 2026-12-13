@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { ToastProvider } from './contexts/ToastContext';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { DataProvider } from './contexts/DataContext';
-import { AppLayout } from './components/layout/AppLayout';
+import { AppShell } from './components/ui/AppShell';
 import { NavigationPage } from './types';
 
 // Pages
@@ -14,10 +14,18 @@ import { PriceTag } from './pages/PriceTag';
 import { PriceCatalog } from './pages/PriceCatalog';
 import { InvoicePage } from './pages/Invoice';
 import { Master } from './pages/Master';
+import { Inventory } from './pages/Inventory';
+import { Exhibition } from './pages/Exhibition';
 import { Settings } from './pages/Settings';
+import { LoginPage } from './pages/LoginPage';
 
 export const AppContent: React.FC = () => {
+  const { user, loading } = useAuth();
   const [currentPage, setCurrentPage] = useState<NavigationPage>('Dashboard');
+
+  if (!loading && !user) {
+    return <LoginPage />;
+  }
 
   const renderPage = () => {
     switch (currentPage) {
@@ -32,11 +40,15 @@ export const AppContent: React.FC = () => {
       case 'Price Tag':
         return <PriceTag />;
       case 'Price Catalog':
-        return <PriceCatalog />;
+        return <PriceCatalog onNavigate={setCurrentPage} />;
       case 'Invoice':
         return <InvoicePage />;
       case 'Master':
         return <Master />;
+      case 'Inventory':
+        return <Inventory onNavigate={setCurrentPage} />;
+      case 'Exhibition':
+        return <Exhibition />;
       case 'Settings':
         return <Settings />;
       default:
@@ -45,9 +57,9 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <AppLayout currentPage={currentPage} onNavigate={setCurrentPage}>
+    <AppShell currentPage={currentPage} onNavigate={setCurrentPage}>
       {renderPage()}
-    </AppLayout>
+    </AppShell>
   );
 };
 

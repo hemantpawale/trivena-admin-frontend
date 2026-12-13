@@ -1,35 +1,28 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
 
 @layer base {
-  :root {
-    --trivena-burgundy: #560110;
-    --trivena-burgundy-dark: #3f000c;
-    --trivena-burgundy-light: #7a1526;
-    --trivena-rose: #a83244;
-    --trivena-blush: #e8a5af;
-    --trivena-gold: #c99b45;
-    --trivena-gold-dark: #a97935;
-    --trivena-gold-light: #eac775;
-    --trivena-ivory: #f5f1ea;
-    --trivena-cream: #fffdf9;
-    --trivena-ink: #2a2018;
-    --trivena-muted: #5c5246; /* High contrast >= 4.5:1 against #f5f1ea and #ffffff for WCAG AA */
-    --trivena-line: #e5ddd1;
-  }
-
+  html,
   body {
-    background-color: var(--trivena-ivory);
-    color: var(--trivena-ink);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--trivena-cream);
+    color: var(--trivena-text-primary);
+    font-family: var(--trivena-font-sans);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    font-family: var(--trivena-font-serif);
+    font-weight: 500;
   }
 }
 
-/* WCAG AA Accessible Focus Visible Rings */
+/* Visible 2px gold focus ring for keyboard accessibility */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -37,18 +30,34 @@ textarea:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible,
 [tabindex="0"]:focus-visible {
-  outline: 3px solid #1b6ac9 !important;
+  outline: 2px solid var(--trivena-gold) !important;
   outline-offset: 2px !important;
+}
+
+/* Safe-area bottom padding utility for mobile sheets */
+.pb-safe {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
 /* Touch Targets: minimum 44px on coarse pointers */
 @media (pointer: coarse) {
   button,
   a,
-  input,
   select,
   .action-btn {
     min-height: 44px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -58,14 +67,14 @@ a:focus-visible,
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1ebd8;
+  background: var(--trivena-cream);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--trivena-gold);
+  background: var(--trivena-border);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--trivena-gold-dark);
+  background: var(--trivena-gold);
 }
 
 /* Print Only Styles for 60 x 90 mm Tag Printing */
@@ -74,8 +83,9 @@ a:focus-visible,
     size: 60mm 90mm;
     margin: 0;
   }
-  
-  html, body {
+
+  html,
+  body {
     width: 60mm !important;
     height: 90mm !important;
     margin: 0 !important;
@@ -88,7 +98,8 @@ a:focus-visible,
     visibility: hidden !important;
   }
 
-  #priceTagPrintArea, #priceTagPrintArea * {
+  #priceTagPrintArea,
+  #priceTagPrintArea * {
     visibility: visible !important;
   }
 

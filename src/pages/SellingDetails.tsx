@@ -13,6 +13,7 @@ import { useData } from '../contexts/DataContext';
 import { useToast } from '../contexts/ToastContext';
 import { PageHeader } from '../components/ui/PageHeader';
 import { DataTable, Column, QuickFilterTab } from '../components/ui/DataTable';
+import { EmptyState } from '../components/ui/EmptyState';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { SellingRecord, Product } from '../types';
@@ -347,19 +348,20 @@ export const SellingDetails: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="SALES & FINANCE"
-        title="Selling Details"
+        eyebrow="Inventory"
+        title="Selling details"
         description="Record individual saree sales. Saree code lookup automatically populates product parameters, calculates margin and profit, and locks the unique saree code against duplicate sales."
         actions={
           <button
+            type="button"
             onClick={() => {
               resetForm();
               setIsAddModalOpen(true);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-xs font-bold text-white rounded-xl shadow-xs transition cursor-pointer min-h-[44px]"
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-[13px] font-medium text-white rounded-[8px] shadow-[0_1px_2px_rgba(43,26,18,0.06)] transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" />
-            <span>Add Selling Detail</span>
+            <span>Record sale</span>
           </button>
         }
       />
@@ -372,7 +374,19 @@ export const SellingDetails: React.FC = () => {
         onBulkDelete={deleteSellingRecordsBulk}
         onExportExcel={() => exportSalesToExcel(sellingRecords)}
         searchPlaceholder="Search by Code, Type, Vendor, Customer..."
-        emptyMessage="No sales recorded yet. Click 'Add Selling Detail' to register your first saree sale."
+        emptyMessage="No sales recorded yet. Click 'Record sale' to register your first saree sale."
+        emptyState={
+          <EmptyState
+            icon={<ShoppingBag className="w-5 h-5" strokeWidth={1.75} />}
+            title="No sales recorded yet"
+            description="Select an available saree code to record your first sale and calculate margins automatically."
+            actionLabel="Record sale"
+            onAction={() => {
+              resetForm();
+              setIsAddModalOpen(true);
+            }}
+          />
+        }
         quickFilterTabs={quickFilterTabs}
       />
 

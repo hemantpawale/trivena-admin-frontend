@@ -13,6 +13,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { ConfirmDialog } from './ConfirmDialog';
+import { EmptyState } from './EmptyState';
 
 export interface Column<T> {
   key: string;
@@ -21,6 +22,8 @@ export interface Column<T> {
   sortable?: boolean;
   filterValue?: (item: T) => string | number;
   className?: string;
+  /** Hide column on tablet (640-1023px), show on desktop (>=1024px) */
+  hideOnTablet?: boolean;
 }
 
 export interface QuickFilterTab {
@@ -38,10 +41,18 @@ interface DataTableProps<T> {
   onExportExcel?: () => void;
   onExportCsv?: () => void;
   emptyMessage?: string;
+  emptyTitle?: string;
+  emptyActionLabel?: string;
+  onEmptyAction?: () => void;
+  emptyState?: React.ReactNode;
   pageSizeDefault?: number;
   searchPlaceholder?: string;
   quickFilterTabs?: QuickFilterTab[];
   customFilterComponent?: React.ReactNode;
+  hideToolbar?: boolean;
+  hideSelection?: boolean;
+  hidePagination?: boolean;
+  renderMobileCard?: (item: T, index: number) => React.ReactNode;
 }
 
 export function DataTable<T extends Record<string, any>>({
@@ -52,10 +63,18 @@ export function DataTable<T extends Record<string, any>>({
   onExportExcel,
   onExportCsv,
   emptyMessage = 'No records found matching your filters.',
+  emptyTitle = 'No stock recorded yet',
+  emptyActionLabel = 'Register sarees',
+  onEmptyAction,
+  emptyState,
   pageSizeDefault = 15,
   searchPlaceholder = 'Search records...',
   quickFilterTabs,
   customFilterComponent,
+  hideToolbar = false,
+  hideSelection = false,
+  hidePagination = false,
+  renderMobileCard,
 }: DataTableProps<T>) {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterColumn, setFilterColumn] = useState<string>('all');
@@ -68,6 +87,8 @@ export function DataTable<T extends Record<string, any>>({
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(pageSizeDefault);
   const [isConfirmBulkOpen, setIsConfirmBulkOpen] = useState(false);
+
+  const showSelection = !hideSelection && Boolean(onBulkDelete || !hideToolbar);
 
   // 1. Quick filter tab filtering
   const tabFilteredData = useMemo(() => {
@@ -125,22 +146,23 @@ export function DataTable<T extends Record<string, any>>({
 
       const strA = String(valA).toLowerCase();
       const strB = String(valB).toLowerCase();
-      return sortOrder === 'asc' ? strA.localeCompare(strB) : strB.localeCompare(strA);
+      return sortOrder === 'asc'
+        ? strA.localeCompare(strB)
+        : strB.localeCompare(strA);
     });
   }, [filteredData, sortKey, sortOrder, columns]);
 
   // 4. Pagination
   const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
   const paginatedData = useMemo(() => {
+    if (hidePagination) return sortedData;
     const start = (currentPage - 1) * pageSize;
     return sortedData.slice(start, start + pageSize);
-  }, [sortedData, currentPage, pageSize]);
+  }, [sortedData, currentPage, pageSize, hidePagination]);
 
-  // Handlers
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      const allIds = new Set(paginatedData.map((item) => keyExtractor(item)));
-      setSelectedIds(allIds);
+      setSelectedIds(new Set(paginatedData.map((item) => keyExtractor(item))));
     } else {
       setSelectedIds(new Set());
     }
@@ -167,7 +189,9 @@ export function DataTable<T extends Record<string, any>>({
   };
 
   const hasActiveFilters = Boolean(
-    searchTerm.trim() || filterColumn !== 'all' || (quickFilterTabs && activeTabId !== 'all')
+    searchTerm.trim() ||
+      filterColumn !== 'all' ||
+      (quickFilterTabs && activeTabId !== 'all')
   );
 
   const resetAllFilters = () => {
@@ -181,7 +205,8 @@ export function DataTable<T extends Record<string, any>>({
     paginatedData.length > 0 &&
     paginatedData.every((item) => selectedIds.has(keyExtractor(item)));
   const isSomeSelected =
-    paginatedData.some((item) => selectedIds.has(keyExtractor(item))) && !isAllSelected;
+    paginatedData.some((item) => selectedIds.has(keyExtractor(item))) &&
+    !isAllSelected;
 
   const handleBulkDeleteConfirm = () => {
     if (onBulkDelete && selectedIds.size > 0) {
@@ -190,11 +215,24 @@ export function DataTable<T extends Record<string, any>>({
     }
   };
 
+  const renderEmpty = () => {
+    if (emptyState) return emptyState;
+    return (
+      <EmptyState
+        title={emptyTitle}
+        description={emptyMessage}
+        actionLabel={emptyActionLabel}
+        onAction={onEmptyAction}
+        compact
+      />
+    );
+  };
+
   return (
-    <div className="bg-white border border-[#ede4db] rounded-2xl shadow-xs overflow-hidden flex flex-col">
-      {/* 1. Quick Filter Pills Bar (if provided) */}
+    <div className="bg-white border border-[var(--trivena-border)] rounded-[12px] shadow-[0_1px_2px_rgba(43,26,18,0.06)] overflow-hidden flex flex-col">
+      {/* 1. Quick Filter Pills Bar */}
       {quickFilterTabs && quickFilterTabs.length > 0 && (
-        <div className="px-4 py-2 bg-[#fcfbf9] border-b border-[#ede4db] flex items-center gap-1.5 overflow-x-auto">
+        <div className="px-4 py-2.5 bg-[var(--trivena-cream)]/50 border-b border-[var(--trivena-border)] flex items-center gap-1.5 overflow-x-auto">
           {quickFilterTabs.map((tab) => {
             const isActive = activeTabId === tab.id;
             const count =
@@ -212,16 +250,18 @@ export function DataTable<T extends Record<string, any>>({
                   setActiveTabId(tab.id);
                   setCurrentPage(1);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer min-h-[34px] ${
                   isActive
-                    ? 'bg-[var(--trivena-burgundy)] text-white shadow-xs'
-                    : 'bg-white border border-[#ede4db] text-[#8a7376] hover:text-[var(--trivena-burgundy)] hover:border-[var(--trivena-burgundy)]'
+                    ? 'bg-[var(--trivena-maroon)] text-[#e9c98a]'
+                    : 'bg-white border border-[var(--trivena-border)] text-[var(--trivena-text-muted-aa)] hover:text-[var(--trivena-maroon)] hover:border-[var(--trivena-gold)]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-[var(--trivena-burgundy-dark)] text-[var(--trivena-gold-light)]' : 'bg-[#f7f4ef] text-[#8a7376]'
+                  className={`text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
+                    isActive
+                      ? 'bg-white/15 text-[#e9c98a]'
+                      : 'bg-[#f7f1e8] text-[var(--trivena-text-muted-aa)]'
                   }`}
                 >
                   {count}
@@ -232,175 +272,214 @@ export function DataTable<T extends Record<string, any>>({
         </div>
       )}
 
-      {/* 2. Smart Compact Toolbar: Search, Column Filter, Custom Filter, Exports & Bulk Actions */}
-      <div className="p-3 sm:p-3.5 bg-white border-b border-[#ede4db] flex flex-wrap gap-2.5 items-center justify-between">
-        {/* Left: Search input & column picker */}
-        <div className="flex items-center gap-2 flex-1 min-w-[260px] max-w-xl">
-          <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-[#8a7376] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setCurrentPage(1);
-              }}
-              placeholder={searchPlaceholder}
-              className="w-full pl-8 pr-7 py-1.5 bg-[#fcfbf9] border border-[#ede4db] rounded-xl text-xs text-[#2a1519] placeholder:text-[#8a7376] focus:outline-hidden focus:border-[var(--trivena-burgundy)] transition"
-            />
-            {searchTerm && (
+      {/* 2. Toolbar */}
+      {!hideToolbar && (
+        <div className="p-3 sm:p-4 bg-white border-b border-[var(--trivena-border)] flex flex-wrap gap-2.5 items-center justify-between">
+          <div className="flex items-center gap-2 flex-1 min-w-[220px] max-w-xl">
+            <div className="relative flex-1">
+              <Search
+                className="w-4 h-4 text-[var(--trivena-text-muted-aa)] absolute left-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
+                className="w-full h-10 pl-9 pr-8 bg-[#fdfbf7] border border-[var(--trivena-border)] rounded-[8px] text-[13px] font-normal text-[var(--trivena-text-primary)] placeholder:text-[var(--trivena-text-muted-aa)] focus:outline-hidden focus:border-[var(--trivena-gold)] transition-colors"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm('')}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--trivena-text-muted-aa)] hover:text-[var(--trivena-maroon)] p-1 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="hidden sm:flex items-center gap-1.5 h-10 bg-[#fdfbf7] border border-[var(--trivena-border)] rounded-[8px] px-2.5 text-xs text-[var(--trivena-text-muted-aa)] shrink-0">
+              <Filter className="w-3.5 h-3.5 text-[var(--trivena-maroon)]" aria-hidden="true" />
+              <select
+                value={filterColumn}
+                onChange={(e) => {
+                  setFilterColumn(e.target.value);
+                  setCurrentPage(1);
+                }}
+                aria-label="Filter column"
+                className="bg-transparent text-[var(--trivena-text-primary)] font-medium outline-hidden cursor-pointer"
+              >
+                <option value="all">All fields</option>
+                {columns
+                  .filter((c) => c.key !== 'actions' && c.key !== 'status')
+                  .map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {c.header}
+                    </option>
+                  ))}
+              </select>
+            </div>
+
+            {hasActiveFilters && (
               <button
                 type="button"
-                onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8a7376] hover:text-[var(--trivena-burgundy)]"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-1 h-10 px-2.5 rounded-[8px] text-xs font-medium text-[var(--trivena-danger)] hover:bg-[#fbeaea] transition-colors cursor-pointer shrink-0"
+                title="Reset all filters"
               >
-                <X className="w-3 h-3" />
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Clear</span>
               </button>
             )}
           </div>
 
-          {/* Column filter dropdown */}
-          <div className="hidden sm:flex items-center gap-1 bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-2.5 py-1.5 text-xs text-[#8a7376] shrink-0">
-            <Filter className="w-3 h-3 text-[var(--trivena-burgundy)]" />
-            <select
-              value={filterColumn}
-              onChange={(e) => {
-                setFilterColumn(e.target.value);
-                setCurrentPage(1);
-              }}
-              className="bg-transparent text-[#2a1519] font-medium outline-hidden cursor-pointer"
-            >
-              <option value="all">All Fields</option>
-              {columns
-                .filter((c) => c.key !== 'actions' && c.key !== 'status')
-                .map((c) => (
-                  <option key={c.key} value={c.key}>
-                    {c.header}
-                  </option>
-                ))}
-            </select>
-          </div>
+          <div className="flex items-center gap-2 flex-wrap">
+            {customFilterComponent}
 
-          {/* Reset Filters button if any filter is active */}
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className="flex items-center gap-1 text-[11px] font-semibold text-[var(--trivena-rose)] hover:text-[var(--trivena-burgundy)] shrink-0 px-2 py-1 rounded-lg hover:bg-[#faf4f2] transition cursor-pointer"
-              title="Reset all filters"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>Clear</span>
-            </button>
-          )}
-        </div>
+            {onBulkDelete && selectedIds.size > 0 && (
+              <div className="flex items-center gap-2 bg-[#fbeaea] border border-[#efcaca] px-3 py-1.5 rounded-[8px]">
+                <span className="text-xs font-medium text-[var(--trivena-danger)]">
+                  {selectedIds.size} selected
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsConfirmBulkOpen(true)}
+                  className="flex items-center gap-1 text-xs font-medium text-[var(--trivena-danger)] hover:underline cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Delete</span>
+                </button>
+              </div>
+            )}
 
-        {/* Right side: Custom filters (if any), Bulk actions, and Export buttons */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {customFilterComponent}
-
-          {/* Bulk delete floating pill */}
-          {onBulkDelete && selectedIds.size > 0 && (
-            <div className="flex items-center gap-2 bg-[#fdf2f2] border border-[#fbd5d5] px-2.5 py-1 rounded-xl animate-fade-in shadow-2xs">
-              <span className="text-xs font-bold text-[#9b1c1c]">
-                {selectedIds.size} selected
-              </span>
+            {onExportExcel && (
               <button
                 type="button"
-                onClick={() => setIsConfirmBulkOpen(true)}
-                className="flex items-center gap-1 text-xs font-bold text-[var(--trivena-burgundy)] hover:text-[var(--trivena-burgundy-dark)] cursor-pointer"
+                onClick={onExportExcel}
+                className="inline-flex items-center gap-1.5 h-10 px-3 bg-white border border-[var(--trivena-border)] hover:border-[var(--trivena-gold)] text-xs font-medium text-[var(--trivena-text-primary)] rounded-[8px] transition-colors cursor-pointer"
+                title="Export to Excel"
               >
-                <Trash2 className="w-3.5 h-3.5" />
-                <span>Delete</span>
+                <Download className="w-3.5 h-3.5 text-[var(--trivena-success)]" aria-hidden="true" />
+                <span className="hidden sm:inline">Excel</span>
               </button>
-            </div>
-          )}
+            )}
 
-          {/* Export buttons */}
-          {onExportExcel && (
-            <button
-              type="button"
-              onClick={onExportExcel}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
-              title="Export to Excel"
-            >
-              <Download className="w-3 h-3 text-[#287447]" />
-              <span className="hidden sm:inline">Excel</span>
-            </button>
-          )}
-
-          {onExportCsv && (
-            <button
-              type="button"
-              onClick={onExportCsv}
-              className="flex items-center gap-1 px-2.5 py-1.5 bg-[#fcfbf9] border border-[#ede4db] hover:border-[var(--trivena-burgundy)] text-xs font-semibold text-[#2a1519] rounded-xl shadow-2xs transition cursor-pointer"
-              title="Export to CSV"
-            >
-              <Download className="w-3 h-3 text-[#8a7376]" />
-              <span className="hidden sm:inline">CSV</span>
-            </button>
-          )}
+            {onExportCsv && (
+              <button
+                type="button"
+                onClick={onExportCsv}
+                className="inline-flex items-center gap-1.5 h-10 px-3 bg-white border border-[var(--trivena-border)] hover:border-[var(--trivena-gold)] text-xs font-medium text-[var(--trivena-text-primary)] rounded-[8px] transition-colors cursor-pointer"
+                title="Export to CSV"
+              >
+                <Download className="w-3.5 h-3.5 text-[var(--trivena-text-muted-aa)]" aria-hidden="true" />
+                <span className="hidden sm:inline">CSV</span>
+              </button>
+            )}
+          </div>
         </div>
+      )}
+
+      {/* 3. Mobile Stacked Cards (< 640px) */}
+      <div className="sm:hidden">
+        {paginatedData.length === 0 ? (
+          renderEmpty()
+        ) : (
+          <div className="divide-y divide-[var(--trivena-border)]">
+            {paginatedData.map((item, index) => {
+              const id = keyExtractor(item);
+              const serialNumber = (currentPage - 1) * pageSize + index + 1;
+              if (renderMobileCard) {
+                return (
+                  <div key={id} className="p-3.5 hover:bg-[#faf6ee]/70 transition-colors">
+                    {renderMobileCard(item, serialNumber)}
+                  </div>
+                );
+              }
+              return (
+                <div key={id} className="p-3.5 space-y-2 bg-white">
+                  {columns.map((col) => (
+                    <div
+                      key={col.key}
+                      className="flex items-center justify-between gap-3 text-[13px]"
+                    >
+                      <span className="text-[12px] text-[var(--trivena-text-muted-aa)] shrink-0">
+                        {col.header}
+                      </span>
+                      <div className="text-right font-normal text-[var(--trivena-text-primary)] min-w-0 truncate">
+                        {col.render ? col.render(item, serialNumber) : item[col.key] ?? '—'}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
-      {/* 3. Table Content (Space-optimized compact row heights) */}
-      <div className="overflow-x-auto min-h-[220px]">
-        <table className="w-full text-left text-xs border-collapse">
-          <thead>
-            <tr className="bg-[#faf4f2] border-b border-[#ede4db] text-[var(--trivena-burgundy)] font-bold uppercase tracking-wider select-none text-[11px]">
-              <th className="py-2.5 px-3 w-10 text-center">
-                <input
-                  type="checkbox"
-                  checked={isAllSelected}
-                  ref={(input) => {
-                    if (input) input.indeterminate = isSomeSelected;
-                  }}
-                  onChange={(e) => handleSelectAll(e.target.checked)}
-                  className="rounded border-[#ede4db] text-[var(--trivena-burgundy)] focus:ring-[var(--trivena-burgundy)] cursor-pointer"
-                  aria-label="Select all"
-                />
-              </th>
-              <th className="py-2.5 px-2.5 w-14 text-center">No.</th>
-              {columns.map((col) => (
-                <th
-                  key={col.key}
-                  className={`py-2.5 px-3.5 whitespace-nowrap ${
-                    col.sortable ? 'cursor-pointer hover:text-[var(--trivena-burgundy-dark)]' : ''
-                  } ${col.className || ''}`}
-                  onClick={() => col.sortable && handleSort(col.key)}
-                >
-                  <div className="flex items-center gap-1">
-                    <span>{col.header}</span>
-                    {col.sortable && (
-                      <span className="text-[#8a7376]">
-                        {sortKey === col.key ? (
-                          sortOrder === 'asc' ? (
-                            <ArrowUp className="w-3 h-3 text-[var(--trivena-burgundy)]" />
+      {/* 4. Tablet & Desktop Table (>= 640px) */}
+      <div className="hidden sm:block overflow-x-auto">
+        {paginatedData.length === 0 ? (
+          renderEmpty()
+        ) : (
+          <table className="w-full text-left text-[13px] border-collapse">
+            <thead className="sticky top-0 z-10 bg-[#f7f1e8] border-b border-[var(--trivena-border)]">
+              <tr className="text-[var(--trivena-text-muted-aa)] font-medium text-[12px] select-none">
+                {showSelection && (
+                  <>
+                    <th className="py-3 px-3 w-10 text-center font-medium">
+                      <input
+                        type="checkbox"
+                        checked={isAllSelected}
+                        ref={(input) => {
+                          if (input) input.indeterminate = isSomeSelected;
+                        }}
+                        onChange={(e) => handleSelectAll(e.target.checked)}
+                        className="rounded border-[var(--trivena-border)] text-[var(--trivena-maroon)] focus:ring-[var(--trivena-gold)] cursor-pointer"
+                        aria-label="Select all"
+                      />
+                    </th>
+                    <th className="py-3 px-2.5 w-12 text-center font-medium">No.</th>
+                  </>
+                )}
+                {columns.map((col) => (
+                  <th
+                    key={col.key}
+                    className={`py-3 px-4 whitespace-nowrap font-medium ${
+                      col.hideOnTablet ? 'hidden lg:table-cell' : ''
+                    } ${col.sortable ? 'cursor-pointer hover:text-[var(--trivena-text-primary)]' : ''} ${
+                      col.className || ''
+                    }`}
+                    onClick={() => col.sortable && handleSort(col.key)}
+                  >
+                    <div className="inline-flex items-center gap-1">
+                      <span>{col.header}</span>
+                      {col.sortable && (
+                        <span className="text-[var(--trivena-text-muted-aa)]" aria-hidden="true">
+                          {sortKey === col.key ? (
+                            sortOrder === 'asc' ? (
+                              <ArrowUp className="w-3.5 h-3.5 text-[var(--trivena-maroon)]" />
+                            ) : (
+                              <ArrowDown className="w-3.5 h-3.5 text-[var(--trivena-maroon)]" />
+                            )
                           ) : (
-                            <ArrowDown className="w-3 h-3 text-[var(--trivena-burgundy)]" />
-                          )
-                        ) : (
-                          <ArrowUpDown className="w-3 h-3 opacity-40" />
-                        )}
-                      </span>
-                    )}
-                  </div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-[#faf4f2]">
-            {paginatedData.length === 0 ? (
-              <tr>
-                <td
-                  colSpan={columns.length + 2}
-                  className="py-10 text-center text-xs text-[#8a7376] font-medium"
-                >
-                  {emptyMessage}
-                </td>
+                            <ArrowUpDown className="w-3.5 h-3.5 opacity-50" />
+                          )}
+                        </span>
+                      )}
+                    </div>
+                  </th>
+                ))}
               </tr>
-            ) : (
-              paginatedData.map((item, index) => {
+            </thead>
+            <tbody className="divide-y divide-[#f0e7da]">
+              {paginatedData.map((item, index) => {
                 const id = keyExtractor(item);
                 const isSelected = selectedIds.has(id);
                 const serialNumber = (currentPage - 1) * pageSize + index + 1;
@@ -408,105 +487,116 @@ export function DataTable<T extends Record<string, any>>({
                 return (
                   <tr
                     key={id}
-                    className={`transition-colors hover:bg-[#faf4f2]/70 ${
-                      isSelected ? 'bg-[#f8eaec]' : 'bg-white'
+                    className={`h-12 transition-colors duration-150 hover:bg-[#faf6ee] ${
+                      isSelected ? 'bg-[#f7f1e8]' : 'bg-white'
                     }`}
                   >
-                    <td className="py-2.5 px-3 text-center">
-                      <input
-                        type="checkbox"
-                        checked={isSelected}
-                        onChange={(e) => handleSelectRow(id, e.target.checked)}
-                        className="rounded border-[#ede4db] text-[var(--trivena-burgundy)] focus:ring-[var(--trivena-burgundy)] cursor-pointer"
-                        aria-label={`Select row ${serialNumber}`}
-                      />
-                    </td>
-                    <td className="py-2.5 px-2.5 text-center font-semibold text-[#8a7376]">
-                      {serialNumber}
-                    </td>
+                    {showSelection && (
+                      <>
+                        <td className="px-3 text-center">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={(e) => handleSelectRow(id, e.target.checked)}
+                            className="rounded border-[var(--trivena-border)] text-[var(--trivena-maroon)] focus:ring-[var(--trivena-gold)] cursor-pointer"
+                            aria-label={`Select row ${serialNumber}`}
+                          />
+                        </td>
+                        <td className="px-2.5 text-center text-[var(--trivena-text-muted-aa)] tabular-nums">
+                          {serialNumber}
+                        </td>
+                      </>
+                    )}
                     {columns.map((col) => (
                       <td
                         key={col.key}
-                        className={`py-2.5 px-3.5 text-[#2a1519] whitespace-nowrap ${
-                          col.className || ''
-                        }`}
+                        className={`px-4 py-2 text-[var(--trivena-text-primary)] whitespace-nowrap ${
+                          col.hideOnTablet ? 'hidden lg:table-cell' : ''
+                        } ${col.className || ''}`}
                       >
                         {col.render ? col.render(item, serialNumber) : item[col.key] ?? '—'}
                       </td>
                     ))}
                   </tr>
                 );
-              })
-            )}
-          </tbody>
-        </table>
+              })}
+            </tbody>
+          </table>
+        )}
       </div>
 
-      {/* 4. Compact Pagination Footer */}
-      <div className="px-4 py-2.5 bg-[#fcfbf9] border-t border-[#ede4db] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8a7376]">
-        <div className="flex items-center gap-3">
-          <span>
-            Showing{' '}
-            <strong className="text-[var(--trivena-burgundy)]">
-              {sortedData.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}
-            </strong>{' '}
-            to{' '}
-            <strong className="text-[var(--trivena-burgundy)]">
-              {Math.min(currentPage * pageSize, sortedData.length)}
-            </strong>{' '}
-            of <strong className="text-[var(--trivena-burgundy)]">{sortedData.length}</strong> records
-          </span>
+      {/* 5. Pagination Footer */}
+      {!hidePagination && sortedData.length > 0 && (
+        <div className="px-4 py-3 bg-[var(--trivena-cream)]/40 border-t border-[var(--trivena-border)] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[var(--trivena-text-muted-aa)]">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span>
+              Showing{' '}
+              <span className="font-medium text-[var(--trivena-text-primary)] tabular-nums">
+                {(currentPage - 1) * pageSize + 1}
+              </span>{' '}
+              to{' '}
+              <span className="font-medium text-[var(--trivena-text-primary)] tabular-nums">
+                {Math.min(currentPage * pageSize, sortedData.length)}
+              </span>{' '}
+              of{' '}
+              <span className="font-medium text-[var(--trivena-text-primary)] tabular-nums">
+                {sortedData.length}
+              </span>{' '}
+              records
+            </span>
 
-          <div className="flex items-center gap-1">
-            <span>Rows:</span>
-            <select
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setCurrentPage(1);
-              }}
-              className="bg-white border border-[#ede4db] rounded px-1.5 py-0.5 text-[#2a1519] font-medium"
+            <div className="flex items-center gap-1.5">
+              <label htmlFor="table-rows-per-page">Rows:</label>
+              <select
+                id="table-rows-per-page"
+                value={pageSize}
+                onChange={(e) => {
+                  setPageSize(Number(e.target.value));
+                  setCurrentPage(1);
+                }}
+                className="bg-white border border-[var(--trivena-border)] rounded-[6px] px-2 py-1 text-[var(--trivena-text-primary)] font-medium cursor-pointer"
+              >
+                <option value={10}>10</option>
+                <option value={15}>15</option>
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className="w-9 h-9 rounded-[8px] flex items-center justify-center bg-white border border-[var(--trivena-border)] text-[var(--trivena-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#f7f1e8] cursor-pointer"
             >
-              <option value={10}>10</option>
-              <option value={15}>15</option>
-              <option value={25}>25</option>
-              <option value={50}>50</option>
-            </select>
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="px-2.5 font-medium text-[var(--trivena-text-primary)] tabular-nums">
+              {currentPage} / {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage >= totalPages}
+              aria-label="Next page"
+              className="w-9 h-9 rounded-[8px] flex items-center justify-center bg-white border border-[var(--trivena-border)] text-[var(--trivena-text-primary)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#f7f1e8] cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
+      )}
 
-        {/* Page Nav */}
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="p-1 rounded bg-white border border-[#ede4db] text-[var(--trivena-burgundy)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
-          <span className="px-2 font-medium text-[#2a1519]">
-            {currentPage} / {totalPages}
-          </span>
-          <button
-            type="button"
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage >= totalPages}
-            className="p-1 rounded bg-white border border-[#ede4db] text-[var(--trivena-burgundy)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#faf4f2]"
-          >
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Confirmation Dialog */}
       <ConfirmDialog
         isOpen={isConfirmBulkOpen}
         onClose={() => setIsConfirmBulkOpen(false)}
         onConfirm={handleBulkDeleteConfirm}
-        title="Confirm Bulk Deletion"
+        title="Confirm bulk deletion"
         message={`Are you sure you want to delete ${selectedIds.size} selected record(s)? This action cannot be undone.`}
-        confirmLabel={`Delete ${selectedIds.size} Records`}
+        confirmLabel={`Delete ${selectedIds.size} records`}
       />
     </div>
   );

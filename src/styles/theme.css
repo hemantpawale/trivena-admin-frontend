@@ -1,0 +1,74 @@
+/* Trivena "Heritage Modern" Design System Tokens & Tailwind v4 Theme Extension */
+
+@theme {
+  --color-brand-maroon: #5a0e1c;
+  --color-brand-maroon-hover: #7a1a2c;
+  --color-brand-gold: #c8962e;
+  --color-brand-gold-light: #e9c98a;
+  --color-brand-cream: #f7f1e8;
+  --color-brand-surface: #ffffff;
+  --color-brand-border: #e4d6c2;
+  --color-brand-ink: #2b1a12;
+  --color-brand-muted: #8a7460;
+  --color-brand-muted-aa: #6e5a47;
+  --color-brand-success: #3b6d11;
+  --color-brand-warning: #854f0b;
+  --color-brand-danger: #a32d2d;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
+  --shadow-subtle: 0 1px 2px rgba(43, 26, 18, 0.06);
+}
+
+:root {
+  /* Core Heritage Modern Brand Tokens */
+  --trivena-maroon: #5a0e1c;
+  --trivena-maroon-hover: #7a1a2c;
+  --trivena-gold: #c8962e;
+  --trivena-gold-light: #e9c98a;
+  --trivena-cream: #f7f1e8;
+  --trivena-surface: #ffffff;
+  --trivena-border: #e4d6c2;
+  --trivena-text-primary: #2b1a12;
+  --trivena-text-secondary: #8a7460;
+  /* WCAG AA >= 4.5:1 warm umber for small text on cream/white */
+  --trivena-text-muted-aa: #6e5a47;
+
+  /* Semantic Status Tokens */
+  --trivena-success: #3b6d11;
+  --trivena-success-bg: #eef5e6;
+  --trivena-warning: #854f0b;
+  --trivena-warning-bg: #fbf3e4;
+  --trivena-danger: #a32d2d;
+  --trivena-danger-bg: #fbeaea;
+
+  /* Dark AI Insight Surface */
+  --trivena-dark-panel: #2b1a12;
+
+  /* Radii & Shadows */
+  --trivena-radius-card: 12px;
+  --trivena-radius-control: 8px;
+  --trivena-radius-pill: 999px;
+  --trivena-shadow-subtle: 0 1px 2px rgba(43, 26, 18, 0.06);
+
+  /* Typography */
+  --trivena-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --trivena-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Backwards-compatible aliases for existing modules & theme customizer */
+  --trivena-burgundy: var(--trivena-maroon);
+  --trivena-burgundy-dark: #420913;
+  --trivena-burgundy-light: var(--trivena-maroon-hover);
+  --trivena-rose: #8f2739;
+  --trivena-blush: #f0d7dc;
+  --trivena-gold-dark: #9c721f;
+  --trivena-ivory: var(--trivena-cream);
+  --trivena-ink: var(--trivena-text-primary);
+  --trivena-muted: var(--trivena-text-muted-aa);
+  --trivena-line: var(--trivena-border);
+}

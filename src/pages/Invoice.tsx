@@ -32,6 +32,9 @@ import {
 } from '../lib/excel';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { PageHeader } from '../components/ui/PageHeader';
+import { StatCard } from '../components/ui/StatCard';
+import { EmptyState } from '../components/ui/EmptyState';
 
 export const InvoicePage: React.FC = () => {
   const { invoices, addInvoice, addInvoicesBatch, updateInvoice, deleteInvoice, deleteInvoicesBulk } =
@@ -460,103 +463,58 @@ export const InvoicePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-5">
       {/* Top Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#8a7376] block mb-1">
-            SALES & FINANCE
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[var(--trivena-burgundy)]">
-            Invoice
-          </h1>
-          <p className="text-xs sm:text-sm text-[#776b5d] mt-1">
-            Upload your Saree Invoice worksheet, import purchase invoice details and manage invoice records.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={handleOpenAdd}
-          className="px-5 py-2.5 bg-[var(--trivena-burgundy)] hover:bg-[var(--trivena-burgundy-dark)] text-white font-bold rounded-xl text-xs sm:text-sm transition shadow-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Invoice Record</span>
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Sales and finance"
+        title="Invoice"
+        description="Upload your Saree Invoice worksheet, import purchase invoice details and manage invoice records."
+        actions={
+          <button
+            type="button"
+            onClick={handleOpenAdd}
+            className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 bg-[var(--trivena-maroon)] hover:bg-[var(--trivena-maroon-hover)] text-white font-medium rounded-[8px] text-[13px] transition-colors shadow-[0_1px_2px_rgba(43,26,18,0.06)] cursor-pointer"
+          >
+            <Plus className="w-4 h-4 text-[var(--trivena-gold-light)]" />
+            <span>Add invoice record</span>
+          </button>
+        }
+      />
 
       {/* 4 Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Invoice Records */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Invoice Records
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {invoices.length}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Imported invoice line items
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
-            <Receipt className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* Card 2: Buying Quantity */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Buying Quantity
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {totalQty.toLocaleString('en-IN')}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Total quantity from invoices
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
-            <Package className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* Card 3: Total Buying Cost */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Total Buying Cost
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {formatMoney(totalBuyingCost)}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              As recorded in uploaded invoices
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-burgundy)] flex items-center justify-center border border-[#eadcc3]">
-            <Wallet className="w-5 h-5" />
-          </div>
-        </div>
-
-        {/* Card 4: Vendors */}
-        <div className="bg-white border border-[#e9e1d5] rounded-2xl p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-[#776b5d] block">
-              Vendors
-            </span>
-            <strong className="text-2xl font-serif font-bold text-[var(--trivena-burgundy)] block mt-1">
-              {uniqueVendors.length}
-            </strong>
-            <small className="text-[11px] text-[#a09485]">
-              Unique invoice vendors
-            </small>
-          </div>
-          <div className="w-11 h-11 rounded-xl bg-[#faf6ee] text-[var(--trivena-gold)] flex items-center justify-center border border-[#eadcc3]">
-            <Store className="w-5 h-5" />
-          </div>
-        </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <StatCard
+          label="Invoice records"
+          value={invoices.length}
+          icon={<Receipt className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Line items"
+          deltaVariant="neutral"
+          accent="maroon"
+        />
+        <StatCard
+          label="Buying quantity"
+          value={totalQty}
+          icon={<Package className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Units"
+          deltaVariant="gold"
+          accent="gold"
+        />
+        <StatCard
+          label="Total buying cost"
+          value={formatMoney(totalBuyingCost)}
+          icon={<Wallet className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Recorded"
+          deltaVariant="success"
+          accent="success"
+        />
+        <StatCard
+          label="Vendors"
+          value={uniqueVendors.length}
+          icon={<Store className="w-[18px] h-[18px]" strokeWidth={1.75} />}
+          deltaLabel="Suppliers"
+          deltaVariant="neutral"
+          accent="warning"
+        />
       </div>
 
       {/* 2 Side-by-Side Upload Panels */}
@@ -816,8 +774,15 @@ export const InvoicePage: React.FC = () => {
             <tbody className="divide-y divide-[#f0ebe3]">
               {filteredInvoices.length === 0 ? (
                 <tr>
-                  <td colSpan={14} className="py-12 text-center text-[#a09485] italic">
-                    No invoice records yet. Upload your Saree Invoice Excel workbook to get started.
+                  <td colSpan={14} className="p-0">
+                    <EmptyState
+                      icon={<FileText className="w-5 h-5" strokeWidth={1.75} />}
+                      title="No invoice records yet"
+                      description="Upload a Saree Invoice workbook, scan an invoice image, or add an entry manually."
+                      actionLabel="Add invoice record"
+                      onAction={handleOpenAdd}
+                      compact
+                    />
                   </td>
                 </tr>
               ) : (
