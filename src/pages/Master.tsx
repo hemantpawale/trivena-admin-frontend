@@ -21,6 +21,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { Modal } from '../components/ui/Modal';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { MasterItem, MasterVendor, MasterDefaults } from '../types';
+import { SkuGenerator } from '../components/SkuGenerator';
 
 type MasterTab = 'rates' | 'patterns' | 'colors' | 'types' | 'vendors' | 'products' | 'data';
 
@@ -189,7 +190,7 @@ export const Master: React.FC = () => {
           >
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4" />
-              <span>SKU & Defaults</span>
+              <span>SKU Generator</span>
             </div>
           </button>
 
@@ -278,172 +279,8 @@ export const Master: React.FC = () => {
 
         {/* Right Tab Panel */}
         <div className="min-w-0">
-          {/* TAB 1: SKU Format & Defaults */}
-          {activeTab === 'rates' && (
-            <div className="space-y-4">
-              <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="font-serif font-bold text-lg text-[var(--trivena-burgundy)]">
-                      SKU Format & Pricing Defaults
-                    </h3>
-                    <p className="text-xs text-[#8a7376]">
-                      Values automatically applied to new product purchases and sales formulas.
-                    </p>
-                  </div>
-                  {savedIndicator && (
-                    <span className="flex items-center gap-1 text-xs font-bold text-[#287447] bg-[#eaf4ed] px-2.5 py-1 rounded-full animate-fade-in">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>✓ Saved</span>
-                    </span>
-                  )}
-                </div>
-
-                {/* Visual SKU Builder Widget */}
-                <div className="bg-[#faf4f2] border border-[#ede4db] rounded-2xl p-4 mb-5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--trivena-burgundy)] block mb-2">
-                    How a Saree SKU is built
-                  </span>
-                  <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap text-center font-mono text-xs">
-                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[var(--trivena-burgundy)]">{defaultsForm.brandCode || 'TR'}</b>
-                      <small className="text-[9px] text-[#8a7376] uppercase">Brand</small>
-                    </div>
-                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
-                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[var(--trivena-burgundy)]">SA</b>
-                      <small className="text-[9px] text-[#8a7376] uppercase">Product</small>
-                    </div>
-                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
-                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[var(--trivena-burgundy)]">TI</b>
-                      <small className="text-[9px] text-[#8a7376] uppercase">Pattern</small>
-                    </div>
-                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
-                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[var(--trivena-burgundy)]">PE</b>
-                      <small className="text-[9px] text-[#8a7376] uppercase">Color</small>
-                    </div>
-                    <span className="text-[var(--trivena-gold)] font-bold">+</span>
-                    <div className="rounded-xl border border-[var(--trivena-gold)]/60 bg-white px-3 py-1.5 shadow-2xs">
-                      <b className="block text-sm text-[var(--trivena-burgundy)]">01</b>
-                      <small className="text-[9px] text-[#8a7376] uppercase">Serial</small>
-                    </div>
-                  </div>
-                  <p className="text-[11px] text-[#8a7376] mt-2">
-                    Example SKU: <strong className="text-[var(--trivena-burgundy)]">TRSATIPE01</strong> and its Code: <strong className="text-[var(--trivena-burgundy)]">{defaultsForm.codePrefix || 'TRIS'}01</strong>.
-                  </p>
-                </div>
-
-                {/* Form fields */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Brand Code</label>
-                    <input
-                      type="text"
-                      maxLength={4}
-                      value={defaultsForm.brandCode}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, brandCode: e.target.value.toUpperCase() })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[var(--trivena-burgundy)]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Code Prefix</label>
-                    <input
-                      type="text"
-                      maxLength={6}
-                      value={defaultsForm.codePrefix}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, codePrefix: e.target.value.toUpperCase() })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-bold text-[var(--trivena-burgundy)]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Default Margin %</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      value={defaultsForm.defaultMargin}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, defaultMargin: parseFloat(e.target.value) || 0 })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a1519]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Default Expenses (₹ / saree)</label>
-                    <input
-                      type="number"
-                      step="1"
-                      min="0"
-                      value={defaultsForm.defaultExpenses}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, defaultExpenses: parseFloat(e.target.value) || 0 })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a1519]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Default Discount %</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="100"
-                      value={defaultsForm.defaultDiscount}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, defaultDiscount: parseFloat(e.target.value) || 0 })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a1519]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#8a7376] mb-1">Low Stock Alert (pieces)</label>
-                    <input
-                      type="number"
-                      step="1"
-                      min="0"
-                      value={defaultsForm.lowStockAlert}
-                      onChange={(e) =>
-                        setDefaultsForm({ ...defaultsForm, lowStockAlert: parseInt(e.target.value, 10) || 0 })
-                      }
-                      onBlur={handleAutoSaveDefaults}
-                      className="w-full bg-[#fcfbf9] border border-[#ede4db] rounded-xl px-3 py-2 text-xs font-semibold text-[#2a1519]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Formula Guide */}
-              <div className="bg-white border border-[#ede4db] rounded-2xl p-5 shadow-xs">
-                <h4 className="font-serif font-bold text-sm text-[var(--trivena-burgundy)] mb-2">
-                  Pricing Formulas Guide
-                </h4>
-                <ol className="list-decimal space-y-1 pl-4 text-xs text-[#8a7376] leading-relaxed">
-                  <li><strong>Landing Cost</strong> = Purchase Price + Expense Snapshot</li>
-                  <li><strong>Margin Amount</strong> = Landing Cost × (1 + Margin %)</li>
-                  <li><strong>Tag Price</strong> = Rounded figure you enter, for example 1499</li>
-                  <li><strong>Discount Amount</strong> = Tag Price × Discount %</li>
-                  <li><strong>Final Selling Price</strong> = Tag Price − Discount Amount</li>
-                  <li><strong>Net Profit</strong> = Final Selling Price − Purchase Cost − Expenses</li>
-                </ol>
-              </div>
-            </div>
-          )}
+          {/* TAB 1: SKU Generator */}
+          {activeTab === 'rates' && <SkuGenerator />}
 
           {/* TAB 2, 3, 4: Patterns, Colors, Product Types */}
           {(activeTab === 'patterns' || activeTab === 'colors' || activeTab === 'types') && (

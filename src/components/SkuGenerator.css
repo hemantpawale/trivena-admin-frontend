@@ -1,0 +1,15 @@
+.sku-dropzone {
+  border: 1.5px dashed #d8c7b8;
+  background-color: #fcfbf9;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sku-dropzone:hover,
+.sku-dropzone--active {
+  border-color: var(--trivena-burgundy);
+  background-color: #faf4f2;
+}
+
+.sku-dropzone--active {
+  box-shadow: 0 0 0 3px rgba(86, 1, 16, 0.08);
+}
